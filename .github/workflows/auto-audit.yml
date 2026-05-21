@@ -48,7 +48,7 @@ jobs:
           retention-days: 90
 
       - name: Open issue on failure
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         if: failure()
         with:
           github-token: ${{ secrets.GH_TOKEN }}
