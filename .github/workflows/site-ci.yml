@@ -35,7 +35,7 @@ jobs:
       should-run-ci: ${{ steps.changes.outputs.should-run }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -58,7 +58,7 @@ jobs:
     if: needs.quality-gates.outputs.should-run-ci == 'true'
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Initialize required submodules
         run: |
