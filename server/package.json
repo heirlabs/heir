@@ -33,7 +33,7 @@
     "@midnight-ntwrk/midnight-js-utils": "3.0.0-alpha.11",
     "@midnight-ntwrk/onchain-runtime-v1": "1.0.0-alpha.5",
     "@midnight-ntwrk/wallet-sdk-abstractions": "^1.0.0-beta.10",
-    "@midnight-ntwrk/wallet-sdk-address-format": "^2.0.0",
+    "@midnight-ntwrk/wallet-sdk-address-format": "^3.1.1",
     "@modelcontextprotocol/sdk": "^1.25.3",
     "@openzeppelin/contracts": "^5.4.0",
     "@orbs-network/ton-access": "^2.3.3",
