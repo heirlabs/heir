@@ -44,7 +44,7 @@
     "@solana/web3.js": "^1.87.6",
     "@stripe/react-stripe-js": "^5.4.0",
     "@stripe/stripe-js": "^8.5.2",
-    "@ton/core": "^0.62.0",
+    "@ton/core": "^0.63.1",
     "@ton/crypto": "^3.3.0",
     "@ton/ton": "^16.1.0",
     "apple-signin-auth": "^2.0.0",
