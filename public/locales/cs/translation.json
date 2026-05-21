@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Načítání...",
+    "error": "Došlo k chybě",
+    "getStarted": "Začít",
+    "learnMore": "Zjistit více",
+    "features": "Funkce",
+    "pricing": "Ceny",
+    "whyHeir": "Proč Heir?",
+    "secureLegacy": "Chraňte své dědictví"
+  },
+  "landing": {
+    "heroTitle": "Bezpečné Digitální Dědictví",
+    "heroSubtitle": "Chraňte své digitální dědictví ještě dnes.",
+    "cta": "Vytvořit závěť",
+    "comparison": "Porovnat s ostatními",
+    "setupTime": "Nastavení za 5 minut",
+    "priceLabel": "Cena",
+    "timeLabel": "Čas nastavení",
+    "cryptoLabel": "Krypto Nativní",
+    "fastSecure": "Rychlé a Bezpečné",
+    "fastSecureDesc": "Nastavte celý plán digitálního dědictví za minuty, ne dny. Plně v souladu s předpisy o digitálních aktivech v {{country}}.",
+    "familyFirst": "Rodina První",
+    "familyFirstDesc": "Nástroje pro spolupráci, které zajistí, že vaše rodina bude informována a chráněna, ať jsou kdekoli.",
+    "cryptoNative": "Krypto Nativní",
+    "cryptoNativeDesc": "Postaveno pro digitální věk. Rozumíme peněženkám, klíčům a tokenům.",
+    "inCountry": "v {{country}}",
+    "whyHeir": "Proč Heir v {{country}}?",
+    "feature": "Funkce",
+    "traditional": "Tradiční",
+    "readyLegacy": "Jste připraveni chránit své dědictví?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Digitální Dědictví a Plánování Pozůstalosti",
+    "defaultDescription": "Chraňte svá digitální aktiva, krypto a dědictví s Heir. Platforma dědictví založená na chytrých smlouvách."
+  }
+}
+

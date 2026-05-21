@@ -1,0 +1,212 @@
+{
+  "ruleType": "hindu",
+  "displayName": "Hindu Inheritance (Dharmic Law)",
+  "description": "Hindu inheritance law based on ancient texts, family dharma, and modern statutory reforms",
+  "legalSystem": "Dharmic Law with Statutory Reforms",
+  "foundationalPrinciples": {
+    "dharma": "Righteous duty and cosmic order",
+    "familyUnity": "Joint family system preservation",
+    "ancestralWorship": "Continuity of lineage and rituals",
+    "genderEquality": "Modern reforms ensuring equal rights",
+    "spiritualObligations": "Religious duty fulfillment"
+  },
+  "classicalSources": {
+    "smriti": {
+      "manuSmriti": "Classical inheritance codes",
+      "yajnavalkyaSmriti": "Legal procedures and shares",
+      "naradaSmriti": "Dispute resolution principles"
+    },
+    "puranas": {
+      "garuda": "Religious obligations in inheritance",
+      "agni": "Ritual responsibilities",
+      "matsya": "Family dharma guidance"
+    },
+    "commentaries": {
+      "mitakshara": "Joint family property interpretation",
+      "dayabhaga": "Individual property school (Bengal)"
+    }
+  },
+  "modernLegalFramework": {
+    "hinduSuccessionAct1956": {
+      "description": "Comprehensive inheritance law for Hindus, Buddhists, Sikhs, Jains",
+      "amendments": {
+        "2005": "Equal inheritance rights for daughters",
+        "modernizations": "Women's property rights enhancement"
+      }
+    },
+    "personalLaws": {
+      "applicability": "All Hindus unless custom proves otherwise",
+      "customaryLaw": "Local customs where proven",
+      "reform": "Progressive interpretation"
+    }
+  },
+  "inheritanceClasses": {
+    "class1Heirs": {
+      "priority": 1,
+      "heirs": [
+        "widow",
+        "sons",
+        "daughters", 
+        "mother",
+        "sons_of_predeceased_sons",
+        "daughters_of_predeceased_sons",
+        "sons_of_predeceased_daughters",
+        "daughters_of_predeceased_daughters"
+      ],
+      "distribution": "Equal shares among all Class I heirs"
+    },
+    "class2Heirs": {
+      "priority": 2,
+      "condition": "Only inherit if no Class I heirs exist",
+      "categories": {
+        "entry1": "father",
+        "entry2": "sons_daughter, daughters_daughter",
+        "entry3": "brother, sister",
+        "entry4": "sons_of_brother_sister",
+        "entry9": "maternal_grandfather_grandmother"
+      }
+    },
+    "agnates": {
+      "priority": 3,
+      "definition": "Male line relatives",
+      "condition": "If no Class I or II heirs"
+    },
+    "cognates": {
+      "priority": 4,
+      "definition": "Female line relatives",
+      "condition": "If no other heirs"
+    }
+  },
+  "propertyTypes": {
+    "ancestralProperty": {
+      "definition": "Property inherited from father, grandfather, great-grandfather",
+      "inheritance": "All male descendants have birthright",
+      "modernRule": "Daughters also have equal rights (2005 amendment)",
+      "characteristics": ["birthright", "cannot_be_sold_without_consent", "coparcenary_rights"]
+    },
+    "selfAcquiredProperty": {
+      "definition": "Property acquired through own efforts",
+      "testamentary": "Can be disposed by will",
+      "intestate": "Goes to Class I heirs equally"
+    },
+    "stridhana": {
+      "definition": "Women's exclusive property",
+      "sources": ["gifts_before_marriage", "gifts_at_marriage", "gifts_after_marriage", "inheritance"],
+      "inheritance": "To children and husband, then to parents"
+    }
+  },
+  "coparcenaryRights": {
+    "traditional": {
+      "definition": "Joint ownership in ancestral property",
+      "beneficiaries": "Sons, grandsons, great-grandsons",
+      "characteristics": ["birthright", "survival", "unity_of_ownership"]
+    },
+    "modern": {
+      "2005Amendment": "Daughters also coparceners by birth",
+      "equalRights": "Same rights and liabilities as sons",
+      "conditions": "Subject to same obligations"
+    }
+  },
+  "jointFamilySystem": {
+    "concept": {
+      "kartha": "Manager of joint family property",
+      "members": "All coparceners and their dependents",
+      "property": "Common ownership and enjoyment"
+    },
+    "modernChallenges": {
+      "nuclearization": "Breakdown of joint family structure",
+      "urbanization": "Modern lifestyle changes",
+      "womenRights": "Enhanced participation and rights"
+    }
+  },
+  "religiousObligations": {
+    "shraddha": {
+      "definition": "Ancestral worship ceremonies",
+      "inheritance": "Spiritual obligations pass with property",
+      "performer": "Usually eldest son, now daughters also eligible"
+    },
+    "dharma": {
+      "familyDuty": "Maintaining family honor and traditions",
+      "charitableDuty": "Support of religious institutions",
+      "socialDuty": "Community welfare responsibilities"
+    }
+  },
+  "womenInheritance": {
+    "historicalPosition": {
+      "limited": "Traditionally restricted inheritance rights",
+      "dependent": "Reliance on male relatives",
+      "stridhana": "Only women's exclusive property recognized"
+    },
+    "modernReforms": {
+      "equalRights": "Same inheritance rights as men",
+      "coparcenary": "Birthright in ancestral property",
+      "maintenance": "Right to family support"
+    },
+    "practicalChallenges": {
+      "socialResistance": "Traditional mindset barriers",
+      "awareness": "Education about legal rights needed",
+      "enforcement": "Legal system accessibility"
+    }
+  },
+  "businessSuccession": {
+    "traditionalBusiness": {
+      "familyTrade": "Hereditary occupations and skills",
+      "jointOwnership": "Family business management",
+      "apprenticeship": "Traditional skill transfer"
+    },
+    "modernEnterprise": {
+      "corporateStructure": "Modern business organizations",
+      "professionalManagement": "Merit-based leadership",
+      "genderInclusion": "Women in business leadership"
+    }
+  },
+  "culturalVariations": {
+    "regional": {
+      "northIndia": "Mitakshara school predominance",
+      "bengal": "Dayabhaga school influence",
+      "kerala": "Matrilineal traditions (Marumakkathayam)",
+      "tamilNadu": "Dravidian cultural elements"
+    },
+    "caste": {
+      "brahmin": "Emphasis on religious scholarship",
+      "kshatriya": "Warrior tradition and land ownership",
+      "vaishya": "Business and trade inheritance",
+      "shudra": "Service and craft specialization"
+    },
+    "sectarian": {
+      "shaivism": "Shiva-centered traditions",
+      "vaishnavism": "Vishnu-centered practices",
+      "shaktism": "Divine feminine worship",
+      "smartism": "Advaitic philosophical approach"
+    }
+  },
+  "modernChallenges": {
+    "lawReform": {
+      "uniformCivilCode": "Ongoing debate about common personal law",
+      "genderJustice": "Further improvements in women's rights",
+      "simplification": "Making inheritance law more accessible"
+    },
+    "socialChange": {
+      "individualization": "Breakdown of joint family structure",
+      "modernization": "Changing family dynamics",
+      "globalization": "International family and property considerations"
+    },
+    "practicalIssues": {
+      "propertyDisputes": "Complex family property litigation",
+      "documentation": "Property title and record challenges",
+      "awareness": "Understanding of legal rights and procedures"
+    }
+  },
+  "internationalConsiderations": {
+    "diaspora": {
+      "indianLaw": "Application to Indian nationals abroad",
+      "localLaw": "Integration with foreign inheritance systems",
+      "culturalPreservation": "Maintaining Hindu traditions in foreign countries"
+    },
+    "crossBorder": {
+      "propertyAbroad": "Hindu inheriting foreign property",
+      "foreigners": "Non-Hindus inheriting from Hindus",
+      "treaties": "International inheritance agreements"
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "ruleType": "japanese",
+  "displayName": "Japanese Inheritance (Modern Civil Law)",
+  "description": "Japanese inheritance system balancing traditional family values with modern legal equality",
+  "legalSystem": "Civil Law with Cultural Integration",
+  "foundationalPrinciples": {
+    "familyHarmony": "和 (wa) - maintaining family unity",
+    "equalInheritance": "Modern legal equality between children",
+    "ancestralContinuity": "Preserving family traditions and graves",
+    "collectiveDecision": "Consensus-based family decisions",
+    "socialHierarchy": "Respect for age and generational order"
+  },
+  "legalFramework": {
+    "civilCode": {
+      "inheritance": "Civil Code inheritance provisions (Articles 882-1044)",
+      "modernization": "Post-war reforms emphasizing equality",
+      "familyLaw": "Integration with modern family law",
+      "procedure": "Family court procedural integration"
+    },
+    "historicalEvolution": {
+      "meiji": "Meiji era family system (ie-seido) heritage",
+      "postwar": "1947 democratic reforms",
+      "gender": "Gender equality enhancements",
+      "modern": "Contemporary family structure accommodation"
+    }
+  },
+  "inheritanceShares": {
+    "spouseAndChildren": {
+      "spouse": "1.5 shares relative to each child",
+      "children": "Equal shares regardless of gender",
+      "calculation": "Spouse gets 1.5/(1.5 + number_of_children) of estate"
+    },
+    "spouseAndParents": {
+      "spouse": "2/3 of estate",
+      "parents": "1/3 of estate",
+      "condition": "When no children exist"
+    },
+    "spouseAndSiblings": {
+      "spouse": "3/4 of estate", 
+      "siblings": "1/4 of estate",
+      "condition": "When no children or parents exist"
+    }
+  },
+  "forcedHeirship": {
+    "reservedPortion": "遺留分 (iryubun) - mandatory inheritance shares",
+    "protectedHeirs": ["spouse", "children", "parents"],
+    "amount": {
+      "general": "1/2 of estate for spouse/children/parents",
+      "siblings": "1/3 of estate for siblings only"
+    },
+    "enforcement": "Family court proceedings to claim reserved portion"
+  },
+  "traditionalElements": {
+    "ancestralGraves": {
+      "maintenance": "Family grave (墓地) maintenance responsibility",
+      "succession": "Usually eldest son or designated successor",
+      "ceremonies": "Buddhist/Shinto memorial ceremonies",
+      "modern": "Gender-neutral succession increasingly common"
+    },
+    "familyBusiness": {
+      "continuity": "Maintaining family enterprise",
+      "training": "Preparing next generation",
+      "reputation": "Preserving family business reputation",
+      "modernization": "Professional management integration"
+    },
+    "ceremonialProperty": {
+      "altars": "Buddhist altars (butsudan) and tablets",
+      "artifacts": "Family heirlooms and ceremonial objects",
+      "responsibilities": "Religious and ceremonial obligations",
+      "succession": "Cultural property transmission"
+    }
+  },
+  "modernPractices": {
+    "genderEquality": {
+      "legal": "Equal inheritance rights regardless of gender",
+      "practice": "Gradual cultural acceptance",
+      "business": "Women in family business leadership",
+      "property": "Equal property ownership rights"
+    },
+    "nuclearFamily": {
+      "trend": "Shift from extended to nuclear family",
+      "inheritance": "Focus on immediate family inheritance",
+      "eldercare": "Modern eldercare arrangements",
+      "housing": "Urban housing and inheritance patterns"
+    }
+  },
+  "businessSuccession": {
+    "familyEnterprises": {
+      "sme": "Small and medium family enterprises",
+      "succession": "Next generation preparation and training",
+      "governance": "Family business governance structures",
+      "professionalisation": "Balancing family and professional management"
+    },
+    "largeCorporations": {
+      "zaibatsu": "Historical zaibatsu family business heritage",
+      "modern": "Modern corporate succession practices",
+      "governance": "Corporate governance and family coordination",
+      "public": "Public company family influence"
+    },
+    "taxation": {
+      "inheritance": "Progressive inheritance tax (10%-55%)",
+      "business": "Family business succession benefits",
+      "planning": "Tax optimization strategies",
+      "charitable": "Charitable giving incentives"
+    }
+  },
+  "familyCourtSystem": {
+    "jurisdiction": "Family court specialized jurisdiction",
+    "mediation": "調停 (chotei) - family mediation emphasis",
+    "harmony": "Preserving family harmony preference",
+    "professional": "Professional mediator involvement"
+  },
+  "internationalConsiderations": {
+    "foreignSpouses": {
+      "rights": "Foreign spouse inheritance protection",
+      "cultural": "Cultural accommodation mechanisms",
+      "language": "Language barrier solutions",
+      "integration": "Integration support programs"
+    },
+    "overseasAssets": {
+      "coordination": "International asset management",
+      "treaties": "Tax treaty utilization",
+      "professional": "Professional coordination requirements",
+      "recognition": "Foreign will recognition"
+    }
+  },
+  "culturalIntegration": {
+    "buddhist": {
+      "ceremonies": "Buddhist funeral and memorial rites",
+      "concepts": "Karma and afterlife considerations",
+      "property": "Temple and religious property",
+      "obligations": "Religious ceremony obligations"
+    },
+    "shinto": {
+      "shrines": "Family shrine responsibilities",
+      "ceremonies": "Shinto ritual obligations",
+      "ancestors": "Ancestor veneration practices",
+      "purity": "Spiritual purity concepts"
+    },
+    "confucian": {
+      "filialPiety": "Respect for parents and ancestors",
+      "hierarchy": "Age and generation-based respect",
+      "education": "Investment in children's education",
+      "harmony": "Family harmony maintenance"
+    }
+  },
+  "modernChallenges": {
+    "agingSociety": {
+      "demographics": "Super-aged society inheritance patterns",
+      "eldercare": "Elder care obligation inheritance",
+      "costs": "Healthcare and nursing care costs",
+      "intergenerational": "Wealth transfer patterns"
+    },
+    "urbanization": {
+      "realEstate": "Urban real estate inheritance",
+      "rural": "Rural property abandonment issues",
+      "migration": "Rural-urban migration effects",
+      "housing": "Urban housing cost pressures"
+    },
+    "globalization": {
+      "international": "International families and assets",
+      "culture": "Cultural preservation vs modernization",
+      "business": "Global business inheritance patterns",
+      "legal": "International legal coordination"
+    }
+  },
+  "specialConsiderations": {
+    "adoption": {
+      "legal": "Adult adoption for business succession",
+      "cultural": "Cultural acceptance of adoption",
+      "inheritance": "Adopted children's full inheritance rights",
+      "succession": "Business succession through adoption"
+    },
+    "multigenerational": {
+      "housing": "Multi-generational housing arrangements",
+      "care": "Collective elderly care responsibilities",
+      "property": "Shared property ownership",
+      "decision": "Family decision-making processes"
+    }
+  },
+  "professionalFramework": {
+    "legal": "Legal profession inheritance specialization",
+    "cultural": "Cultural sensitivity in legal practice",
+    "mediation": "Family mediation and counseling services",
+    "international": "International coordination capabilities"
+  },
+  "taxOptimization": {
+    "strategies": {
+      "lifetime": "Lifetime gift strategies",
+      "charitable": "Charitable giving benefits",
+      "business": "Family business succession planning",
+      "international": "International tax coordination"
+    },
+    "exemptions": {
+      "spouse": "Generous spousal exemptions",
+      "family": "Family business succession benefits",
+      "charitable": "Charitable donation deductions",
+      "small": "Small estate simplified procedures"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <url>
+    <loc>https://heir.es</loc>
+      <image:image>
+        <image:loc>https://heir.es/assets/logo-geometric.png</image:loc>
+        <image:title>Heir Logo</image:title>
+      </image:image>
+      <image:image>
+        <image:loc>https://heir.es/assets/logo-text-en.png</image:loc>
+        <image:title>Heir Logo English</image:title>
+      </image:image>
+  </url>
+  <url>
+    <loc>https://heir.es/product</loc>
+      <image:image>
+        <image:loc>https://heir.es/assets/logo-geometric.png</image:loc>
+        <image:title>Heir Logo</image:title>
+      </image:image>
+      <image:image>
+        <image:loc>https://heir.es/assets/logo-text-en.png</image:loc>
+        <image:title>Heir Logo English</image:title>
+      </image:image>
+  </url>
+  <url>
+    <loc>https://heir.es/pricing</loc>
+      <image:image>
+        <image:loc>https://heir.es/assets/logo-geometric.png</image:loc>
+        <image:title>Heir Logo</image:title>
+      </image:image>
+      <image:image>
+        <image:loc>https://heir.es/assets/logo-text-en.png</image:loc>
+        <image:title>Heir Logo English</image:title>
+      </image:image>
+  </url>
+  <url>
+    <loc>https://heir.es/calculator</loc>
+      <image:image>
+        <image:loc>https://heir.es/assets/logo-geometric.png</image:loc>
+        <image:title>Heir Logo</image:title>
+      </image:image>
+      <image:image>
+        <image:loc>https://heir.es/assets/logo-text-en.png</image:loc>
+        <image:title>Heir Logo English</image:title>
+      </image:image>
+  </url>
+</urlset>

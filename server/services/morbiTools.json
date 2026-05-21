@@ -1,0 +1,274 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_get_jurisdiction",
+      "description": "Get inheritance law details for a jurisdiction (country or US state). Returns legal system, forced heirship rules, tax info, and formalities.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "code": { "type": "string", "description": "ISO country code (e.g. france, germany, uk) or US state (e.g. usa-california, usa-texas)" }
+        },
+        "required": ["code"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_calculate_islamic",
+      "description": "Calculate Islamic (Faraid) inheritance shares per Quranic prescriptions. Supports Hanafi, Maliki, Shafii, Hanbali madhabs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "madhab": { "type": "string", "enum": ["hanafi", "maliki", "shafii", "hanbali"], "description": "Islamic school of jurisprudence" },
+          "husband": { "type": "number", "description": "Number of husbands (0 or 1)" },
+          "wives": { "type": "number", "description": "Number of wives" },
+          "sons": { "type": "number", "description": "Number of sons" },
+          "daughters": { "type": "number", "description": "Number of daughters" },
+          "father": { "type": "number", "description": "Father present (0 or 1)" },
+          "mother": { "type": "number", "description": "Mother present (0 or 1)" },
+          "wasiyyah": { "type": "number", "description": "Bequest percentage (max 33.33%)" }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_calculate_common_law",
+      "description": "Calculate Common Law inheritance distribution (per stirpes or per capita).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "method": { "type": "string", "enum": ["per_stirpes", "per_capita"], "description": "Distribution method" },
+          "spouseAlive": { "type": "boolean", "description": "Whether spouse survives" },
+          "children": { "type": "number", "description": "Number of children" },
+          "parents": { "type": "number", "description": "Number of surviving parents" },
+          "siblings": { "type": "number", "description": "Number of siblings" }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_calculate_forced_heirship",
+      "description": "Calculate forced heirship shares for Civil Law jurisdictions (e.g. France, Germany).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "system": { "type": "string", "description": "Legal system (e.g. french, german)" },
+          "children": { "type": "number", "description": "Number of children" },
+          "spouseAlive": { "type": "boolean", "description": "Whether spouse survives" }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_calculate_estate_tax",
+      "description": "Calculate US federal estate tax with 2024 exemption and sunset provisions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "grossEstate": { "type": "number", "description": "Total gross estate value in USD" },
+          "maritalDeduction": { "type": "number", "description": "Marital deduction amount" },
+          "charitableDeduction": { "type": "number", "description": "Charitable deduction amount" },
+          "year": { "type": "number", "description": "Tax year (default 2024)" }
+        },
+        "required": ["grossEstate"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_search_jurisdictions",
+      "description": "Search jurisdictions by legal system, forced heirship, or region.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "legalSystem": { "type": "string", "enum": ["common", "civil", "islamic", "mixed"], "description": "Legal system type" },
+          "hasForcedHeirship": { "type": "boolean", "description": "Filter by forced heirship" },
+          "region": { "type": "string", "description": "Geographic region (e.g. north-america, europe)" }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_compare_frameworks",
+      "description": "Compare inheritance legal frameworks (common-law, civil-law, islamic, jewish, hindu).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "frameworks": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["common-law", "civil-law", "islamic", "jewish", "hindu"] },
+            "description": "Frameworks to compare"
+          }
+        },
+        "required": ["frameworks"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_generate_contract",
+      "description": "Generate an inheritance smart contract draft. Returns contract ID, features, and deploy URL.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "framework": { "type": "string", "description": "Legal framework (e.g. common-law, islamic)" },
+          "chain": { "type": "string", "enum": ["ethereum", "polygon", "base", "arbitrum"], "description": "Target blockchain" },
+          "owner": { "type": "string", "description": "Owner wallet address" },
+          "beneficiaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "address": { "type": "string" },
+                "share": { "type": "number" }
+              }
+            },
+            "description": "Beneficiaries with addresses and shares"
+          },
+          "deadManSwitch": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "intervalDays": { "type": "number" }
+            },
+            "description": "Dead man switch config"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_estimate_gas",
+      "description": "Estimate gas costs for deploying an inheritance contract.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "chain": { "type": "string", "enum": ["ethereum", "polygon", "base", "arbitrum"], "description": "Target chain" },
+          "contractType": { "type": "string", "description": "Contract type (default: inheritance_vault)" },
+          "beneficiaryCount": { "type": "number", "description": "Number of beneficiaries" }
+        },
+        "required": ["chain"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "legal_create_will",
+      "description": "Generate will draft parameters and content. Returns jurisdiction-specific clauses and witness requirements.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": { "type": "string", "description": "Jurisdiction (e.g. us-ca, uk, france)" },
+          "testator": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "address": { "type": "string" },
+              "maritalStatus": { "type": "string" },
+              "spouseName": { "type": "string" },
+              "children": { "type": "array", "items": { "type": "string" } }
+            },
+            "description": "Testator info"
+          },
+          "executor": { "type": "object", "properties": { "name": { "type": "string" }, "relationship": { "type": "string" } }, "description": "Executor" },
+          "beneficiaries": {
+            "type": "array",
+            "items": { "type": "object", "properties": { "name": { "type": "string" }, "relationship": { "type": "string" }, "share": { "type": "number" } } },
+            "description": "Beneficiaries"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "legal_create_living_trust",
+      "description": "Generate living trust draft with jurisdiction-specific provisions.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": { "type": "string", "description": "Jurisdiction" },
+          "trustType": { "type": "string", "enum": ["revocable", "irrevocable"], "description": "Trust type" },
+          "grantor": { "type": "object", "properties": { "name": { "type": "string" }, "address": { "type": "string" } }, "description": "Grantor" },
+          "trustee": { "type": "object", "properties": { "name": { "type": "string" } }, "description": "Trustee" },
+          "beneficiaries": {
+            "type": "array",
+            "items": { "type": "object" },
+            "description": "Beneficiaries"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_validate_plan",
+      "description": "Validate an estate plan. Checks documents, beneficiary shares, framework compliance.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": { "type": "string", "description": "Jurisdiction" },
+          "framework": { "type": "string", "description": "Legal framework" },
+          "beneficiaries": {
+            "type": "array",
+            "items": { "type": "object", "properties": { "share": { "type": "number" }, "relationship": { "type": "string" }, "type": { "type": "string" } } },
+            "description": "Beneficiaries"
+          },
+          "assets": {
+            "type": "array",
+            "items": { "type": "object", "properties": { "type": { "type": "string" }, "jurisdiction": { "type": "string" } } },
+            "description": "Assets"
+          },
+          "documents": { "type": "array", "items": { "type": "string" }, "description": "Document types (will, trust, healthcare_directive, power_of_attorney)" }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heir_suggest_optimizations",
+      "description": "Suggest estate plan optimizations based on value, structure, and goals.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": { "type": "string", "description": "Jurisdiction" },
+          "estateValue": { "type": "number", "description": "Total estate value in USD" },
+          "currentStructure": { "type": "string", "description": "Current structure (e.g. simple_will, revocable_trust)" },
+          "goals": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["charity", "business_succession", "special_needs", "tax_minimization"] },
+            "description": "Planning goals"
+          }
+        },
+        "required": []
+      }
+    }
+  }
+]

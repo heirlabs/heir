@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Iframe Loading</title>
+</head>
+<body>
+    <h1>Testing Iframe Loading</h1>
+    <p>Testing different iframe scenarios:</p>
+    
+    <h2>1. Local site in iframe</h2>
+    <iframe 
+        src="http://localhost:5173" 
+        width="800" 
+        height="400" 
+        style="border: 2px solid blue;">
+    </iframe>
+    
+    <h2>2. Production site (non-www)</h2>
+    <iframe 
+        src="https://heir.es" 
+        width="800" 
+        height="400" 
+        style="border: 2px solid green;">
+    </iframe>
+    
+    <h2>3. Production site (www)</h2>
+    <iframe 
+        src="https://www.heir.es" 
+        width="800" 
+        height="400" 
+        style="border: 2px solid red;">
+    </iframe>
+    
+    <script>
+        // Listen for any iframe errors
+        window.addEventListener('error', (e) => {
+            console.error('Iframe error:', e);
+        });
+        
+        // Check iframe loading
+        document.querySelectorAll('iframe').forEach((iframe, index) => {
+            iframe.addEventListener('load', () => {
+                console.log(`Iframe ${index + 1} loaded successfully`);
+            });
+            iframe.addEventListener('error', () => {
+                console.error(`Iframe ${index + 1} failed to load`);
+            });
+        });
+    </script>
+</body>
+</html>

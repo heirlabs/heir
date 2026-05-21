@@ -1,0 +1,17 @@
+{
+  "serverInfo": {
+    "name": "HEIR MCP",
+    "version": "1.0.0",
+    "description": "HEIR Model Context Protocol tools for jurisdictions and estate planning metadata."
+  },
+  "transport": {
+    "type": "https",
+    "url": "https://api.heir.es/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "list": "https://api.heir.es/mcp/schema",
+      "health": "https://api.heir.es/mcp/health"
+    }
+  }
+}

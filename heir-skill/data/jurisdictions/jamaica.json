@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "jamaica",
+  "displayName": "Jamaica",
+  "legalSystem": "Common Law",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse gets Personal Chattels + $10,000 JMD + 50% of Residue. Children get 50% of Residue.",
+    "spouseOnly": "100%"
+  },
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Generally free to will assets, subject to maintenance claims."
+  },
+  "taxation": {
+    "inheritanceTax": "Transfer Tax on death (7.5% on land/shares)."
+  }
+}

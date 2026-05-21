@@ -1,0 +1,164 @@
+[
+  {
+    "id": "BUG-001",
+    "file": "server/.env.railway",
+    "line": 1,
+    "severity": "critical",
+    "category": "hardcoded-secret",
+    "description": "Production secrets file (server/.env.railway) containing 40+ real credentials (Stripe live keys, MongoDB URI, Solana private keys, JWT secrets, API keys) is tracked in git despite being in .gitignore. Must be removed from git tracking immediately.",
+    "repro": "Run: git ls-files server/.env.railway — file is tracked and contains real production secrets"
+  },
+  {
+    "id": "BUG-002",
+    "file": "server/routes/compliance.js",
+    "line": 150,
+    "severity": "critical",
+    "category": "input-validation",
+    "description": "JSON.parse() called on unvalidated query parameters (req.query.beneficiaries, req.query.documents, req.query.estate) without try-catch. Malformed JSON crashes the server with an unhandled exception.",
+    "repro": "Send GET /api/compliance/score/123?beneficiaries={invalid-json to crash the route handler"
+  },
+  {
+    "id": "BUG-003",
+    "file": "server/routes/governance.js",
+    "line": 631,
+    "severity": "critical",
+    "category": "input-validation",
+    "description": "Treasury deposit/withdraw endpoints accept amount from req.body without validation. parseFloat(amount) accepts NaN, Infinity, negative numbers, and strings. This allows depositing negative amounts or NaN, corrupting treasury balances.",
+    "repro": "POST /api/governance/treasury/deposit with body {daoId: '...', amount: '-1000'} to deposit a negative amount"
+  },
+  {
+    "id": "BUG-004",
+    "file": "server/routes/websocket.js",
+    "line": 317,
+    "severity": "high",
+    "category": "memory-leak",
+    "description": "setInterval in startSimulation() runs indefinitely and is never stored or cleared. The interval continues running even when all clients disconnect or server is shutting down, leaking memory and CPU.",
+    "repro": "Start the WebSocket server in demo mode, observe that the interval runs indefinitely even with no connected clients"
+  },
+  {
+    "id": "BUG-005",
+    "file": "server/services/oracleService.js",
+    "line": 7,
+    "severity": "high",
+    "category": "hardcoded-secret",
+    "description": "JWT_SECRET and EMAIL_HASH_SECRET have hardcoded fallback values ('heir-oracle-jwt-secret-change-in-production', 'heir-email-secret-change-in-production'). If env vars are not set, authentication tokens are signed with a publicly known secret.",
+    "repro": "Unset JWT_SECRET env var and start the oracle service — tokens are signed with the hardcoded fallback"
+  },
+  {
+    "id": "BUG-006",
+    "file": "server/routes/legal.js",
+    "line": 1010,
+    "severity": "high",
+    "category": "input-validation",
+    "description": "User-supplied contractAddress is embedded directly into a RegExp constructor without escaping special characters. This enables ReDoS attacks or unintended pattern matching via regex metacharacters in the address.",
+    "repro": "Send a contractAddress containing regex special chars like '.*' to match any contract in the database"
+  },
+  {
+    "id": "BUG-007",
+    "file": "scripts/upload_logo_ipfs.js",
+    "line": 31,
+    "severity": "high",
+    "category": "hardcoded-secret",
+    "description": "Hardcoded NFT.Storage JWT bearer token in source code. This token grants access to the NFT.Storage API for the heir account.",
+    "repro": "Read scripts/upload_logo_ipfs.js line 31 — full JWT token visible in source"
+  },
+  {
+    "id": "BUG-008",
+    "file": "server/routes/staking.js",
+    "line": 105,
+    "severity": "high",
+    "category": "race-condition",
+    "description": "Staking positions stored in an in-memory Map without any synchronization. Concurrent /claim requests for the same position can both read totalRewardsClaimed, both add rewards, and last-write-wins — doubling or losing rewards.",
+    "repro": "Send two simultaneous POST /api/staking/claim requests for the same positionId"
+  },
+  {
+    "id": "BUG-009",
+    "file": "server/routes/governance.js",
+    "line": 682,
+    "severity": "high",
+    "category": "race-condition",
+    "description": "Treasury deposit/withdraw operations read-modify-write balance without atomic operations or optimistic locking. Concurrent requests can corrupt balances (e.g., two $100 deposits resulting in only $100 balance).",
+    "repro": "Send two simultaneous treasury deposit requests for the same DAO and asset"
+  },
+  {
+    "id": "BUG-010",
+    "file": "server/routes/compliance.js",
+    "line": 181,
+    "severity": "high",
+    "category": "input-validation",
+    "description": "The /report/:estateId endpoint passes req.query.estate through JSON.parse without try-catch. Malformed JSON in query string will crash the route handler.",
+    "repro": "Send GET /api/compliance/report/123?estate={bad-json to crash the handler"
+  },
+  {
+    "id": "BUG-011",
+    "file": "server/routes/governance.js",
+    "line": 288,
+    "severity": "medium",
+    "category": "input-validation",
+    "description": "parseInt on pagination params has fallback but no NaN guard after parsing. Edge case: limit='abc' correctly falls back to 25, but Infinity or very large numbers could cause performance issues.",
+    "repro": "Send GET /api/governance/proposals/:daoId?limit=99999999 to force large query"
+  },
+  {
+    "id": "BUG-012",
+    "file": "server/routes/swarm-websocket.js",
+    "line": 188,
+    "severity": "medium",
+    "category": "memory-leak",
+    "description": "Heartbeat intervals created per client connection may not be properly cleared in all disconnect paths, causing timer accumulation over time.",
+    "repro": "Connect and disconnect many WebSocket clients rapidly, observe timer count growing"
+  },
+  {
+    "id": "BUG-013",
+    "file": "src/pages/MemoirBook.jsx",
+    "line": 252,
+    "severity": "medium",
+    "category": "memory-leak",
+    "description": "Timers stored on window._memoirBookSaveTimer at module scope can fire after component unmount, causing state updates on unmounted components.",
+    "repro": "Navigate away from MemoirBook page while a save timer is pending"
+  },
+  {
+    "id": "BUG-014",
+    "file": "src/pages/ExtensionCallback.jsx",
+    "line": 16,
+    "severity": "medium",
+    "category": "logic-error",
+    "description": "useEffect depends on [status] but reads and sets status inside, creating a circular dependency where the effect re-runs every time status changes.",
+    "repro": "Open the extension callback page and observe the effect running repeatedly"
+  },
+  {
+    "id": "BUG-015",
+    "file": "src/pages/BaseVaultsV1.jsx",
+    "line": 301,
+    "severity": "medium",
+    "category": "logic-error",
+    "description": "Token balance array iteration uses index from ERC20_TOKENS.forEach without bounds checking against tokenBalances array length.",
+    "repro": "Change ERC20_TOKENS length to be larger than tokenBalances response"
+  },
+  {
+    "id": "BUG-016",
+    "file": "src/utils/islamicInheritance.js",
+    "line": 334,
+    "severity": "low",
+    "category": "logic-error",
+    "description": "Variable 'totalChildren' is assigned but never used in the Islamic inheritance calculation.",
+    "repro": "Run ESLint — reports no-unused-vars warning"
+  },
+  {
+    "id": "BUG-017",
+    "file": "src/utils/logger.js",
+    "line": 9,
+    "severity": "low",
+    "category": "deprecated-api",
+    "description": "Multiple references to 'process' which is not defined in browser environment without polyfill.",
+    "repro": "Run ESLint — reports no-undef warnings for process"
+  },
+  {
+    "id": "BUG-018",
+    "file": "src/utils/walletGenerator.js",
+    "line": 47,
+    "severity": "low",
+    "category": "deprecated-api",
+    "description": "Reference to 'Buffer' which is not defined in browser environment without polyfill.",
+    "repro": "Run ESLint — reports no-undef warning for Buffer"
+  }
+]

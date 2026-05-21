@@ -1,0 +1,15 @@
+[build]
+buildCommand = "npm ci"
+
+[deploy]
+startCommand = "npm start"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+
+[[services]]
+name = "integrations"
+internalPort = 3002
+
+[env]
+NODE_ENV = "production"
+PORT = "3002"

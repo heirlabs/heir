@@ -1,0 +1,9 @@
+Initial Release v1.0.0
+
+• AI Agent Interface - Chat with Eliza for estate planning and Elysium Architect for funeral planning
+• Magic Link Authentication - Secure, passwordless login via email
+• Home Screen Widget - Quick access to AI agents from your home screen
+• Multi-language Support - Available in 30+ languages
+• Deep Link Support - Open specific features via URLs
+• Dark Theme - Beautiful, eye-friendly dark UI with gold accents
+

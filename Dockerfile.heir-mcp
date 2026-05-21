@@ -1,0 +1,44 @@
+# HEIR MCP Server Dockerfile
+# To be placed at repo root - build context is repo root
+FROM node:20-slim
+
+# Install Python for calculators
+RUN apt-get update && apt-get install -y python3 python3-pip && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copy package files for both heir-mcp and server
+COPY heir-mcp/package*.json ./heir-mcp/
+COPY server/package*.json ./server/
+
+# Install heir-mcp dependencies
+WORKDIR /app/heir-mcp
+RUN npm ci --omit=dev
+
+# Install server dependencies (needed for generators that use js-sha3, etc.)
+WORKDIR /app/server
+RUN npm ci --omit=dev
+
+# Copy application code
+WORKDIR /app
+COPY heir-mcp/ ./heir-mcp/
+COPY heir-skill/ ./heir-skill/
+COPY server/generators/ ./server/generators/
+COPY server/services/ ./server/services/
+COPY server/templates/ ./server/templates/
+
+# Set environment variables for HTTP mode
+ENV MCP_TRANSPORT=http
+ENV NODE_ENV=production
+ENV HEIR_LOG_LEVEL=info
+
+# Expose port
+EXPOSE 3000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+  CMD node -e "require('http').get('http://localhost:3000/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"
+
+# Start server
+WORKDIR /app
+CMD ["node", "heir-mcp/index.js"]

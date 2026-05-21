@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "title": "Heir - وراثة رقمية آمنة وتخطيط الأصول المشفرة",
+    "description": "احمِ أصولك الرقمية والعملات المشفرة وحساباتك الرقمية لعائلتك. منصة وراثة رقمية آمنة ومتوافقة مع جي دي بي آر بدءاً من 180 درهم.",
+    "keywords": "وراثة رقمية, تخطيط أصول مشفرة, وصية رقمية, وراثة عملات مشفرة, حماية أصول رقمية, وراثة بيتكوين, تخطيط وراثة إيثيريوم"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "features": "الميزات",
+    "pricing": "الأسعار",
+    "about": "عن الشركة",
+    "contact": "اتصل بنا",
+    "blog": "المدونة",
+    "docs": "التوثيق",
+    "login": "تسجيل الدخول",
+    "signup": "ابدأ الآن"
+  },
+  "common": {
+    "loading": "تحميل...",
+    "error": "حدث خطأ",
+    "success": "نجاح",
+    "cancel": "إلغاء",
+    "submit": "إرسال",
+    "continue": "متابعة",
+    "back": "عودة",
+    "next": "التالي",
+    "finish": "إنهاء",
+    "save": "حفظ",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "confirm": "تأكيد",
+    "learnMore": "معرفة المزيد",
+    "getStarted": "ابدأ الآن",
+    "freeTrial": "تجربة مجانية",
+    "contactSupport": "اتصل بالدعم"
+  },
+  "hero": {
+    "headline": "أمّن ميراثك الرقمي",
+    "subheadline": "احمِ عملاتك المشفرة وأصولك الرقمية وحساباتك الرقمية لعائلتك مع منصتنا المتوافقة مع جي دي بي آر.",
+    "ctaPrimary": "احمِ أصولي",
+    "ctaSecondary": "مشاهدة العرض",
+    "trustBadge": "موثوق من قبل أكثر من 10000 عائلة حول العالم",
+    "videoAlt": "عرض توضيحي لمنصة الوراثة الرقمية Heir"
+  },
+  "footer": {
+    "copyright": "© 2024 Heir. جميع الحقوق محفوظة."
+  },
+  "seo": {
+    "alternateUrls": {
+      "en": "https://heir.es/en",
+      "es": "https://heir.es/es",
+      "de": "https://heir.es/de",
+      "fr": "https://heir.es/fr",
+      "it": "https://heir.es/it",
+      "nl": "https://heir.es/nl",
+      "pt": "https://heir.es/pt",
+      "ja": "https://heir.es/ja",
+      "ko": "https://heir.es/ko",
+      "ar": "https://heir.es/ar"
+    }
+  }
+}

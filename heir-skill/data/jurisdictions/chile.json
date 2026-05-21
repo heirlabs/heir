@@ -1,0 +1,31 @@
+{
+  "jurisdiction": "chile",
+  "displayName": "Chile",
+  "legalSystem": "Civil Law (Código Civil)",
+  "probateSystem": {
+    "court": "Civil Court",
+    "administration": "Effective Possession (Posesión Efectiva) granted by Civil Registry"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse gets 2x what a child gets (minimum 25% of estate).",
+    "spouseOnly": "Inherits everything (if no descendants/ascendants).",
+    "parents": "Inherit if no descendants."
+  },
+  "legitime": {
+    "description": "Mixed System (Half Legitime, Quarter Improvement, Quarter Free)",
+    "structure": {
+      "halfLegitima": "50% strictly for Spouse/Descendants",
+      "quarterMejora": "25% can be used to improve share of any spouse/descendant",
+      "quarterLibre": "25% Free Disposal"
+    }
+  },
+  "willRequirements": {
+    "types": {
+      "open": "Public deed before notary + 3 witnesses",
+      "closed": "Sealed before notary + 3 witnesses"
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Progressive tax (1% to 25%) based on relationship and amount."
+  }
+}

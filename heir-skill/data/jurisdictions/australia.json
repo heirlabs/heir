@@ -1,0 +1,41 @@
+{
+  "jurisdiction": "australia",
+  "displayName": "Australia",
+  "legalSystem": "Common Law (State/Territory based)",
+  "probateSystem": {
+    "court": "Supreme Court of the State/Territory",
+    "jurisdiction": "State of domicile / asset location",
+    "administration": "Executor obtains Grant of Probate",
+    "efficiency": "Generally efficient, online in some states (VIC/NSW)"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "spouseShare": "Varies. Usually fixed sum (e.g., $486k in NSW) + 50% of remainder.",
+      "childrenShare": "50% of remainder."
+    },
+    "spouseOnly": "100% to Spouse",
+    "childrenOnly": "100% to Children (Equal shares)"
+  },
+  "willRequirements": {
+    "minimumAge": 18,
+    "capacity": "Testamentary capacity",
+    "types": {
+      "formal": "In writing, signed, 2 witnesses present at same time",
+      "informal": "Courts can dispense with formalities if intent is clear (unique to Australia)"
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "Mining, Agriculture, Services",
+    "considerations": "Buy-sell agreements backed by insurance are common"
+  },
+  "taxation": {
+    "estateTax": "NONE (Abolished)",
+    "inheritanceTax": "NONE",
+    "incomeTax": "CGT (Capital Gains Tax) rolled over to beneficiary. Beneficiary pays CGT only when they SELL the asset (based on original cost base usually, or market value at death for main residence).",
+    "superannuation": "Taxable component of Super death benefit taxed at 15% + Medicare levy if paid to non-dependents"
+  },
+  "culturalFactors": {
+    "modern": "Family Provision Claims are very common (contested wills)",
+    "indigenous": "Specific intestacy provisions for Indigenous Australians in some states"
+  }
+}

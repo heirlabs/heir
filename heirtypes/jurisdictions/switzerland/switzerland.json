@@ -1,0 +1,55 @@
+{
+  "jurisdiction": "switzerland",
+  "displayName": "Switzerland",
+  "legalSystem": "Civil Law (Zivilgesetzbuch - ZGB)",
+  "probateSystem": {
+    "court": "Cantonal Court",
+    "jurisdiction": "Last domicile",
+    "administration": "Executors are common but not mandatory"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "spouseShare": "1/2",
+      "childrenShare": "1/2"
+    },
+    "spouseAndParents": {
+      "spouseShare": "3/4",
+      "parentsShare": "1/4"
+    },
+    "spouseOnly": "100% (if no parents)",
+    "childrenOnly": "100%"
+  },
+  "legitime": {
+    "description": "Compulsory Portion (Pflichtteil) - Revised 2023",
+    "rates": {
+      "children": "1/2 of their statutory share (i.e., 1/4 of estate if shared with spouse)",
+      "spouse": "1/2 of their statutory share",
+      "parents": "NONE (Abolished Jan 1, 2023)"
+    },
+    "disposablePortion": "Increased in 2023 to allow greater freedom"
+  },
+  "willRequirements": {
+    "minimumAge": 18,
+    "capacity": "Capacity of judgment",
+    "types": {
+      "holographic": "Handwritten, signed, dated (very common)",
+      "public": "Notarized + 2 witnesses",
+      "oral": "Emergency only"
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "Banking, Pharma, SMEs",
+    "considerations": "New law facilitates transferring shares to a suitable heir to keep business intact"
+  },
+  "taxation": {
+    "estateTax": "Cantonal Level",
+    "inheritanceTax": {
+      "type": "Cantonal Inheritance Tax",
+      "rates": "Varies by Canton. Spouses and direct descendants are EXEMPT in almost all cantons (except Vaud/Luzein for some)",
+      "unrelated": "Can be high (up to 50%)"
+    }
+  },
+  "culturalFactors": {
+    "modern": "2023 Reform modernized inheritance to reflect diverse family structures and cohabitation"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "ruleType": "christian",
+  "displayName": "Christian Stewardship Inheritance",
+  "description": "Christian inheritance principles emphasizing stewardship, charity, and family responsibility",
+  "legalSystem": "Stewardship Framework",
+  "foundationalPrinciples": {
+    "divineOwnership": "God as ultimate owner of all possessions",
+    "stewardshipResponsibility": "Humans as managers of God's resources",
+    "familyProvision": "Obligation to provide for family needs",
+    "charitableGiving": "Generous support of Christian mission",
+    "intergenerationalWisdom": "Passing down faith and values"
+  },
+  "biblicalFoundations": {
+    "oldTestament": {
+      "leviticus25": "Jubilee and land redemption principles",
+      "deuteronomy": "Family inheritance laws",
+      "proverbs": "Wisdom on wealth and inheritance",
+      "ecclesiastes": "Perspective on temporal wealth"
+    },
+    "newTestament": {
+      "matthew6": "Treasures in heaven vs earth",
+      "luke12": "Rich fool parable",
+      "corinthians": "Generous giving principles",
+      "timothy": "Family provision obligations"
+    }
+  },
+  "stewardshipPrinciples": {
+    "primaryObligations": {
+      "familyProvision": {
+        "priority": 1,
+        "scope": "spouse, children, dependent parents",
+        "guideline": "reasonable needs, not luxury"
+      },
+      "charitableGiving": {
+        "priority": 2,
+        "tithe": "10% minimum guideline",
+        "missions": "evangelism and discipleship",
+        "poorRelief": "helping those in need"
+      },
+      "wisdomTransfer": {
+        "priority": 3,
+        "spiritualLegacy": "faith transmission to children",
+        "practicalWisdom": "life skills and values",
+        "biblicalWorldview": "Christian perspective on life"
+      }
+    }
+  },
+  "denominationalVariations": {
+    "catholic": {
+      "churchTeaching": "Papal encyclicals on social justice",
+      "familyEmphasis": "strong family unit support",
+      "charitableWorks": "works of mercy",
+      "monasticTradition": "religious vows of poverty"
+    },
+    "protestant": {
+      "reformedTradition": {
+        "calvinistStewardship": "God's sovereignty over resources",
+        "workEthic": "honest labor and thrift",
+        "charitableGiving": "generous but not legalistic"
+      },
+      "lutheran": {
+        "vocation": "calling in worldly work",
+        "familyLife": "strong emphasis on family provision",
+        "socialConcern": "community welfare"
+      },
+      "evangelical": {
+        "personalRelationship": "individual stewardship accountability",
+        "missionarySupport": "evangelism funding priority",
+        "biblicalLiteralism": "direct scriptural application"
+      }
+    },
+    "orthodox": {
+      "monasticIdeal": "ascetic approach to wealth",
+      "familyTradition": "strong patriarchal structure",
+      "liturgicalLife": "church as extended family"
+    },
+    "pentecostal": {
+      "faithFinance": "prosperity theology influence",
+      "spiritualGifts": "supernatural provision beliefs",
+      "communitySupport": "mutual aid emphasis"
+    }
+  },
+  "practicalImplementation": {
+    "estateStructures": {
+      "charitableRemainder": "income for family, remainder to charity",
+      "privateFamilyFoundation": "ongoing charitable giving vehicle",
+      "donorAdvisedFund": "flexible charitable giving option",
+      "charitableLeadTrust": "income to charity, remainder to family"
+    },
+    "familyProvision": {
+      "education": "Christian education funding",
+      "housing": "reasonable family home",
+      "healthcare": "medical needs provision",
+      "emergencyFund": "financial security buffer"
+    }
+  },
+  "charitableObligations": {
+    "tithe": {
+      "percentage": "10% minimum guideline",
+      "application": "income or estate",
+      "recipients": ["local_church", "missions", "christian_education", "poor_relief"]
+    },
+    "offerings": {
+      "aboveTithe": "additional generous giving",
+      "specialNeeds": "crisis response",
+      "missionSupport": "evangelism and church planting"
+    },
+    "inheritanceCharitable": {
+      "estatePercentage": "significant portion for Christian causes",
+      "balanceWithFamily": "providing for family while supporting ministry",
+      "longTermImpact": "sustainable charitable legacy"
+    }
+  },
+  "familyDynamics": {
+    "parentalResponsibility": {
+      "spiritualTraining": "faith development priority",
+      "practicalSkills": "preparation for productive life",
+      "characterFormation": "moral and ethical development",
+      "financialWisdom": "stewardship education"
+    },
+    "childrenExpectations": {
+      "gratitude": "thankful reception of inheritance",
+      "responsibility": "wise management of resources",
+      "continuingLegacy": "perpetuating Christian values",
+      "serviceMindset": "using resources to serve others"
+    },
+    "elderCare": {
+      "honoringParents": "biblical command to care for aging parents",
+      "practicalSupport": "financial and physical care",
+      "dignityPreservation": "respectful treatment"
+    }
+  },
+  "businessSuccession": {
+    "christianBusiness": {
+      "ethicalPractices": "integrity in all business dealings",
+      "employeeWelfare": "fair treatment and Christian witness",
+      "communityImpact": "positive influence in marketplace",
+      "profitSharing": "generous compensation and charitable giving"
+    },
+    "missionEnterprises": {
+      "tentmakingModel": "business funding ministry",
+      "socialEnterprise": "business addressing social needs",
+      "kingdomImpact": "eternal perspective on business success"
+    }
+  },
+  "internationalConsiderations": {
+    "globalChurch": {
+      "worldwideMissions": "supporting international evangelism",
+      "persecutedChurch": "aiding suffering Christians worldwide",
+      "developmentWork": "Christian humanitarian efforts"
+    },
+    "crossCulturalWisdom": {
+      "culturalSensitivity": "respecting local customs while maintaining biblical principles",
+      "indigenousChurch": "supporting locally-led ministry",
+      "partnershipModel": "working with international Christian organizations"
+    }
+  },
+  "modernChallenges": {
+    "wealthAccumulation": {
+      "materialismTension": "avoiding love of money",
+      "simplicityMovement": "voluntary simplicity advocates",
+      "reasonableComfort": "balancing provision with moderation"
+    },
+    "socialJustice": {
+      "economicInequality": "Christian response to poverty",
+      "environmentalStewardship": "creation care responsibility",
+      "socialAction": "addressing systemic injustice"
+    },
+    "secularization": {
+      "culturalPressures": "maintaining Christian distinctiveness",
+      "legalCompliance": "working within secular legal systems",
+      "witnessOpportunity": "demonstrating Christian values through inheritance practices"
+    }
+  }
+}

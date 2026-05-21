@@ -1,0 +1,54 @@
+{
+  "jurisdiction": "japan",
+  "displayName": "Japan",
+  "legalSystem": "Civil Law (Minpo)",
+  "probateSystem": {
+    "court": "Family Court (Katei Saibansho)",
+    "jurisdiction": "Deceased's last domicile",
+    "administration": "Executor not mandatory but recommended",
+    "efficiency": "High, mediation-focused"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "spouseShare": "1/2",
+      "childrenShare": "1/2 (equal shares)"
+    },
+    "spouseOnly": "2/3 (if parents alive), 3/4 (if siblings alive), 100% otherwise",
+    "childrenOnly": "100% (equal shares)",
+    "parents": "1/3 (if spouse alive), 100% otherwise",
+    "siblings": "1/4 (if spouse alive), 100% otherwise"
+  },
+  "legitime": {
+    "description": "Reserved Portion (Iryubun)",
+    "totalReserved": "1/2 of estate (1/3 if only ascendants)",
+    "beneficiaries": ["Spouse", "Children", "Parents"],
+    "excluded": ["Siblings"]
+  },
+  "willRequirements": {
+    "minimumAge": 15,
+    "capacity": "Mental capacity required",
+    "types": {
+      "holographic": "Handwritten, signed, dated, sealed (Inkan)",
+      "notarial": "Notary public, 2 witnesses",
+      "secret": "Sealed, signed, 2 witnesses, notary certification"
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "SMEs, Manufacturing",
+    "considerations": "Management Stability Law allows simplified share transfer"
+  },
+  "taxation": {
+    "estateTax": null,
+    "inheritanceTax": {
+      "type": "Progressive Tax on Recipient",
+      "rates": "10% to 55%",
+      "basicDeduction": "30 million JPY + (6 million JPY * number of heirs)"
+    },
+    "incomeTax": "No capital gains on death (carryover basis)"
+  },
+  "culturalFactors": {
+    "religious": "Buddhist/Shinto rites (Butsudan/Haka) succession (Matsuri-gu)",
+    "traditional": "Ie System (Head of Family) legacy still influences practice",
+    "modern": "Increasing individual rights, aging population issues"
+  }
+}

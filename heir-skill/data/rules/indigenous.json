@@ -1,0 +1,223 @@
+{
+  "ruleType": "indigenous",
+  "displayName": "Indigenous Inheritance Systems",
+  "description": "Traditional indigenous inheritance emphasizing community, cultural continuity, and spiritual connections",
+  "legalSystem": "Indigenous Customary Law",
+  "foundationalPrinciples": {
+    "communalOwnership": "Community and tribal property concepts",
+    "culturalContinuity": "Preserving cultural knowledge and practices",
+    "spiritualConnection": "Connection to land, ancestors, and spiritual realm",
+    "collectiveResponsibility": "Community welfare and collective decision-making",
+    "intergenerationalWisdom": "Knowledge transmission across generations"
+  },
+  "landAndTerritory": {
+    "traditional": {
+      "territory": "Traditional territories and ancestral lands",
+      "sacred": "Sacred sites and ceremonial grounds",
+      "resources": "Natural resource harvesting rights",
+      "stewardship": "Environmental stewardship responsibilities"
+    },
+    "legal": {
+      "title": "Legal recognition of indigenous land rights",
+      "treaties": "Treaty rights and obligations",
+      "reserves": "Reserve lands and tribal territories",
+      "co-management": "Co-management arrangements with governments"
+    }
+  },
+  "culturalProperty": {
+    "knowledge": {
+      "traditional": "Traditional ecological knowledge",
+      "medicinal": "Traditional medicine and healing practices",
+      "spiritual": "Spiritual knowledge and ceremonies",
+      "craft": "Traditional crafts and artistic knowledge"
+    },
+    "objects": {
+      "ceremonial": "Ceremonial objects and regalia",
+      "sacred": "Sacred objects and bundles",
+      "artistic": "Traditional art and cultural artifacts",
+      "tools": "Traditional tools and implements"
+    },
+    "intangible": {
+      "stories": "Oral traditions and stories",
+      "songs": "Traditional songs and music",
+      "languages": "Indigenous languages preservation",
+      "ceremonies": "Ceremonial knowledge and protocols"
+    }
+  },
+  "inheritancePatterns": {
+    "matrilineal": {
+      "description": "Inheritance through maternal line",
+      "clans": "Clan membership through mothers",
+      "property": "Property passing through female relatives",
+      "leadership": "Leadership roles inherited through women"
+    },
+    "patrilineal": {
+      "description": "Inheritance through paternal line",
+      "names": "Names and clan identity through fathers", 
+      "territory": "Territorial rights through male line",
+      "responsibilities": "Male ceremonial responsibilities"
+    },
+    "bilateral": {
+      "description": "Inheritance from both parents",
+      "flexible": "Flexible inheritance patterns",
+      "choice": "Individual or family choice in inheritance",
+      "adaptation": "Adaptation to modern circumstances"
+    }
+  },
+  "spiritualInheritance": {
+    "ceremonies": {
+      "roles": "Ceremonial roles and responsibilities",
+      "knowledge": "Sacred knowledge transmission",
+      "objects": "Sacred object custody and care",
+      "protocols": "Ceremonial protocol knowledge"
+    },
+    "medicine": {
+      "healing": "Traditional healing knowledge",
+      "plants": "Medicinal plant knowledge",
+      "practices": "Healing practices and techniques",
+      "apprenticeship": "Medicine person training and succession"
+    },
+    "leadership": {
+      "chiefs": "Traditional leadership succession",
+      "councils": "Council positions and responsibilities",
+      "spiritual": "Spiritual leadership roles",
+      "governance": "Traditional governance knowledge"
+    }
+  },
+  "modernLegalFramework": {
+    "recognition": {
+      "rights": "Recognition of indigenous rights",
+      "sovereignty": "Tribal sovereignty and self-governance",
+      "courts": "Indigenous court systems",
+      "law": "Indigenous law recognition and application"
+    },
+    "integration": {
+      "dual": "Dual legal system navigation",
+      "coordination": "Coordination with non-indigenous legal systems",
+      "conflicts": "Resolution of legal conflicts",
+      "harmonization": "Harmonizing traditional and modern law"
+    }
+  },
+  "economicAspects": {
+    "traditional": {
+      "subsistence": "Subsistence economy inheritance",
+      "resources": "Natural resource harvesting rights",
+      "territory": "Territorial use rights",
+      "knowledge": "Traditional economic knowledge"
+    },
+    "modern": {
+      "business": "Indigenous business enterprises",
+      "development": "Economic development projects",
+      "employment": "Modern employment and careers",
+      "investment": "Investment and financial planning"
+    },
+    "gaming": {
+      "casinos": "Gaming enterprise inheritance",
+      "revenue": "Gaming revenue distribution",
+      "management": "Gaming enterprise management succession",
+      "regulation": "Gaming regulation and oversight"
+    }
+  },
+  "familyStructures": {
+    "extended": {
+      "kinship": "Extended kinship networks",
+      "clans": "Clan-based family organization",
+      "adoption": "Traditional adoption practices",
+      "fostering": "Child fostering and care arrangements"
+    },
+    "roles": {
+      "elders": "Elder roles and responsibilities",
+      "youth": "Youth education and preparation",
+      "gender": "Gender roles in inheritance",
+      "specialists": "Specialist roles (medicine, ceremony, etc.)"
+    }
+  },
+  "disputeResolution": {
+    "traditional": {
+      "councils": "Traditional council mediation",
+      "elders": "Elder intervention and guidance",
+      "ceremony": "Ceremonial dispute resolution",
+      "consensus": "Consensus-building processes"
+    },
+    "modern": {
+      "courts": "Tribal court systems",
+      "mediation": "Modern mediation techniques",
+      "appeals": "Appeal processes and procedures",
+      "enforcement": "Enforcement mechanisms"
+    }
+  },
+  "regionalVariations": {
+    "northAmerica": {
+      "tribes": "Diverse tribal inheritance systems",
+      "treaties": "Treaty-based rights and obligations",
+      "reservations": "Reservation-based inheritance",
+      "federal": "Federal Indian law influences"
+    },
+    "australia": {
+      "aboriginal": "Aboriginal land rights and inheritance",
+      "torres": "Torres Strait Islander customs",
+      "native": "Native title recognition",
+      "sacred": "Sacred site inheritance and protection"
+    },
+    "newZealand": {
+      "maori": "Māori inheritance traditions (tikanga)",
+      "treaty": "Treaty of Waitangi implications",
+      "land": "Māori land ownership and succession",
+      "culture": "Cultural property and knowledge inheritance"
+    },
+    "southAmerica": {
+      "amazon": "Amazonian indigenous inheritance",
+      "andes": "Andean community inheritance patterns",
+      "territory": "Territorial rights and stewardship",
+      "knowledge": "Traditional knowledge protection"
+    }
+  },
+  "genderRoles": {
+    "traditional": {
+      "complementary": "Complementary gender roles",
+      "specific": "Gender-specific inheritance patterns",
+      "leadership": "Gender-based leadership succession",
+      "knowledge": "Gender-specific knowledge transmission"
+    },
+    "modern": {
+      "equality": "Growing gender equality emphasis",
+      "adaptation": "Adaptation of traditional roles",
+      "education": "Equal education opportunities",
+      "leadership": "Women in modern leadership roles"
+    }
+  },
+  "modernChallenges": {
+    "assimilation": {
+      "pressure": "Assimilation pressure from dominant society",
+      "education": "Western education vs traditional knowledge",
+      "language": "Language loss and cultural erosion",
+      "youth": "Youth disconnection from traditions"
+    },
+    "development": {
+      "resource": "Resource extraction on traditional lands",
+      "environment": "Environmental degradation effects",
+      "displacement": "Displacement and relocation",
+      "compensation": "Compensation and benefit-sharing"
+    },
+    "legal": {
+      "recognition": "Legal recognition of indigenous rights",
+      "documentation": "Documentation of customary law",
+      "enforcement": "Enforcement of indigenous law decisions",
+      "conflicts": "Conflicts between legal systems"
+    }
+  },
+  "revitalization": {
+    "cultural": {
+      "programs": "Cultural revitalization programs",
+      "education": "Traditional knowledge education",
+      "language": "Language revival efforts",
+      "ceremony": "Ceremonial practice restoration"
+    },
+    "legal": {
+      "codification": "Codification of customary law",
+      "recognition": "Legal recognition efforts",
+      "courts": "Indigenous court development",
+      "sovereignty": "Sovereignty assertion and recognition"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Betöltés...",
+    "error": "Hiba történt",
+    "getStarted": "Kezdés",
+    "learnMore": "Tudjon meg többet",
+    "features": "Funkciók",
+    "pricing": "Árak",
+    "whyHeir": "Miért a Heir?",
+    "secureLegacy": "Védje meg örökségét"
+  },
+  "landing": {
+    "heroTitle": "Biztonságos Digitális Örökség",
+    "heroSubtitle": "Védje meg digitális örökségét még ma.",
+    "cta": "Végrendelet létrehozása",
+    "comparison": "Összehasonlítás másokkal",
+    "setupTime": "5 perces beállítás",
+    "priceLabel": "Ár",
+    "timeLabel": "Beállítási idő",
+    "cryptoLabel": "Kripto Natív",
+    "fastSecure": "Gyors és Biztonságos",
+    "fastSecureDesc": "Állítsa be teljes digitális örökség tervét percek, nem napok alatt. Teljes mértékben megfelel a digitális eszközökre vonatkozó szabályozásnak {{country}}-ban.",
+    "familyFirst": "Család Először",
+    "familyFirstDesc": "Együttműködési eszközök, hogy családja tájékozott és védett legyen, bárhol is tartózkodik.",
+    "cryptoNative": "Kripto Natív",
+    "cryptoNativeDesc": "A digitális korszakra épült. Értjük a tárcákat, kulcsokat és tokeneket.",
+    "inCountry": "{{country}}-ban",
+    "whyHeir": "Miért a Heir {{country}}-ban?",
+    "feature": "Funkció",
+    "traditional": "Hagyományos",
+    "readyLegacy": "Készen áll örökségének védelmére?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Digitális Öröklés és Hagyatéki Tervezés",
+    "defaultDescription": "Védje meg digitális eszközeit, kriptóját és örökségét a Heir segítségével. Az okos szerződés alapú öröklési platform."
+  }
+}
+

@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "טוען...",
+    "error": "אירעה שגיאה",
+    "getStarted": "התחל",
+    "learnMore": "למד עוד",
+    "features": "תכונות",
+    "pricing": "מחירים",
+    "whyHeir": "למה Heir?",
+    "secureLegacy": "אבטח את המורשת שלך"
+  },
+  "landing": {
+    "heroTitle": "מורשת דיגיטלית מאובטחת",
+    "heroSubtitle": "הגן על המורשת הדיגיטלית שלך היום.",
+    "cta": "צור צוואה",
+    "comparison": "השווה לאחרים",
+    "setupTime": "הגדרה ב-5 דקות",
+    "priceLabel": "מחיר",
+    "timeLabel": "זמן הגדרה",
+    "cryptoLabel": "מקורי לקריפטו",
+    "fastSecure": "מהיר ומאובטח",
+    "fastSecureDesc": "הגדר את כל תוכנית המורשת הדיגיטלית שלך בדקות, לא בימים. תואם לחלוטין לתקנות הנכסים הדיגיטליים ב{{country}}.",
+    "familyFirst": "המשפחה קודמת",
+    "familyFirstDesc": "כלי שיתוף פעולה כדי להבטיח שהמשפחה שלך מעודכנת ומוגנת, בכל מקום שהם.",
+    "cryptoNative": "מקורי לקריפטו",
+    "cryptoNativeDesc": "בנוי לעידן הדיגיטלי. אנחנו מבינים ארנקים, מפתחות וטוקנים.",
+    "inCountry": "ב{{country}}",
+    "whyHeir": "למה Heir ב{{country}}?",
+    "feature": "תכונה",
+    "traditional": "מסורתי",
+    "readyLegacy": "מוכן לאבטח את המורשת שלך?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | ירושה דיגיטלית ותכנון עיזבון",
+    "defaultDescription": "אבטח את הנכסים הדיגיטליים, הקריפטו והמורשת שלך עם Heir. פלטפורמת הירושה המבוססת על חוזים חכמים."
+  }
+}
+

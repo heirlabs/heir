@@ -1,0 +1,20 @@
+[Unit]
+Description=Morbi API (FastAPI / OpenAI-compatible)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=user
+Group=user
+WorkingDirectory=/home/user/morbid_ai
+EnvironmentFile=-/etc/morbi/morbi-api.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/user/morbid_ai/.venv/bin/python -m uvicorn serve.morbi_api:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=2
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target
+

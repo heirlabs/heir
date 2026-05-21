@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "denmark",
+  "displayName": "Denmark",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Tvangsarv",
+    "rate": "1/4 of the estate (shared between Spouse and Children)."
+  },
+  "taxation": {
+    "inheritanceTax": "15% Estate Tax (Boafgift). Additional 25% for non-family."
+  }
+}

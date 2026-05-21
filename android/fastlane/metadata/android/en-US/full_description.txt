@@ -1,0 +1,48 @@
+HEIR - Secure Your Digital Legacy
+
+Heir is the world's first AI-powered digital inheritance platform that combines smart contract technology with culturally-aware estate planning.
+
+🤖 AI AGENTS AT YOUR SERVICE
+
+• Eliza - Your Estate Planning Companion
+  Plan your inheritance with AI guidance that understands your cultural and legal traditions. Supports Islamic (Fara'id), Common Law, Civil Law, Hindu, Jewish, and many more inheritance systems.
+
+• Elysium Architect - Funeral Planning Guide
+  Design a meaningful farewell ceremony that honors your beliefs, values, and heritage. Create a personalized "Synthesis Sandbox" for your final wishes.
+
+🔐 SECURE & IMMUTABLE
+
+• Smart Contracts: Your wishes are encoded in blockchain-based contracts that execute automatically
+• Multi-Chain Support: Deploy on Ethereum, Polygon, Base, Solana, and more
+• Dead Man's Switch: Automated proof-of-life verification ensures your plan activates only when needed
+
+🌍 CULTURALLY AWARE
+
+Heir understands inheritance laws and customs from around the world:
+• Islamic Inheritance (Mirth, Wasiyyah, Waqf)
+• Common Law (US, UK, Australia)
+• Civil Law (France, Germany, Spain)
+• Hindu Succession
+• Jewish Halakhic Law
+• Chinese Family Law
+• And many more...
+
+📱 FEATURES
+
+• Home Screen Widget - Quick access to AI agents
+• Magic Link Login - Secure, passwordless authentication
+• Multi-Language Support - 30+ languages
+• Beneficiary Management - Add and manage heirs easily
+• Contract Dashboard - Monitor your deployed contracts
+
+🔒 PRIVACY FIRST
+
+• End-to-end encrypted communications
+• No private keys stored on servers
+• Your data stays yours
+
+Start planning your digital legacy today with Heir.
+
+Website: https://heir.es
+Support: support@heir.es
+

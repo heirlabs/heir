@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.heir.es/",
+      "service-desc": [
+        {
+          "href": "https://api.heir.es/api/docs/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://api.heir.es/api/docs",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://api.heir.es/api/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

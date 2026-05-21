@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "palestine",
+  "displayName": "Palestine",
+  "legalSystem": "Islamic Law (Sharia)",
+  "intestacyRules": {
+    "rule": "Fara'id shares apply."
+  },
+  "legitime": {
+    "rule": "Max 1/3 bequest."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}
+

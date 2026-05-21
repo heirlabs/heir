@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  
+  <!-- Node.js polyfills for browser compatibility (must be first) -->
+  <script src="/buffer-polyfill.js"></script>
+  <script>
+    if (typeof global === 'undefined') { window.global = window; }
+    if (typeof process === 'undefined') { window.process = { env: {} }; }
+  </script>
+
+  <!-- WebMCP bootstrap: register tools before SPA bundle (agent scanners) -->
+  <script src="/webmcp-bootstrap.js"></script>
+  
+  <!-- Google Consent Mode v2 - Set defaults BEFORE any tracking scripts -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'analytics_storage': 'denied',
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'functionality_storage': 'denied',
+      'personalization_storage': 'denied',
+      'wait_for_update': 500
+    });
+  </script>
+  
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PWPNJ8C7');</script>
+  <!-- End Google Tag Manager -->
+  
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3YTKZ8LP8R"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-3YTKZ8LP8R');
+  </script>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Heir - Secure your digital assets, crypto, and legacy. The #1 smart contract-based intelligent inheritance platform. Setup in 5 minutes." />
+  <meta name="keywords" content="digital inheritance, crypto inheritance, digital will, estate planning, bitcoin inheritance, NFT inheritance" />
+  <meta name="author" content="Heir" />
+  <meta name="robots" content="index, follow" />
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Heir" />
+  <meta property="og:title" content="Heir | Intelligent Inheritance & Estate Planning" />
+  <meta property="og:description" content="Secure your digital assets, crypto, and legacy with Heir. The smart contract-based inheritance platform." />
+  <meta property="og:image" content="/assets/logo-geometric.png" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Heir | Intelligent Inheritance" />
+  <meta name="twitter:description" content="Secure your digital legacy. Setup in 5 minutes." />
+  
+  <!-- Favicon & Icons -->
+  <link rel="icon" type="image/png" href="/assets/logo-geometric.png" />
+  <link rel="apple-touch-icon" href="/assets/logo-geometric.png" />
+  
+  <!-- Preconnect for Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Preload Critical Resources -->
+  <link rel="preload" href="/assets/logo-geometric.png" as="image" />
+  
+  <!-- DNS Prefetch for External Services -->
+  <link rel="dns-prefetch" href="https://telegram.org" />
+  
+  <!-- Fonts with display=swap for better CLS -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet">
+  
+  <!-- Telegram Web App (deferred) -->
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  
+  <title>Heir | Intelligent Inheritance</title>
+  
+  <!-- Organization Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Heir",
+    "url": "https://heir.es",
+    "logo": "https://heir.es/assets/logo-geometric.png",
+    "description": "Intelligent inheritance and estate planning platform using smart contracts",
+    "foundingDate": "2024",
+    "sameAs": []
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PWPNJ8C7"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

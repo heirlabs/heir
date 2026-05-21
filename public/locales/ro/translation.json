@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Se încarcă...",
+    "error": "A apărut o eroare",
+    "getStarted": "Începeți",
+    "learnMore": "Aflați mai multe",
+    "features": "Caracteristici",
+    "pricing": "Prețuri",
+    "whyHeir": "De ce Heir?",
+    "secureLegacy": "Asigurați-vă moștenirea"
+  },
+  "landing": {
+    "heroTitle": "Moștenire Digitală Securizată",
+    "heroSubtitle": "Protejați-vă moștenirea digitală astăzi.",
+    "cta": "Creați testamentul",
+    "comparison": "Comparați cu alții",
+    "setupTime": "Configurare în 5 minute",
+    "priceLabel": "Preț",
+    "timeLabel": "Timp de configurare",
+    "cryptoLabel": "Nativ Crypto",
+    "fastSecure": "Rapid și Sigur",
+    "fastSecureDesc": "Configurați întregul plan de moștenire digitală în câteva minute, nu zile. Pe deplin conform cu reglementările privind activele digitale din {{country}}.",
+    "familyFirst": "Familia Prima",
+    "familyFirstDesc": "Instrumente de colaborare pentru a vă asigura că familia dvs. este informată și protejată, oriunde s-ar afla.",
+    "cryptoNative": "Nativ Crypto",
+    "cryptoNativeDesc": "Construit pentru era digitală. Înțelegem portofelele, cheile și tokenurile.",
+    "inCountry": "în {{country}}",
+    "whyHeir": "De ce Heir în {{country}}?",
+    "feature": "Caracteristică",
+    "traditional": "Tradițional",
+    "readyLegacy": "Sunteți gata să vă asigurați moștenirea?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Moștenire Digitală și Planificare Succesorală",
+    "defaultDescription": "Asigurați-vă activele digitale, criptomonedele și moștenirea cu Heir. Platforma de moștenire bazată pe contracte inteligente."
+  }
+}
+

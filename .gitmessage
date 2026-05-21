@@ -1,0 +1,42 @@
+# <type>(scope): <subject>
+#
+# <body>
+#
+# <footer>
+
+# Type should be one of the following:
+# * feat: A new feature
+# * fix: A bug fix
+# * docs: Documentation only changes
+# * style: Changes that do not affect the meaning of the code
+# * refactor: A code change that neither fixes a bug nor adds a feature
+# * perf: A code change that improves performance
+# * test: Adding missing tests or correcting existing tests
+# * chore: Changes to the build process or auxiliary tools
+# * ci: Changes to CI configuration files and scripts
+# * build: Changes that affect the build system or external dependencies
+
+# Scope is optional and should be a noun describing the section of codebase
+# Examples: api, ui, auth, staking, wizard, tests
+
+# Subject should:
+# * Use the imperative mood ("add" not "added" or "adds")
+# * Not capitalize the first letter
+# * Not end with a period
+# * Be limited to 50 characters or less
+
+# Body should:
+# * Be wrapped at 72 characters
+# * Explain what and why vs. how
+# * Be separated from subject by a blank line
+
+# Footer should contain:
+# * Issue references: Closes #123, Fixes #456, Refs #789
+# * Breaking change notice: BREAKING CHANGE: description
+# * Co-authored-by for pair programming
+
+# Examples:
+# feat(staking): add DEFAI yield generation with tier system
+# fix(auth): resolve login timeout on slow connections
+# docs(api): update estate endpoint documentation
+# feat!: change authentication API (BREAKING CHANGE)

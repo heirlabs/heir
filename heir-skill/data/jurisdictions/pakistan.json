@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "pakistan",
+  "displayName": "Pakistan",
+  "legalSystem": "Islamic Law (Sharia)",
+  "intestacyRules": {
+    "muslim": "Fara'id Rules apply. Sons get 2x Daughters.",
+    "nonMuslim": "Succession Act 1925 applies."
+  },
+  "legitime": {
+    "description": "Strict Forced Heirship",
+    "rule": "Cannot will away more than 1/3 (Wasiyyah)."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

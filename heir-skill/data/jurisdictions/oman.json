@@ -1,0 +1,24 @@
+{
+  "jurisdiction": "oman",
+  "displayName": "Oman",
+  "legalSystem": "Islamic Law (Sharia)",
+  "probateSystem": {
+    "court": "Sharia Court / Personal Status Court",
+    "administration": "Determination of Heirs Deed"
+  },
+  "intestacyRules": {
+    "rule": "Fixed Quranic Shares (Fara'id)",
+    "spouse": "Husband 1/2 or 1/4; Wife 1/4 or 1/8",
+    "children": "Son gets 2x share of Daughter"
+  },
+  "legitime": {
+    "description": "Strict Forced Heirship",
+    "rule": "No bequest to heirs allowed. 2/3 of estate must follow Fara'id."
+  },
+  "willRequirements": {
+    "limit": "Max 1/3 of estate (Wasiyyah) to non-heirs only."
+  },
+  "taxation": {
+    "estateTax": "Generally None (Zakat may apply)"
+  }
+}

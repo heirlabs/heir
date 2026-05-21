@@ -1,0 +1,862 @@
+/**
+ * Filing Components Responsive Styles
+ * 
+ * Mobile-first responsive design for all filing-related components.
+ * Includes responsive layouts, typography scaling, and touch-friendly interactions.
+ */
+
+/* =============================================================================
+   Base Responsive Utilities
+   ============================================================================= */
+
+/* Breakpoints */
+:root {
+  --mobile: 640px;
+  --tablet: 1024px;
+  --desktop: 1200px;
+  
+  /* Responsive spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  
+  /* Responsive typography */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+}
+
+/* Mobile-first responsive grid */
+.filing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 640px) {
+  .filing-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .filing-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+  }
+}
+
+/* =============================================================================
+   NewFiling Page Responsive Layout
+   ============================================================================= */
+
+.new-filing-container {
+  min-height: 100vh;
+  padding: var(--spacing-sm);
+}
+
+@media (min-width: 640px) {
+  .new-filing-container {
+    padding: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .new-filing-container {
+    padding: var(--spacing-xl);
+  }
+}
+
+/* Header responsive design */
+.new-filing-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--glass-surface);
+  backdrop-filter: blur(var(--glass-blur-strong));
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.new-filing-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+@media (min-width: 640px) {
+  .new-filing-header-content {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    flex-wrap: nowrap;
+  }
+}
+
+.new-filing-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff 0%, #cfb53b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (min-width: 640px) {
+  .new-filing-title {
+    font-size: var(--text-2xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .new-filing-title {
+    font-size: var(--text-3xl);
+  }
+}
+
+/* Progress bar responsive design */
+.filing-progress-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .filing-progress-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+  }
+}
+
+.progress-line {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .progress-line {
+    display: block;
+    position: absolute;
+    top: 24px;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background: var(--color-border);
+  }
+}
+
+.filing-step-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  position: relative;
+  z-index: 1;
+  padding: var(--spacing-sm);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .filing-step-item {
+    flex-direction: column;
+    text-align: center;
+    flex: 1;
+    padding: var(--spacing-md);
+  }
+}
+
+.filing-step-item.active {
+  background: rgba(207, 181, 59, 0.1);
+  border: 1px solid rgba(207, 181, 59, 0.3);
+}
+
+.filing-step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border: 2px solid;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .filing-step-circle {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--spacing-sm);
+  }
+}
+
+.filing-step-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .filing-step-label {
+    font-size: var(--text-base);
+  }
+}
+
+.filing-step-description {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .filing-step-description {
+    display: block;
+    margin-top: var(--spacing-xs);
+  }
+}
+
+/* =============================================================================
+   Filing Form Components Responsive Design
+   ============================================================================= */
+
+.filing-form-content {
+  background: var(--glass-surface);
+  backdrop-filter: blur(var(--glass-blur-strong));
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+@media (min-width: 640px) {
+  .filing-form-content {
+    border-radius: 24px;
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+  }
+}
+
+/* Dynamic Filing Form responsive sections */
+.filing-form-section {
+  margin-bottom: var(--spacing-lg);
+  background: var(--color-surface);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .filing-form-section {
+    margin-bottom: var(--spacing-xl);
+    border-radius: 16px;
+  }
+}
+
+.filing-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .filing-section-header {
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+}
+
+.filing-section-header:hover {
+  background: var(--color-surface);
+}
+
+.filing-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+@media (min-width: 640px) {
+  .filing-section-title {
+    gap: var(--spacing-md);
+    font-size: var(--text-lg);
+  }
+}
+
+.filing-section-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #cfb53b 0%, #b8860b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .filing-section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+}
+
+.filing-section-content {
+  padding: 0 var(--spacing-md) var(--spacing-md);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 640px) {
+  .filing-section-content {
+    padding: 0 var(--spacing-xl) var(--spacing-xl);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+  }
+}
+
+/* =============================================================================
+   Form Fields Responsive Design
+   ============================================================================= */
+
+.filing-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+.filing-field-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+@media (min-width: 640px) {
+  .filing-field-label {
+    font-size: var(--text-base);
+  }
+}
+
+.filing-form-input,
+.filing-form-select,
+.filing-form-textarea {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .filing-form-input,
+  .filing-form-select,
+  .filing-form-textarea {
+    border-radius: 10px;
+    padding: var(--spacing-md);
+    font-size: var(--text-base);
+  }
+}
+
+.filing-form-input:focus,
+.filing-form-select:focus,
+.filing-form-textarea:focus {
+  border-color: #cfb53b;
+  box-shadow: 0 0 0 2px rgba(207, 181, 59, 0.2);
+}
+
+.filing-form-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+@media (min-width: 640px) {
+  .filing-form-textarea {
+    min-height: 100px;
+  }
+}
+
+/* Field grid layouts */
+.filing-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 640px) {
+  .filing-field-row {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .filing-field-row.three-columns {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* =============================================================================
+   Repeatable Sections Responsive Design
+   ============================================================================= */
+
+.filing-repeatable-section {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  margin-bottom: var(--spacing-md);
+  background: var(--color-surface);
+}
+
+@media (min-width: 640px) {
+  .filing-repeatable-section {
+    border-radius: 12px;
+    margin-bottom: var(--spacing-lg);
+  }
+}
+
+.filing-repeatable-header {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-surface);
+}
+
+@media (min-width: 640px) {
+  .filing-repeatable-header {
+    padding: var(--spacing-md);
+  }
+}
+
+.filing-repeatable-title {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 640px) {
+  .filing-repeatable-title {
+    font-size: var(--text-base);
+  }
+}
+
+.filing-repeatable-content {
+  padding: var(--spacing-md);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 640px) {
+  .filing-repeatable-content {
+    padding: var(--spacing-lg);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+  }
+}
+
+.filing-add-button {
+  background: rgba(207, 181, 59, 0.1);
+  border: 1px solid rgba(207, 181, 59, 0.3);
+  border-radius: 6px;
+  color: #cfb53b;
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .filing-add-button {
+    border-radius: 8px;
+    padding: var(--spacing-md);
+    font-size: var(--text-base);
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+.filing-add-button:hover {
+  background: rgba(207, 181, 59, 0.2);
+}
+
+.filing-remove-button {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 4px;
+  color: #ef4444;
+  padding: var(--spacing-xs);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transition: all 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .filing-remove-button {
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.filing-remove-button:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* =============================================================================
+   Payment Step Responsive Design
+   ============================================================================= */
+
+.filing-payment-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+@media (min-width: 1024px) {
+  .filing-payment-container {
+    gap: var(--spacing-xl);
+  }
+}
+
+.filing-fee-breakdown {
+  background: var(--color-surface);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .filing-fee-breakdown {
+    border-radius: 16px;
+  }
+}
+
+.filing-priority-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+}
+
+@media (min-width: 640px) {
+  .filing-priority-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .filing-priority-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.filing-priority-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: var(--spacing-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .filing-priority-card {
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+  }
+}
+
+.filing-priority-card:hover {
+  transform: scale(1.02);
+}
+
+.filing-priority-card.selected {
+  background: rgba(207, 181, 59, 0.1);
+  border-color: #cfb53b;
+}
+
+/* =============================================================================
+   Navigation Footer Responsive Design
+   ============================================================================= */
+
+.filing-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .filing-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-xl);
+  }
+}
+
+.filing-footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+@media (min-width: 640px) {
+  .filing-footer-actions {
+    flex-direction: row;
+    gap: var(--spacing-md);
+  }
+}
+
+.filing-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  min-height: 44px; /* Touch-friendly minimum */
+}
+
+@media (min-width: 640px) {
+  .filing-button {
+    border-radius: 12px;
+    font-size: var(--text-base);
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+}
+
+.filing-button.primary {
+  background: linear-gradient(135deg, #cfb53b 0%, #b8860b 100%);
+  color: var(--color-bg);
+  box-shadow: 0 4px 20px rgba(207, 181, 59, 0.3);
+}
+
+.filing-button.secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.filing-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =============================================================================
+   Document Uploader Responsive Design
+   ============================================================================= */
+
+.filing-document-uploader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.filing-upload-area {
+  border: 2px dashed var(--color-border-strong);
+  border-radius: 8px;
+  padding: var(--spacing-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .filing-upload-area {
+    border-radius: 12px;
+    padding: var(--spacing-2xl);
+  }
+}
+
+.filing-upload-area:hover {
+  border-color: rgba(207, 181, 59, 0.5);
+  background: rgba(207, 181, 59, 0.05);
+}
+
+.filing-upload-area.dragover {
+  border-color: #cfb53b;
+  background: rgba(207, 181, 59, 0.1);
+}
+
+.filing-document-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.filing-document-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .filing-document-item {
+    border-radius: 12px;
+  }
+}
+
+/* =============================================================================
+   Modal Responsive Design
+   ============================================================================= */
+
+.filing-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--spacing-md);
+}
+
+.filing-modal-content {
+  background: var(--glass-surface-strong);
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  padding: var(--spacing-lg);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (min-width: 640px) {
+  .filing-modal-content {
+    border-radius: 24px;
+    padding: var(--spacing-xl);
+  }
+}
+
+/* =============================================================================
+   Error and Success Messages
+   ============================================================================= */
+
+.filing-message {
+  border-radius: 8px;
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+@media (min-width: 640px) {
+  .filing-message {
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-md);
+  }
+}
+
+.filing-message.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.filing-message.success {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #86efac;
+}
+
+.filing-message.warning {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fcd34d;
+}
+
+.filing-message.info {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
+}
+
+/* =============================================================================
+   Accessibility Improvements
+   ============================================================================= */
+
+/* Focus visibility */
+.filing-button:focus,
+.filing-form-input:focus,
+.filing-form-select:focus,
+.filing-form-textarea:focus {
+  outline: 2px solid #cfb53b;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .filing-form-input,
+  .filing-form-select,
+  .filing-form-textarea {
+    border-width: 2px;
+  }
+  
+  .filing-button.primary {
+    background: #cfb53b;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark/Light mode is now handled by the [data-theme] CSS variable system in index.css */

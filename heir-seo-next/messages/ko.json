@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "title": "Heir - 안전한 디지털 상속 & 암호화폐 유산 계획",
+    "description": "가족을 위해 디지털 자산, 암화화폐, 온라인 계정을 보호하세요. GDPR 준수 안전한 디지털 상속 플랫폼, 65,100원부터.",
+    "keywords": "디지털 상속, 암호화폐 유산 계획, 디지털 유언장, 암화화폐 상속, 디지털 자산 보호, 비트코인 상속, 이더리움 유산 계획"
+  },
+  "navigation": {
+    "home": "홈",
+    "features": "기능",
+    "pricing": "요금",
+    "about": "소개",
+    "contact": "연락처",
+    "blog": "블로그",
+    "docs": "문서",
+    "login": "로그인",
+    "signup": "시작하기"
+  },
+  "common": {
+    "loading": "로딩 중...",
+    "error": "오류가 발생했습니다",
+    "success": "성공",
+    "cancel": "취소",
+    "submit": "제출",
+    "continue": "계속",
+    "back": "뒤로",
+    "next": "다음",
+    "finish": "완료",
+    "save": "저장",
+    "edit": "편집",
+    "delete": "삭제",
+    "confirm": "확인",
+    "learnMore": "더 알아보기",
+    "getStarted": "시작하기",
+    "freeTrial": "무료 체험",
+    "contactSupport": "지원 센터 문의"
+  },
+  "hero": {
+    "headline": "디지털 유산을 보호하세요",
+    "subheadline": "GDPR 준수 상속 플랫폼으로 가족을 위해 암화화폐, 디지털 자산, 온라인 계정을 보호하세요.",
+    "ctaPrimary": "내 자산 보호",
+    "ctaSecondary": "데모 보기",
+    "trustBadge": "전 세계 10,000이상의 가족이 신뢰",
+    "videoAlt": "Heir 디지털 상속 플랫폼 데모"
+  },
+  "footer": {
+    "copyright": "© 2024 Heir. 모든 권리가 보호됩니다."
+  },
+  "seo": {
+    "alternateUrls": {
+      "en": "https://heir.es/en",
+      "es": "https://heir.es/es",
+      "de": "https://heir.es/de",
+      "fr": "https://heir.es/fr",
+      "it": "https://heir.es/it",
+      "nl": "https://heir.es/nl",
+      "pt": "https://heir.es/pt",
+      "ja": "https://heir.es/ja",
+      "ko": "https://heir.es/ko",
+      "ar": "https://heir.es/ar"
+    }
+  }
+}

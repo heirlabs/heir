@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "ivory-coast",
+  "displayName": "Ivory Coast (Côte d'Ivoire)",
+  "legalSystem": "Civil Law (French based)",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse 1/4, Children 3/4."
+  },
+  "legitime": {
+    "description": "Reserve",
+    "rule": "Follows French model (Reserve vs Disposable Portion)."
+  },
+  "taxation": {
+    "inheritanceTax": "Progressive tax applies."
+  }
+}
+

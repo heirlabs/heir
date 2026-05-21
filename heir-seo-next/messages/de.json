@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "title": "Heir - Sichere Digitale Erbschaft & Krypto-Nachlassplanung",
+    "description": "Schützen Sie Ihre digitalen Vermögenswerte, Kryptowährungen und Online-Konten für Ihre Familie. Sichere, GDPR-konforme digitale Erbschaftsplattform ab 49€.",
+    "keywords": "digitale erbschaft, krypto nachlassplanung, digitales testament, kryptowährung erbschaft, digitale vermögenswerte schutz, bitcoin erbschaft, ethereum nachlassplanung"
+  },
+  "navigation": {
+    "home": "Startseite",
+    "features": "Funktionen",
+    "pricing": "Preise",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "blog": "Blog",
+    "docs": "Dokumentation",
+    "login": "Anmelden",
+    "signup": "Loslegen"
+  },
+  "common": {
+    "loading": "Lädt...",
+    "error": "Ein Fehler ist aufgetreten",
+    "success": "Erfolgreich",
+    "cancel": "Abbrechen",
+    "submit": "Absenden",
+    "continue": "Weiter",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "save": "Speichern",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "confirm": "Bestätigen",
+    "learnMore": "Mehr erfahren",
+    "getStarted": "Loslegen",
+    "freeTrial": "Kostenlose Testversion",
+    "contactSupport": "Support kontaktieren"
+  },
+  "hero": {
+    "headline": "Sichern Sie Ihr Digitales Erbe",
+    "subheadline": "Schützen Sie Ihre Kryptowährungen, digitalen Vermögenswerte und Online-Konten für Ihre Familie mit unserer GDPR-konformen Erbschaftsplattform.",
+    "ctaPrimary": "Meine Vermögenswerte Schützen",
+    "ctaSecondary": "Demo Ansehen",
+    "trustBadge": "Vertraut von über 10.000 Familien weltweit",
+    "videoAlt": "Heir digitale Erbschaftsplattform Demo"
+  },
+  "features": {
+    "title": "Vollständiger Schutz Digitaler Vermögenswerte",
+    "subtitle": "Alles was Sie brauchen, um Ihr digitales Erbe zu sichern und die Zukunft Ihrer Familie zu schützen.",
+    "cryptoInheritance": {
+      "title": "Kryptowährungs-Erbschaft",
+      "description": "Sichere Multi-Signature-Erbschaft für Bitcoin, Ethereum, DeFi und 100+ Kryptowährungen."
+    },
+    "digitalAssets": {
+      "title": "Schutz Digitaler Vermögenswerte",
+      "description": "Schützen Sie alle Ihre Online-Konten, Passwörter und digitalen Dateien in einem sicheren Tresor."
+    },
+    "secureVault": {
+      "title": "Militärische Sicherheit",
+      "description": "Zero-Knowledge-Verschlüsselung mit verteilter Speicherung und Multi-Faktor-Authentifizierung."
+    },
+    "legalCompliance": {
+      "title": "Rechtliche Konformität",
+      "description": "GDPR-konform mit rechtlicher Gültigkeit in 15+ Ländern. Von Anwälten geprüfte Vorlagen."
+    },
+    "emergencyAccess": {
+      "title": "Notfall-Zugang",
+      "description": "Zeitgesperrter Notfall-Zugang für Begünstigte mit anpassbaren Wartezeiten."
+    },
+    "multiSigSecurity": {
+      "title": "Multi-Signature-Sicherheit",
+      "description": "Erweiterte kryptographische Sicherheit mit mehreren Schlüsseln für Vermögenszugang."
+    }
+  },
+  "pricing": {
+    "title": "Wählen Sie Ihren Schutzplan",
+    "subtitle": "Beginnen Sie noch heute mit der Sicherung Ihres digitalen Erbes mit transparenten Preisen und ohne versteckte Gebühren.",
+    "basic": {
+      "name": "Basic",
+      "description": "Wesentlicher Schutz für Einzelpersonen",
+      "features": [
+        "Bis zu 10 digitale Vermögenswerte",
+        "Grundlegende Erbschaftsplanung",
+        "E-Mail-Support",
+        "2 Begünstigte",
+        "Standard-Sicherheit"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "Vollständiger Schutz für Familien",
+      "features": [
+        "Unbegrenzte digitale Vermögenswerte",
+        "Erweiterte Erbschaftsplanung",
+        "Prioritäts-Support",
+        "Bis zu 5 Begünstigte",
+        "Militärische Sicherheit",
+        "Rechtliche Dokumentvorlagen",
+        "Notfall-Zugang"
+      ]
+    },
+    "family": {
+      "name": "Familie",
+      "description": "Unternehmens-Schutz",
+      "features": [
+        "Alles in Premium",
+        "Bis zu 10 Begünstigte",
+        "Familien-Tresor-Sharing",
+        "Dedizierter Support",
+        "Individuelle rechtliche Prüfung",
+        "Multi-Signature-Sicherheit",
+        "Vollservice-Setup"
+      ]
+    },
+    "currency": "€",
+    "billingMonthly": "Monatlich",
+    "billingYearly": "Jährlich (2 Monate gratis)",
+    "popularPlan": "Beliebtester Plan",
+    "choosePlan": "Plan Wählen",
+    "contactSales": "Vertrieb Kontaktieren"
+  },
+  "testimonials": {
+    "title": "Vertraut von Familien Weltweit",
+    "subtitle": "Sehen Sie, warum tausende von Familien Heir wählen, um ihr digitales Erbe zu schützen.",
+    "testimonials": [
+      {
+        "quote": "Heir gab mir die Gewissheit, dass meine Bitcoin und digitalen Vermögenswerte für meine Kinder geschützt sind. Die Einrichtung war unglaublich einfach.",
+        "author": "Sarah Johnson",
+        "role": "Software-Ingenieurin",
+        "company": "Tech Corp"
+      },
+      {
+        "quote": "Als Krypto-Investor brauchte ich einen sicheren Weg, meine Vermögenswerte an meine Familie zu übertragen. Heirs Multi-Signature-Sicherheit ist genau das, was ich suchte.",
+        "author": "Michael Chen",
+        "role": "Krypto-Investor",
+        "company": "DeFi Fund"
+      },
+      {
+        "quote": "Die GDPR-Konformität und der europäische Datenschutz waren entscheidend für unsere Familie. Heir lieferte genau das, was wir brauchten.",
+        "author": "Anna Mueller",
+        "role": "Datenschutz-Beraterin",
+        "company": "Security First"
+      }
+    ]
+  },
+  "footer": {
+    "company": {
+      "title": "Heir",
+      "description": "Sichere digitale Erbschaftsplattform zum Schutz der digitalen Vermögenswerte und Kryptowährungen von Familien weltweit."
+    },
+    "links": {
+      "product": {
+        "title": "Produkt",
+        "features": "Funktionen",
+        "pricing": "Preise",
+        "security": "Sicherheit",
+        "integrations": "Integrationen"
+      },
+      "company": {
+        "title": "Unternehmen",
+        "about": "Über Uns",
+        "blog": "Blog",
+        "careers": "Karriere",
+        "press": "Presse"
+      },
+      "legal": {
+        "title": "Rechtliches",
+        "privacy": "Datenschutzerklärung",
+        "terms": "Nutzungsbedingungen",
+        "cookies": "Cookie-Richtlinie",
+        "compliance": "Compliance"
+      },
+      "support": {
+        "title": "Support",
+        "help": "Hilfe-Center",
+        "contact": "Kontakt",
+        "status": "Service-Status",
+        "documentation": "API-Dokumentation"
+      }
+    },
+    "social": {
+      "twitter": "Auf Twitter folgen",
+      "linkedin": "Auf LinkedIn verbinden",
+      "github": "Auf GitHub bewerten",
+      "discord": "Discord beitreten"
+    },
+    "newsletter": {
+      "title": "Bleiben Sie informiert",
+      "description": "Erhalten Sie die neuesten Updates zu digitaler Erbschaft und Kryptowährungs-Sicherheit.",
+      "placeholder": "E-Mail eingeben",
+      "subscribe": "Abonnieren"
+    },
+    "copyright": "© 2024 Heir. Alle Rechte vorbehalten."
+  },
+  "seo": {
+    "keywords": {
+      "primary": ["digitale erbschaft", "krypto nachlassplanung", "kryptowährung erbschaft"],
+      "secondary": ["digitales testament", "bitcoin erbschaft", "ethereum nachlassplanung", "digitale vermögenswerte schutz"],
+      "longtail": ["wie kryptowährung erben", "digitale vermögenswerte nachlassplanung", "krypto erbschaftsplanung"]
+    },
+    "alternateUrls": {
+      "en": "https://heir.es/en",
+      "es": "https://heir.es/es",
+      "de": "https://heir.es/de",
+      "fr": "https://heir.es/fr",
+      "it": "https://heir.es/it",
+      "nl": "https://heir.es/nl",
+      "pt": "https://heir.es/pt",
+      "ja": "https://heir.es/ja",
+      "ko": "https://heir.es/ko",
+      "ar": "https://heir.es/ar"
+    }
+  }
+}

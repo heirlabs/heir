@@ -1,0 +1,43 @@
+{
+  "jurisdiction": "mexico",
+  "displayName": "Mexico",
+  "legalSystem": "Civil Law (Federal and State Civil Codes)",
+  "probateSystem": {
+    "court": "Family Court",
+    "jurisdiction": "Domicile of deceased",
+    "administration": "Executor (Albacea) is mandatory"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "spouseShare": "If spouse has no assets, spouse gets same share as a child. If spouse has assets < child's share, gets difference.",
+      "childrenShare": "Equal shares."
+    },
+    "spouseOnly": "100% (if no descendants/ascendants/siblings)",
+    "parents": "Inherit if no descendants. Share with spouse (50/50)."
+  },
+  "legitime": {
+    "description": "Testamentary Freedom (Libertad de Testar)",
+    "status": "Generally High. Unlike other Civil Law countries, Mexico does NOT have strict forced heirship quotas.",
+    "exception": "Duty to Provide Maintenance (Alimentos): Must leave enough for minors, disabled children, or spouse without means. If omitted, the will is 'inofficious' and can be challenged for support."
+  },
+  "willRequirements": {
+    "minimumAge": 16 (14 in some states),
+    "capacity": "Sound mind",
+    "types": {
+      "publicOpen": "Notarial Will (Testamento Público Abierto) - Most common/secure.",
+      "holographic": "Abolished in many states (including Mexico City) to reduce fraud."
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "Family conglomerates",
+    "considerations": "Fideicomiso (Trust) is widely used for control."
+  },
+  "taxation": {
+    "estateTax": "NONE",
+    "inheritanceTax": "NONE (Exempt from ISR - Income Tax)",
+    "conditions": "Must be reported on tax return if > 10 million MXN to avoid it being treated as income."
+  },
+  "culturalFactors": {
+    "traditional": "September 'Month of the Will' campaigns promote estate planning."
+  }
+}

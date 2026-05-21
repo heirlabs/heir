@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "nicaragua",
+  "displayName": "Nicaragua",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Testamentary Freedom with Alimony",
+    "rule": "Testator must leave enough for maintenance of spouse/disabled children."
+  },
+  "taxation": {
+    "inheritanceTax": "1% to 4% (Gratuitous Transfer Tax)."
+  }
+}

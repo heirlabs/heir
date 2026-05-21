@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Memuatkan...",
+    "error": "Ralat berlaku",
+    "getStarted": "Mulakan",
+    "learnMore": "Ketahui lebih lanjut",
+    "features": "Ciri-ciri",
+    "pricing": "Harga",
+    "whyHeir": "Mengapa Heir?",
+    "secureLegacy": "Lindungi warisan anda"
+  },
+  "landing": {
+    "heroTitle": "Warisan Digital Selamat",
+    "heroSubtitle": "Lindungi warisan digital anda hari ini.",
+    "cta": "Cipta wasiat anda",
+    "comparison": "Bandingkan dengan lain",
+    "setupTime": "Persediaan 5 minit",
+    "priceLabel": "Harga",
+    "timeLabel": "Masa persediaan",
+    "cryptoLabel": "Crypto Native",
+    "fastSecure": "Cepat & Selamat",
+    "fastSecureDesc": "Sediakan keseluruhan pelan warisan digital anda dalam beberapa minit, bukan hari. Mematuhi sepenuhnya peraturan aset digital di {{country}}.",
+    "familyFirst": "Keluarga Didahulukan",
+    "familyFirstDesc": "Alat kerjasama untuk memastikan keluarga anda dimaklumkan dan dilindungi, di mana sahaja mereka berada.",
+    "cryptoNative": "Crypto Native",
+    "cryptoNativeDesc": "Dibina untuk era digital. Kami memahami dompet, kunci dan token.",
+    "inCountry": "di {{country}}",
+    "whyHeir": "Mengapa Heir di {{country}}?",
+    "feature": "Ciri",
+    "traditional": "Tradisional",
+    "readyLegacy": "Bersedia untuk melindungi warisan anda?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Warisan Digital & Perancangan Harta Pusaka",
+    "defaultDescription": "Lindungi aset digital, kripto dan warisan anda dengan Heir. Platform warisan berasaskan kontrak pintar."
+  }
+}
+

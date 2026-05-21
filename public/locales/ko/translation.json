@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "로딩 중...",
+    "error": "오류가 발생했습니다",
+    "getStarted": "시작하기",
+    "learnMore": "자세히 알아보기",
+    "features": "기능",
+    "pricing": "가격",
+    "whyHeir": "왜 Heir인가?",
+    "secureLegacy": "유산을 보호하세요"
+  },
+  "landing": {
+    "heroTitle": "안전한 디지털 유산",
+    "heroSubtitle": "오늘 당신의 디지털 유산을 보호하세요.",
+    "cta": "유언장 작성하기",
+    "comparison": "다른 서비스와 비교",
+    "setupTime": "5분 설정",
+    "priceLabel": "가격",
+    "timeLabel": "설정 시간",
+    "cryptoLabel": "암호화폐 네이티브",
+    "fastSecure": "빠르고 안전한",
+    "fastSecureDesc": "며칠이 아닌 몇 분 만에 전체 디지털 유산 계획을 설정하세요. {{country}}의 디지털 자산 규정을 완전히 준수합니다.",
+    "familyFirst": "가족 우선",
+    "familyFirstDesc": "가족이 어디에 있든 정보를 얻고 보호받을 수 있는 협업 도구입니다.",
+    "cryptoNative": "암호화폐 네이티브",
+    "cryptoNativeDesc": "디지털 시대를 위해 구축되었습니다. 지갑, 키, 토큰을 이해합니다.",
+    "inCountry": "{{country}}에서",
+    "whyHeir": "왜 {{country}}에서 Heir인가?",
+    "feature": "기능",
+    "traditional": "전통적",
+    "readyLegacy": "유산을 보호할 준비가 되셨나요?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | 디지털 상속 및 유산 계획",
+    "defaultDescription": "Heir로 디지털 자산, 암호화폐 및 유산을 보호하세요. 스마트 계약 기반 상속 플랫폼입니다."
+  }
+}
+

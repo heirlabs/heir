@@ -1,0 +1,20 @@
+{
+  "jurisdiction": "philippines",
+  "displayName": "Philippines",
+  "legalSystem": "Mixed (Civil Law with Common Law/Spanish influence + Muslim Code)",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse gets a child's share (Equal shares)",
+    "spouseOnly": "1/2 (if siblings exist, who take 1/2)"
+  },
+  "legitime": {
+    "description": "Forced Heirship",
+    "rates": {
+      "legitimateChildren": "1/2 of estate",
+      "spouse": "A child's share (taken from Free Portion)",
+      "illegitimateChildren": "1/2 of a legitimate child's share"
+    }
+  },
+  "taxation": {
+    "estateTax": "Flat 6% on Net Estate (TRAIN Law)."
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "title": "Heir - Secure Digital Inheritance & Crypto Estate Planning",
+    "description": "Protect your digital assets, cryptocurrency, and online accounts for your family. Secure, GDPR-compliant digital inheritance platform starting at €49.",
+    "keywords": "digital inheritance, crypto estate planning, digital will, cryptocurrency inheritance, digital assets protection, bitcoin inheritance, ethereum estate planning"
+  },
+  "navigation": {
+    "home": "Home",
+    "features": "Features",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "blog": "Blog",
+    "docs": "Documentation",
+    "login": "Login",
+    "signup": "Get Started"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "continue": "Continue",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "learnMore": "Learn More",
+    "getStarted": "Get Started",
+    "freeTrial": "Start Free Trial",
+    "contactSupport": "Contact Support"
+  },
+  "hero": {
+    "headline": "Secure Your Digital Legacy",
+    "subheadline": "Protect your cryptocurrency, digital assets, and online accounts for your family with our GDPR-compliant inheritance platform.",
+    "ctaPrimary": "Protect My Assets",
+    "ctaSecondary": "Watch Demo",
+    "trustBadge": "Trusted by 10,000+ families worldwide",
+    "videoAlt": "Heir digital inheritance platform demo"
+  },
+  "features": {
+    "title": "Complete Digital Estate Protection",
+    "subtitle": "Everything you need to secure your digital legacy and protect your family's future.",
+    "cryptoInheritance": {
+      "title": "Cryptocurrency Inheritance",
+      "description": "Secure multi-signature inheritance for Bitcoin, Ethereum, DeFi, and 100+ cryptocurrencies."
+    },
+    "digitalAssets": {
+      "title": "Digital Assets Protection",
+      "description": "Protect all your online accounts, passwords, and digital files in one secure vault."
+    },
+    "secureVault": {
+      "title": "Military-Grade Security",
+      "description": "Zero-knowledge encryption with distributed storage and multi-factor authentication."
+    },
+    "legalCompliance": {
+      "title": "Legal Compliance",
+      "description": "GDPR compliant with legal validity in 15+ countries. Attorney-reviewed templates."
+    },
+    "emergencyAccess": {
+      "title": "Emergency Access",
+      "description": "Time-locked emergency access for beneficiaries with customizable waiting periods."
+    },
+    "multiSigSecurity": {
+      "title": "Multi-Signature Security",
+      "description": "Advanced cryptographic security requiring multiple keys for asset access."
+    }
+  },
+  "pricing": {
+    "title": "Choose Your Protection Plan",
+    "subtitle": "Start securing your digital legacy today with transparent pricing and no hidden fees.",
+    "basic": {
+      "name": "Basic",
+      "description": "Essential protection for individuals",
+      "features": [
+        "Up to 10 digital assets",
+        "Basic inheritance planning",
+        "Email support",
+        "2 beneficiaries",
+        "Standard security"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "Complete protection for families",
+      "features": [
+        "Unlimited digital assets",
+        "Advanced inheritance planning",
+        "Priority support",
+        "Up to 5 beneficiaries",
+        "Military-grade security",
+        "Legal document templates",
+        "Emergency access"
+      ]
+    },
+    "family": {
+      "name": "Family",
+      "description": "Enterprise-grade protection",
+      "features": [
+        "Everything in Premium",
+        "Up to 10 beneficiaries",
+        "Family vault sharing",
+        "Dedicated support",
+        "Custom legal review",
+        "Multi-signature security",
+        "White-glove setup"
+      ]
+    },
+    "currency": "€",
+    "billingMonthly": "Monthly",
+    "billingYearly": "Yearly (2 months free)",
+    "popularPlan": "Most Popular",
+    "choosePlan": "Choose Plan",
+    "contactSales": "Contact Sales"
+  },
+  "testimonials": {
+    "title": "Trusted by Families Worldwide",
+    "subtitle": "See why thousands of families choose Heir to protect their digital legacy.",
+    "testimonials": [
+      {
+        "quote": "Heir gave me peace of mind knowing my Bitcoin and digital assets are protected for my children. The setup was incredibly easy.",
+        "author": "Sarah Johnson",
+        "role": "Software Engineer",
+        "company": "Tech Corp"
+      },
+      {
+        "quote": "As a crypto investor, I needed a secure way to pass my assets to my family. Heir's multi-signature security is exactly what I was looking for.",
+        "author": "Michael Chen",
+        "role": "Crypto Investor",
+        "company": "DeFi Fund"
+      },
+      {
+        "quote": "The GDPR compliance and European data protection was crucial for our family. Heir delivered exactly what we needed.",
+        "author": "Anna Mueller",
+        "role": "Privacy Consultant",
+        "company": "Security First"
+      }
+    ]
+  },
+  "footer": {
+    "company": {
+      "title": "Heir",
+      "description": "Secure digital inheritance platform protecting families' digital assets and cryptocurrency worldwide."
+    },
+    "links": {
+      "product": {
+        "title": "Product",
+        "features": "Features",
+        "pricing": "Pricing",
+        "security": "Security",
+        "integrations": "Integrations"
+      },
+      "company": {
+        "title": "Company",
+        "about": "About Us",
+        "blog": "Blog",
+        "careers": "Careers",
+        "press": "Press"
+      },
+      "legal": {
+        "title": "Legal",
+        "privacy": "Privacy Policy",
+        "terms": "Terms of Service",
+        "cookies": "Cookie Policy",
+        "compliance": "Compliance"
+      },
+      "support": {
+        "title": "Support",
+        "help": "Help Center",
+        "contact": "Contact Us",
+        "status": "Service Status",
+        "documentation": "API Documentation"
+      }
+    },
+    "social": {
+      "twitter": "Follow on Twitter",
+      "linkedin": "Connect on LinkedIn",
+      "github": "Star on GitHub",
+      "discord": "Join Discord"
+    },
+    "newsletter": {
+      "title": "Stay Updated",
+      "description": "Get the latest updates on digital inheritance and cryptocurrency security.",
+      "placeholder": "Enter your email",
+      "subscribe": "Subscribe"
+    },
+    "copyright": "© 2024 Heir. All rights reserved."
+  },
+  "seo": {
+    "keywords": {
+      "primary": ["digital inheritance", "crypto estate planning", "cryptocurrency inheritance"],
+      "secondary": ["digital will", "bitcoin inheritance", "ethereum estate planning", "digital assets protection"],
+      "longtail": ["how to inherit cryptocurrency", "digital asset estate planning", "crypto inheritance planning"]
+    },
+    "alternateUrls": {
+      "en": "https://heir.es/en",
+      "es": "https://heir.es/es",
+      "de": "https://heir.es/de",
+      "fr": "https://heir.es/fr",
+      "it": "https://heir.es/it",
+      "nl": "https://heir.es/nl",
+      "pt": "https://heir.es/pt",
+      "ja": "https://heir.es/ja",
+      "ko": "https://heir.es/ko",
+      "ar": "https://heir.es/ar"
+    }
+  }
+}

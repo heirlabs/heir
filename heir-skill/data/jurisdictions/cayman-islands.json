@@ -1,0 +1,17 @@
+{
+  "jurisdiction": "cayman-islands",
+  "displayName": "Cayman Islands",
+  "legalSystem": "Common Law (English based)",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse 50%, Children 50%.",
+    "spouseOnly": "100%."
+  },
+  "legitime": {
+    "description": "Absolute Testamentary Freedom",
+    "rule": "No forced heirship. Cayman law expressly protects Cayman trusts/wills from forced heirship claims of the testator's home country (Firewall Legislation)."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}
+

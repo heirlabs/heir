@@ -1,0 +1,14 @@
+# Fastlane secrets
+play-store-key.json
+*.p12
+*.json
+
+# Fastlane generated files
+report.xml
+Preview.html
+screenshots/
+test_output/
+
+# Temporary files
+*.tmp
+

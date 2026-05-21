@@ -1,0 +1,17 @@
+{
+  "jurisdiction": "british-virgin-islands",
+  "displayName": "British Virgin Islands",
+  "legalSystem": "Common Law",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse gets personal chattels + 1/3 of estate. Children get 2/3.",
+    "spouseOnly": "100%."
+  },
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Generally free. BVI trusts are protected against foreign forced heirship rules."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}
+

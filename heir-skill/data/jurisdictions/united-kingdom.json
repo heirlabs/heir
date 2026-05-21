@@ -1,0 +1,127 @@
+{
+  "jurisdiction": "united-kingdom",
+  "displayName": "United Kingdom",
+  "legalSystem": "Common Law (Multiple Jurisdictions)",
+  "federalStructure": {
+    "type": "devolved_union",
+    "jurisdictionLevel": "country_specific",
+    "countries": ["england_wales", "scotland", "northern_ireland"],
+    "constitutionalAuthority": "devolved_jurisdiction"
+  },
+  "inheritanceLaw": {
+    "testamentaryFreedom": "high",
+    "familyProvision": "limited_discretionary",
+    "forcedHeirship": false,
+    "willRequirements": {
+      "written": true,
+      "signed": true,
+      "witnessed": true,
+      "witnessCount": 2
+    }
+  },
+  "jurisdictionalVariations": {
+    "england_wales": {
+      "act": "Wills_Act_1837_Administration_of_Estates_Act_1925",
+      "familyProvision": "Inheritance_Family_Provision_Act_1975",
+      "reasonableProvision": "discretionary_court_award"
+    },
+    "scotland": {
+      "act": "Succession_Scotland_Act_1964",
+      "legalRights": "jus_relictae_jus_relictorum_legitim",
+      "priorRights": "surviving_spouse_priority"
+    },
+    "northernIreland": {
+      "act": "Wills_and_Administration_Proceedings_Northern_Ireland_Order_1994",
+      "familyProvision": "similar_to_england_wales"
+    }
+  },
+  "intestacyRules": {
+    "england_wales": {
+      "spouseAndChildren": {
+        "spouseShare": "personal_chattels_plus_statutory_legacy_322000_plus_half_remainder",
+        "childrenShare": "half_remainder_equal_shares"
+      },
+      "spouseOnly": "100_percent",
+      "childrenOnly": "equal_shares"
+    },
+    "scotland": {
+      "priorRights": {
+        "dwellingHouse": "up_to_473000",
+        "furniture": "up_to_29000",
+        "cash": "up_to_50000_or_89000"
+      },
+      "legalRights": "one_third_or_half_moveable_estate"
+    }
+  },
+  "willTypes": {
+    "england_wales": {
+      "formal": {
+        "written": true,
+        "signed": true,
+        "witnesses": 2,
+        "simultaneous_presence": true
+      },
+      "privileged": {
+        "military_service": true,
+        "mariners": true,
+        "informal_valid": true
+      }
+    },
+    "scotland": {
+      "holograph": {
+        "handwritten": true,
+        "no_witnesses": true,
+        "testator_signature": true
+      },
+      "attested": {
+        "witnessed": true,
+        "formal_requirements": true
+      }
+    }
+  },
+  "taxation": {
+    "inheritanceTax": true,
+    "nilRateBand": "325000_pounds",
+    "rate": "40_percent_above_threshold",
+    "exemptions": {
+      "spouse": "unlimited",
+      "charity": "unlimited",
+      "residenceNilRateBand": "175000_pounds_family_home"
+    },
+    "businessPropertyRelief": "50_to_100_percent",
+    "agriculturalPropertyRelief": "50_to_100_percent"
+  },
+  "probateSystem": {
+    "england_wales": {
+      "court": "family_division_high_court",
+      "registries": "district_probate_registries",
+      "grants": "grant_of_probate_letters_of_administration"
+    },
+    "scotland": {
+      "court": "sheriff_court",
+      "confirmation": "scottish_equivalent_probate"
+    },
+    "northernIreland": {
+      "court": "high_court_northern_ireland",
+      "similar": "england_wales_system"
+    }
+  },
+  "modernChallenges": {
+    "digitalAssets": "emerging_case_law_development",
+    "internationalEstates": "post_brexit_complications",
+    "blendedFamilies": "discretionary_family_provision",
+    "businessSuccession": "complex_tax_planning"
+  },
+  "culturalConsiderations": {
+    "multiculturalSociety": "diverse_succession_needs",
+    "religiousDiversity": "accommodation_within_common_law",
+    "familyStructures": "modern_family_recognition",
+    "propertyOwnership": "widespread_home_ownership"
+  },
+  "professionalFramework": {
+    "solicitors": "specialist_probate_practitioners",
+    "barristers": "contentious_probate_experts",
+    "probateRegistries": "administrative_efficiency",
+    "willWriters": "unregulated_service_providers"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "common": {
+    "loading": "Laden...",
+    "error": "Ein Fehler ist aufgetreten",
+    "getStarted": "Loslegen",
+    "learnMore": "Mehr erfahren"
+  },
+  "landing": {
+    "heroTitle": "Sicheres Digitales Erbe",
+    "heroSubtitle": "Schützen Sie Ihr digitales Erbe noch heute.",
+    "cta": "Testament erstellen",
+    "comparison": "Vergleich mit anderen"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Digitale Vererbung & Nachlassplanung",
+    "defaultDescription": "Sichern Sie Ihre digitalen Vermögenswerte, Krypto und Ihr Erbe mit Heir. Die auf Smart Contracts basierende Erbschaftsplattform."
+  }
+}
+
+

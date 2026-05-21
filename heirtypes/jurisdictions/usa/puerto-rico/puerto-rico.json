@@ -1,0 +1,21 @@
+{
+  "jurisdiction": "puerto-rico",
+  "displayName": "Puerto Rico",
+  "legalSystem": "Civil Law (Spanish Civil Code base)",
+  "intestacyRules": {
+    "spouseAndChildren": "Children inherit. Spouse gets Usufruct (Quota Viudal).",
+    "spouseOnly": "Inherits if no descendants/ascendants."
+  },
+  "legitime": {
+    "description": "Forced Heirship (La Legítima)",
+    "rates": {
+      "strict": "1/2 of estate reserved for children (equally).",
+      "betterment": "1/3 abolished in 2020 Code? No, new Code (2020) simplified it.",
+      "newCode2020": "1/2 Legitime (Reserved), 1/2 Free Disposal."
+    }
+  },
+  "taxation": {
+    "estateTax": "Abolished for residents (Act 257-2018)."
+  }
+}
+

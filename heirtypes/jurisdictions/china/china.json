@@ -1,0 +1,51 @@
+{
+  "jurisdiction": "china",
+  "displayName": "China",
+  "legalSystem": "Civil Law (PRC Civil Code, Book VI: Succession)",
+  "probateSystem": {
+    "court": "People's Court",
+    "jurisdiction": "Place of domicile or location of major assets",
+    "administration": "Executor (Administrator) system introduced in 2021 Civil Code",
+    "efficiency": "Notarization of inheritance right is common procedure"
+  },
+  "intestacyRules": {
+    "firstOrder": {
+      "beneficiaries": ["Spouse", "Children", "Parents"],
+      "rule": "All First Order heirs inherit in EQUAL shares."
+    },
+    "secondOrder": {
+      "beneficiaries": ["Siblings", "Grandparents"],
+      "rule": "Inherit only if no First Order heirs exist."
+    },
+    "daughterInLaw": "Widowed daughter-in-law / son-in-law who fulfilled main support obligation to parents-in-law is considered First Order."
+  },
+  "legitime": {
+    "description": "Necessary Portion (Biliu Fen)",
+    "rule": "A will must reserve a necessary portion for an heir who has neither the ability to work nor a source of income. (Article 1141)",
+    "strictness": "Needs-based, not a fixed percentage like Europe."
+  },
+  "willRequirements": {
+    "minimumAge": 18,
+    "capacity": "Full civil capacity",
+    "types": {
+      "notarized": "Highest evidentiary weight (removed priority in 2021)",
+      "handwritten": "Written and signed by testator",
+      "printed": "Two witnesses, signed by all",
+      "audioVideo": "Two witnesses required",
+      "oral": "Only in emergency, two witnesses"
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "Manufacturing, Tech",
+    "considerations": "Succession of shareholder rights is allowed unless bylaws say otherwise."
+  },
+  "taxation": {
+    "estateTax": "NONE",
+    "inheritanceTax": "NONE (Discussion of implementation recurs, but currently 0%)",
+    "incomeTax": "No tax on receipt. Transfer of property deed fees may apply."
+  },
+  "culturalFactors": {
+    "traditional": "Filial Piety: Heirs who supported the deceased may get MORE. Heirs who failed support may get LESS or ZERO.",
+    "modern": "Equal rights for men and women; children born out of wedlock have equal rights."
+  }
+}

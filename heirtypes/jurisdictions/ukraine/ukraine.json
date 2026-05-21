@@ -1,0 +1,18 @@
+{
+  "jurisdiction": "ukraine",
+  "displayName": "Ukraine",
+  "legalSystem": "Civil Law (Civil Code)",
+  "intestacyRules": {
+    "orders": "5 Orders of Priority. Each order excludes the next.",
+    "firstOrder": "Children, Spouse, Parents (Equal Shares).",
+    "secondOrder": "Siblings, Grandparents."
+  },
+  "legitime": {
+    "description": "Mandatory Share",
+    "beneficiaries": ["Minor/Disabled Children", "Disabled Spouse", "Disabled Parents"],
+    "rate": "1/2 of statutory share, regardless of will."
+  },
+  "taxation": {
+    "inheritanceTax": "0% for 1st degree relatives (Parents, Spouse, Children). 5% for others."
+  }
+}

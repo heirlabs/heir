@@ -1,0 +1,3 @@
+[submodule "external/defai"]
+	path = external/defai
+	url = https://github.com/heirlabs/defaiza.git

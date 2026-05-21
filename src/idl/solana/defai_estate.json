@@ -1,0 +1,2903 @@
+{
+  "version": "0.1.0",
+  "name": "defai_estate",
+  "instructions": [
+    {
+      "name": "initializeMultisig",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "multisig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "signers",
+          "type": {
+            "vec": "publicKey"
+          }
+        },
+        {
+          "name": "threshold",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "proposeAdminChange",
+      "accounts": [
+        {
+          "name": "signer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "multisig",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "newAdmin",
+          "type": "publicKey"
+        }
+      ]
+    },
+    {
+      "name": "acceptAdminChange",
+      "accounts": [
+        {
+          "name": "signer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "multisig",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "createProposal",
+      "accounts": [
+        {
+          "name": "proposer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "multisig",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "proposal",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "targetEstate",
+          "type": "publicKey"
+        },
+        {
+          "name": "action",
+          "type": {
+            "defined": "ProposalAction"
+          }
+        }
+      ]
+    },
+    {
+      "name": "approveProposal",
+      "accounts": [
+        {
+          "name": "signer",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "multisig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "proposal",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "executeProposal",
+      "accounts": [
+        {
+          "name": "executor",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "multisig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "proposal",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initializeGlobalCounter",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "globalCounter",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "createEstate",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "globalCounter",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "estateMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "inactivityPeriod",
+          "type": "i64"
+        },
+        {
+          "name": "gracePeriod",
+          "type": "i64"
+        },
+        {
+          "name": "ownerEmailHash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "enableTrading",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "aiAgent",
+          "type": "publicKey"
+        },
+        {
+          "name": "humanShare",
+          "type": "u8"
+        },
+        {
+          "name": "strategy",
+          "type": {
+            "defined": "TradingStrategy"
+          }
+        },
+        {
+          "name": "stopLoss",
+          "type": {
+            "option": "u8"
+          }
+        },
+        {
+          "name": "emergencyDelayHours",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "pauseTrading",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "resumeTrading",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initEstateVault",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "estateVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "contributeToTrading",
+      "accounts": [
+        {
+          "name": "contributor",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "contributorTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "estateVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "depositTokenToEstate",
+      "accounts": [
+        {
+          "name": "depositor",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "depositorTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "estateVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "updateTradingValue",
+      "accounts": [
+        {
+          "name": "aiAgent",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "newTotalValue",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "distributeTradingProfits",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "estateVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "humanTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "aiTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initiateTradingEmergencyWithdrawal",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "executeTradingEmergencyWithdrawal",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "estateVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "humanTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "checkIn",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "updateBeneficiaries",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "beneficiaries",
+          "type": {
+            "vec": {
+              "defined": "Beneficiary"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "createRwa",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rwa",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rwaType",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "metadataUri",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "deleteRwa",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rwa",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "scanEstateAssets",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "assetSummary",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "triggerInheritance",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claimInheritance",
+      "accounts": [
+        {
+          "name": "beneficiary",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "claimRecord",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "beneficiaryIndex",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "transferRwaOwnership",
+      "accounts": [
+        {
+          "name": "beneficiary",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "claimRecord",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "estate",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rwa",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rwaNumber",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "claimToken",
+      "accounts": [
+        {
+          "name": "beneficiary",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "claimRecord",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "estateTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "beneficiaryTokenAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "beneficiaryIndex",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "claimNft",
+      "accounts": [
+        {
+          "name": "beneficiary",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "claimRecord",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "nftMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "estateNftAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "beneficiaryNftAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "beneficiaryIndex",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "closeEstate",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "assetSummary",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "emergencyLock",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "reason",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "emergencyUnlock",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "forceUnlockByMultisig",
+      "accounts": [
+        {
+          "name": "executor",
+          "isMut": false,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "multisig",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "proposal",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "updateRiskSettings",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "settings",
+          "type": {
+            "defined": "RiskManagementSettings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateStrategyMix",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "strategyMix",
+          "type": {
+            "defined": "StrategyMix"
+          }
+        }
+      ]
+    },
+    {
+      "name": "initiateRecovery",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "recovery",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "reason",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "executeRecovery",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "recovery",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "recoveryAddress",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "attachMultisig",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "estate",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "multisig",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Estate",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "estateId",
+            "type": "publicKey"
+          },
+          {
+            "name": "owner",
+            "type": "publicKey"
+          },
+          {
+            "name": "ownerEmailHash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "lastActive",
+            "type": "i64"
+          },
+          {
+            "name": "inactivityPeriod",
+            "type": "i64"
+          },
+          {
+            "name": "gracePeriod",
+            "type": "i64"
+          },
+          {
+            "name": "beneficiaries",
+            "type": {
+              "vec": {
+                "defined": "Beneficiary"
+              }
+            }
+          },
+          {
+            "name": "totalBeneficiaries",
+            "type": "u8"
+          },
+          {
+            "name": "creationTime",
+            "type": "i64"
+          },
+          {
+            "name": "estateValue",
+            "type": "u64"
+          },
+          {
+            "name": "isLocked",
+            "type": "bool"
+          },
+          {
+            "name": "isClaimable",
+            "type": "bool"
+          },
+          {
+            "name": "totalRwas",
+            "type": "u32"
+          },
+          {
+            "name": "estateNumber",
+            "type": "u64"
+          },
+          {
+            "name": "totalClaims",
+            "type": "u8"
+          },
+          {
+            "name": "tradingEnabled",
+            "type": "bool"
+          },
+          {
+            "name": "aiAgent",
+            "type": {
+              "option": "publicKey"
+            }
+          },
+          {
+            "name": "tradingStrategy",
+            "type": {
+              "option": {
+                "defined": "TradingStrategy"
+              }
+            }
+          },
+          {
+            "name": "humanContribution",
+            "type": "u64"
+          },
+          {
+            "name": "aiContribution",
+            "type": "u64"
+          },
+          {
+            "name": "tradingValue",
+            "type": "u64"
+          },
+          {
+            "name": "tradingProfit",
+            "type": "i64"
+          },
+          {
+            "name": "highWaterMark",
+            "type": "u64"
+          },
+          {
+            "name": "humanShare",
+            "type": "u8"
+          },
+          {
+            "name": "aiShare",
+            "type": "u8"
+          },
+          {
+            "name": "stopLoss",
+            "type": {
+              "option": "u8"
+            }
+          },
+          {
+            "name": "emergencyDelayHours",
+            "type": "u32"
+          },
+          {
+            "name": "emergencyWithdrawalInitiated",
+            "type": "bool"
+          },
+          {
+            "name": "emergencyWithdrawalTime",
+            "type": "i64"
+          },
+          {
+            "name": "lastTradingUpdate",
+            "type": "i64"
+          },
+          {
+            "name": "multisig",
+            "type": {
+              "option": "publicKey"
+            }
+          },
+          {
+            "name": "riskSettings",
+            "type": {
+              "option": {
+                "defined": "RiskManagementSettings"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "GlobalCounter",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "count",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RWA",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "estate",
+            "type": "publicKey"
+          },
+          {
+            "name": "rwaType",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "type": "string"
+          },
+          {
+            "name": "metadataUri",
+            "type": "string"
+          },
+          {
+            "name": "createdAt",
+            "type": "i64"
+          },
+          {
+            "name": "isActive",
+            "type": "bool"
+          },
+          {
+            "name": "rwaNumber",
+            "type": "u32"
+          },
+          {
+            "name": "currentOwner",
+            "type": "publicKey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ClaimRecord",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "estate",
+            "type": "publicKey"
+          },
+          {
+            "name": "beneficiary",
+            "type": "publicKey"
+          },
+          {
+            "name": "claimTime",
+            "type": "i64"
+          },
+          {
+            "name": "solAmount",
+            "type": "u64"
+          },
+          {
+            "name": "sharePercentage",
+            "type": "u8"
+          },
+          {
+            "name": "tokensClaimed",
+            "type": {
+              "vec": {
+                "defined": "TokenClaim"
+              }
+            }
+          },
+          {
+            "name": "nftsClaimed",
+            "type": {
+              "vec": "publicKey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "AssetSummary",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "estate",
+            "type": "publicKey"
+          },
+          {
+            "name": "scanTime",
+            "type": "i64"
+          },
+          {
+            "name": "solBalance",
+            "type": "u64"
+          },
+          {
+            "name": "totalRwas",
+            "type": "u32"
+          },
+          {
+            "name": "activeRwas",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recovery",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "estate",
+            "type": "publicKey"
+          },
+          {
+            "name": "initiator",
+            "type": "publicKey"
+          },
+          {
+            "name": "initiationTime",
+            "type": "i64"
+          },
+          {
+            "name": "executionTime",
+            "type": "i64"
+          },
+          {
+            "name": "reason",
+            "type": "string"
+          },
+          {
+            "name": "isExecuted",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Multisig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "signers",
+            "type": {
+              "vec": "publicKey"
+            }
+          },
+          {
+            "name": "threshold",
+            "type": "u8"
+          },
+          {
+            "name": "proposalCount",
+            "type": "u64"
+          },
+          {
+            "name": "admin",
+            "type": "publicKey"
+          },
+          {
+            "name": "pendingAdmin",
+            "type": {
+              "option": "publicKey"
+            }
+          },
+          {
+            "name": "adminChangeTimestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Proposal",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "multisig",
+            "type": "publicKey"
+          },
+          {
+            "name": "proposer",
+            "type": "publicKey"
+          },
+          {
+            "name": "targetEstate",
+            "type": "publicKey"
+          },
+          {
+            "name": "action",
+            "type": {
+              "defined": "ProposalAction"
+            }
+          },
+          {
+            "name": "approvals",
+            "type": {
+              "vec": "publicKey"
+            }
+          },
+          {
+            "name": "executed",
+            "type": "bool"
+          },
+          {
+            "name": "createdAt",
+            "type": "i64"
+          },
+          {
+            "name": "proposalId",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "RiskManagementSettings",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "maxDrawdownBps",
+            "type": "u16"
+          },
+          {
+            "name": "maxDailyLossBps",
+            "type": "u16"
+          },
+          {
+            "name": "maxPositionSizeBps",
+            "type": "u16"
+          },
+          {
+            "name": "minLiquidityBuffer",
+            "type": "u64"
+          },
+          {
+            "name": "strategyMix",
+            "type": {
+              "defined": "StrategyMix"
+            }
+          },
+          {
+            "name": "maxOpenPositions",
+            "type": "u8"
+          },
+          {
+            "name": "positionTimeoutHours",
+            "type": "u32"
+          },
+          {
+            "name": "useStopLoss",
+            "type": "bool"
+          },
+          {
+            "name": "stopLossBps",
+            "type": "u16"
+          },
+          {
+            "name": "useTakeProfit",
+            "type": "bool"
+          },
+          {
+            "name": "takeProfitBps",
+            "type": "u16"
+          },
+          {
+            "name": "tradingEnabledHours",
+            "type": {
+              "option": {
+                "defined": "TradingHours"
+              }
+            }
+          },
+          {
+            "name": "currentDrawdownBps",
+            "type": "u16"
+          },
+          {
+            "name": "dailyLossBps",
+            "type": "u16"
+          },
+          {
+            "name": "lastRiskReset",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StrategyMix",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "cashAndCarryBps",
+            "type": "u16"
+          },
+          {
+            "name": "coveredOptionsBps",
+            "type": "u16"
+          },
+          {
+            "name": "liquidityProvisionBps",
+            "type": "u16"
+          },
+          {
+            "name": "optionsTradingBps",
+            "type": "u16"
+          },
+          {
+            "name": "lpWithRebalancingBps",
+            "type": "u16"
+          },
+          {
+            "name": "lowLeveragePerpsBps",
+            "type": "u16"
+          },
+          {
+            "name": "highLeveragePerpsBps",
+            "type": "u16"
+          },
+          {
+            "name": "nakedOptionsBps",
+            "type": "u16"
+          },
+          {
+            "name": "volatileLpPairsBps",
+            "type": "u16"
+          },
+          {
+            "name": "arbitrageBps",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TradingHours",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "startHourUtc",
+            "type": "u8"
+          },
+          {
+            "name": "endHourUtc",
+            "type": "u8"
+          },
+          {
+            "name": "activeDays",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Beneficiary",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "address",
+            "type": "publicKey"
+          },
+          {
+            "name": "emailHash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "sharePercentage",
+            "type": "u8"
+          },
+          {
+            "name": "claimed",
+            "type": "bool"
+          },
+          {
+            "name": "notificationSent",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TokenClaim",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "publicKey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RiskLimitType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "MaxDrawdown"
+          },
+          {
+            "name": "MaxDailyLoss"
+          },
+          {
+            "name": "MaxPositionSize"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TradingStrategy",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Conservative"
+          },
+          {
+            "name": "Balanced"
+          },
+          {
+            "name": "Aggressive"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProposalAction",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "UpdateBeneficiaries",
+            "fields": [
+              {
+                "name": "beneficiaries",
+                "type": {
+                  "vec": {
+                    "defined": "Beneficiary"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "CreateRWA",
+            "fields": [
+              {
+                "name": "rwaType",
+                "type": "string"
+              },
+              {
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "name": "description",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "type": "string"
+              },
+              {
+                "name": "metadataUri",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "name": "DeleteRWA",
+            "fields": [
+              {
+                "name": "rwaId",
+                "type": "publicKey"
+              }
+            ]
+          },
+          {
+            "name": "EmergencyLock",
+            "fields": [
+              {
+                "name": "reason",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "name": "EmergencyUnlock",
+            "fields": [
+              {
+                "name": "reason",
+                "type": "string"
+              }
+            ]
+          },
+          {
+            "name": "EnableTrading",
+            "fields": [
+              {
+                "name": "aiAgent",
+                "type": "publicKey"
+              },
+              {
+                "name": "humanShare",
+                "type": "u8"
+              },
+              {
+                "name": "strategy",
+                "type": {
+                  "defined": "TradingStrategy"
+                }
+              },
+              {
+                "name": "stopLoss",
+                "type": {
+                  "option": "u8"
+                }
+              },
+              {
+                "name": "emergencyDelayHours",
+                "type": "u32"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "EstateLocked",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "EstateUnlocked",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "RiskSettingsUpdated",
+      "fields": [
+        {
+          "name": "estate",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "maxDrawdownBps",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "maxDailyLossBps",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "maxPositionSizeBps",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "StrategyMixUpdated",
+      "fields": [
+        {
+          "name": "estate",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "strategyMix",
+          "type": {
+            "defined": "StrategyMix"
+          },
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "RiskLimitTriggered",
+      "fields": [
+        {
+          "name": "estate",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "limitType",
+          "type": {
+            "defined": "RiskLimitType"
+          },
+          "index": false
+        },
+        {
+          "name": "currentValueBps",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "limitValueBps",
+          "type": "u16",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "MultisigCreated",
+      "fields": [
+        {
+          "name": "multisigAddress",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "signers",
+          "type": {
+            "vec": "publicKey"
+          },
+          "index": false
+        },
+        {
+          "name": "threshold",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "AdminChangeProposed",
+      "fields": [
+        {
+          "name": "oldAdmin",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "newAdmin",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "executeAfter",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "AdminChangeExecuted",
+      "fields": [
+        {
+          "name": "oldAdmin",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "newAdmin",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "ProposalCreated",
+      "fields": [
+        {
+          "name": "proposalId",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "proposer",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "targetEstate",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "action",
+          "type": {
+            "defined": "ProposalAction"
+          },
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "ProposalApproved",
+      "fields": [
+        {
+          "name": "proposalId",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "approver",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "totalApprovals",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "ProposalExecuted",
+      "fields": [
+        {
+          "name": "proposalId",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "executor",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "MultisigAttached",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "multisigAddress",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "EstateCreated",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "owner",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "estateNumber",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "inactivityPeriod",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "gracePeriod",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "BeneficiaryAdded",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "beneficiaryAddress",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "sharePercentage",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "totalBeneficiaries",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "BeneficiaryRemoved",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "beneficiaryAddress",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "index",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "EstateCheckedIn",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "owner",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "EstateLocked",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "EstateUnlocked",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "InheritanceClaimed",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "beneficiary",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "sharePercentage",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "claimNumber",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "RWAAdded",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "rwaId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "metadataUri",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "RWADeleted",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "rwaId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "RecoveryInitiated",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "admin",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "recoveryAddress",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "executeAfter",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "RecoveryExecuted",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "oldOwner",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "newOwner",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TradingEnabled",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "aiAgent",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "humanShare",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "aiShare",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "strategy",
+          "type": {
+            "defined": "TradingStrategy"
+          },
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TradingPaused",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TradingResumed",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TradingContribution",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "contributor",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amount",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "isHuman",
+          "type": "bool",
+          "index": false
+        },
+        {
+          "name": "totalValue",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TradingValueUpdated",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "oldValue",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "newValue",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "profit",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "ProfitsDistributed",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "humanWithdrawal",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "aiWithdrawal",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "remainingValue",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "EmergencyWithdrawalInitiated",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "initiator",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "executeAfter",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "EmergencyWithdrawalExecuted",
+      "fields": [
+        {
+          "name": "estateId",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "humanWithdrawal",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "aiWithdrawal",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "timestamp",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidInactivityPeriod",
+      "msg": "Invalid inactivity period. Must be between 24 hours and 300 years"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidGracePeriod",
+      "msg": "Invalid grace period. Must be between 24 hours and 90 days"
+    },
+    {
+      "code": 6002,
+      "name": "EstateLocked",
+      "msg": "Estate is locked"
+    },
+    {
+      "code": 6003,
+      "name": "UnauthorizedAccess",
+      "msg": "Unauthorized access"
+    },
+    {
+      "code": 6004,
+      "name": "EstateClaimable",
+      "msg": "Estate is already claimable"
+    },
+    {
+      "code": 6005,
+      "name": "TooManyBeneficiaries",
+      "msg": "Too many beneficiaries. Maximum is 10"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidBeneficiaryShares",
+      "msg": "Beneficiary shares must sum to 100%"
+    },
+    {
+      "code": 6007,
+      "name": "AlreadyClaimable",
+      "msg": "Estate is already claimable"
+    },
+    {
+      "code": 6008,
+      "name": "NotYetClaimable",
+      "msg": "Estate is not yet claimable"
+    },
+    {
+      "code": 6009,
+      "name": "NotClaimable",
+      "msg": "Estate is not claimable"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidBeneficiaryIndex",
+      "msg": "Invalid beneficiary index"
+    },
+    {
+      "code": 6011,
+      "name": "UnauthorizedBeneficiary",
+      "msg": "Unauthorized beneficiary"
+    },
+    {
+      "code": 6012,
+      "name": "AlreadyClaimed",
+      "msg": "Inheritance already claimed"
+    },
+    {
+      "code": 6013,
+      "name": "AlreadyLocked",
+      "msg": "Estate is already locked"
+    },
+    {
+      "code": 6014,
+      "name": "NotLocked",
+      "msg": "Estate is not locked"
+    },
+    {
+      "code": 6015,
+      "name": "RWAAlreadyDeleted",
+      "msg": "RWA already deleted"
+    },
+    {
+      "code": 6016,
+      "name": "InvalidClaimRecord",
+      "msg": "Invalid claim record"
+    },
+    {
+      "code": 6017,
+      "name": "InvalidRWA",
+      "msg": "Invalid RWA"
+    },
+    {
+      "code": 6018,
+      "name": "NotAllClaimed",
+      "msg": "Not all beneficiaries have claimed"
+    },
+    {
+      "code": 6019,
+      "name": "MustClaimInheritanceFirst",
+      "msg": "Must claim inheritance first before claiming tokens"
+    },
+    {
+      "code": 6020,
+      "name": "TokenAlreadyClaimed",
+      "msg": "Token already claimed"
+    },
+    {
+      "code": 6021,
+      "name": "NFTAlreadyClaimed",
+      "msg": "NFT already claimed"
+    },
+    {
+      "code": 6022,
+      "name": "InvalidNFTAmount",
+      "msg": "Invalid NFT amount - must be exactly 1"
+    },
+    {
+      "code": 6023,
+      "name": "AssetsRemain",
+      "msg": "Assets remain in estate - withdraw tokens/NFTs before closing"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidTokenMint",
+      "msg": "Invalid token mint"
+    },
+    {
+      "code": 6025,
+      "name": "InvalidTokenOwner",
+      "msg": "Invalid token owner"
+    },
+    {
+      "code": 6026,
+      "name": "TradingNotInitialized",
+      "msg": "Trading not initialized - must enable trading first"
+    },
+    {
+      "code": 6027,
+      "name": "RecoveryTooEarly",
+      "msg": "Recovery can only be initiated after 30 days of being claimable"
+    },
+    {
+      "code": 6028,
+      "name": "RecoveryAlreadyExecuted",
+      "msg": "Recovery already executed"
+    },
+    {
+      "code": 6029,
+      "name": "RecoveryNotReady",
+      "msg": "Recovery time lock not yet expired"
+    },
+    {
+      "code": 6030,
+      "name": "TradingAlreadyEnabled",
+      "msg": "Trading already enabled for this estate"
+    },
+    {
+      "code": 6031,
+      "name": "TradingNotEnabled",
+      "msg": "Trading not enabled for this estate"
+    },
+    {
+      "code": 6032,
+      "name": "InvalidProfitShare",
+      "msg": "Invalid profit share. Human share must be between 50-100%"
+    },
+    {
+      "code": 6033,
+      "name": "InvalidEmergencyDelay",
+      "msg": "Invalid emergency delay. Must be between 24 hours and 7 days"
+    },
+    {
+      "code": 6034,
+      "name": "UnauthorizedContributor",
+      "msg": "Unauthorized contributor"
+    },
+    {
+      "code": 6035,
+      "name": "NoProfitsToDistribute",
+      "msg": "No profits to distribute"
+    },
+    {
+      "code": 6036,
+      "name": "EmergencyWithdrawalAlreadyInitiated",
+      "msg": "Emergency withdrawal already initiated"
+    },
+    {
+      "code": 6037,
+      "name": "EmergencyWithdrawalNotInitiated",
+      "msg": "Emergency withdrawal not initiated"
+    },
+    {
+      "code": 6038,
+      "name": "EmergencyWithdrawalNotReady",
+      "msg": "Emergency withdrawal delay not yet expired"
+    },
+    {
+      "code": 6039,
+      "name": "InvalidSignerCount",
+      "msg": "Invalid number of signers. Must be between 2 and 10"
+    },
+    {
+      "code": 6040,
+      "name": "InvalidLockReason",
+      "msg": "Invalid lock reason - must be between 5 and 200 characters"
+    },
+    {
+      "code": 6041,
+      "name": "NoMultisigAttached",
+      "msg": "No multisig attached to estate"
+    },
+    {
+      "code": 6042,
+      "name": "InvalidMultisig",
+      "msg": "Invalid multisig"
+    },
+    {
+      "code": 6043,
+      "name": "InvalidThreshold",
+      "msg": "Invalid threshold. Must be greater than 0 and less than or equal to number of signers"
+    },
+    {
+      "code": 6044,
+      "name": "DuplicateSigner",
+      "msg": "Duplicate signer detected in multisig initialization"
+    },
+    {
+      "code": 6045,
+      "name": "UnauthorizedSigner",
+      "msg": "Unauthorized signer"
+    },
+    {
+      "code": 6046,
+      "name": "AlreadyApproved",
+      "msg": "Proposal already approved by this signer"
+    },
+    {
+      "code": 6047,
+      "name": "ProposalAlreadyExecuted",
+      "msg": "Proposal already executed"
+    },
+    {
+      "code": 6048,
+      "name": "InsufficientApprovals",
+      "msg": "Insufficient approvals to execute proposal"
+    },
+    {
+      "code": 6049,
+      "name": "MultisigAlreadyAttached",
+      "msg": "Multisig already attached to this estate"
+    },
+    {
+      "code": 6050,
+      "name": "NoPendingAdminChange",
+      "msg": "No pending admin change"
+    },
+    {
+      "code": 6051,
+      "name": "TimelockNotExpired",
+      "msg": "Timelock not expired"
+    },
+    {
+      "code": 6052,
+      "name": "InvalidRiskParameter",
+      "msg": "Invalid risk parameter - values exceed allowed limits"
+    },
+    {
+      "code": 6053,
+      "name": "InvalidStrategyMix",
+      "msg": "Invalid strategy mix - allocations must sum to 100%"
+    },
+    {
+      "code": 6054,
+      "name": "MaxDrawdownExceeded",
+      "msg": "Maximum drawdown exceeded"
+    },
+    {
+      "code": 6055,
+      "name": "MaxDailyLossExceeded",
+      "msg": "Maximum daily loss exceeded"
+    },
+    {
+      "code": 6056,
+      "name": "InvalidProposal",
+      "msg": "Invalid proposal"
+    },
+    {
+      "code": 6057,
+      "name": "ProposalNotExecuted",
+      "msg": "Proposal not executed"
+    },
+    {
+      "code": 6058,
+      "name": "InvalidProposalType",
+      "msg": "Invalid proposal type"
+    },
+    {
+      "code": 6059,
+      "name": "InvalidProposalEstate",
+      "msg": "Invalid proposal estate - target estate mismatch"
+    },
+    {
+      "code": 6060,
+      "name": "ProposerNotExecutor",
+      "msg": "Executor must be the original proposer for this action"
+    },
+    {
+      "code": 6061,
+      "name": "NotEnoughApprovals",
+      "msg": "Not enough approvals for this proposal"
+    },
+    {
+      "code": 6062,
+      "name": "InvalidEmergencyState",
+      "msg": "Invalid emergency state"
+    },
+    {
+      "code": 6063,
+      "name": "EmergencyLockCooldown",
+      "msg": "Emergency lock cooldown period not expired"
+    },
+    {
+      "code": 6064,
+      "name": "UnlockTooEarly",
+      "msg": "Cannot unlock yet - minimum delay not expired"
+    },
+    {
+      "code": 6065,
+      "name": "MaxUnlockAttemptsExceeded",
+      "msg": "Maximum unlock attempts exceeded"
+    },
+    {
+      "code": 6066,
+      "name": "InvalidVerificationCode",
+      "msg": "Invalid verification code"
+    }
+  ]
+}

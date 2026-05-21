@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "getStarted": "ابدأ الآن",
+    "learnMore": "اعرف المزيد",
+    "features": "المميزات",
+    "pricing": "الأسعار",
+    "whyHeir": "لماذا Heir؟",
+    "secureLegacy": "أمّن إرثك"
+  },
+  "landing": {
+    "heroTitle": "إرث رقمي آمن",
+    "heroSubtitle": "احمِ إرثك الرقمي اليوم.",
+    "cta": "أنشئ وصيتك",
+    "comparison": "قارن مع الآخرين",
+    "setupTime": "إعداد في 5 دقائق",
+    "priceLabel": "السعر",
+    "timeLabel": "وقت الإعداد",
+    "cryptoLabel": "أصلي للعملات المشفرة",
+    "fastSecure": "سريع وآمن",
+    "fastSecureDesc": "قم بإعداد خطة الإرث الرقمي بالكامل في دقائق، وليس أيام. متوافق تماماً مع لوائح الأصول الرقمية في {{country}}.",
+    "familyFirst": "العائلة أولاً",
+    "familyFirstDesc": "أدوات تعاون لضمان إبقاء عائلتك على اطلاع وحمايتهم، أينما كانوا.",
+    "cryptoNative": "أصلي للعملات المشفرة",
+    "cryptoNativeDesc": "مبني للعصر الرقمي. نحن نفهم المحافظ والمفاتيح والرموز.",
+    "inCountry": "في {{country}}",
+    "whyHeir": "لماذا Heir في {{country}}؟",
+    "feature": "الميزة",
+    "traditional": "التقليدي",
+    "readyLegacy": "هل أنت مستعد لتأمين إرثك؟"
+  },
+  "seo": {
+    "defaultTitle": "Heir | الإرث الرقمي وتخطيط التركة",
+    "defaultDescription": "أمّن أصولك الرقمية والعملات المشفرة وإرثك مع Heir. منصة الإرث المبنية على العقود الذكية."
+  }
+}
+

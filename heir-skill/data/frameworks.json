@@ -1,0 +1,59 @@
+{
+  "frameworks": [
+    {
+      "id": "common-law",
+      "name": "Common Law",
+      "source": "heirtypes/rules/common-law/common-law-rules.md"
+    },
+    {
+      "id": "civil-law",
+      "name": "Civil Law",
+      "source": "heirtypes/rules/civil-law/civil-law-rules.json"
+    },
+    {
+      "id": "islamic",
+      "name": "Islamic",
+      "source": "heirtypes/rules/islamic/islamic-rules.md"
+    },
+    {
+      "id": "hindu",
+      "name": "Hindu",
+      "source": "heirtypes/rules/hindu/hindu-rules.md"
+    },
+    {
+      "id": "jewish",
+      "name": "Jewish",
+      "source": "heirtypes/rules/jewish/jewish-rules.md"
+    },
+    {
+      "id": "chinese",
+      "name": "Chinese",
+      "source": "heirtypes/rules/chinese/chinese-rules.md"
+    },
+    {
+      "id": "japanese",
+      "name": "Japanese",
+      "source": "heirtypes/rules/japanese/japanese-rules.md"
+    },
+    {
+      "id": "christian",
+      "name": "Christian",
+      "source": "heirtypes/rules/christian/christian-rules.md"
+    },
+    {
+      "id": "african-customary",
+      "name": "African Customary",
+      "source": "heirtypes/rules/african-customary/african-customary-rules.md"
+    },
+    {
+      "id": "indigenous",
+      "name": "Indigenous",
+      "source": "heirtypes/rules/indigenous/indigenous-rules.md"
+    },
+    {
+      "id": "secular",
+      "name": "Secular",
+      "source": "heirtypes/rules/secular/secular-rules.md"
+    }
+  ]
+}

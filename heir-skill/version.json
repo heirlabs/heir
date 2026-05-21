@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "releaseDate": "2024-01-21",
+  "codename": "Comprehensive Estate",
+  "compatibility": {
+    "claude": ["claude-3-opus", "claude-3-sonnet", "claude-3-haiku", "claude-3.5-sonnet"],
+    "mcp": "1.0.0",
+    "heirApi": "1.0.0"
+  },
+  "features": {
+    "legalFrameworks": 11,
+    "jurisdictions": 255,
+    "usStates": 52,
+    "calculators": 6,
+    "workedExamples": 6,
+    "caseStudies": 4,
+    "apiEndpoints": 12,
+    "mcpTools": 10
+  },
+  "changes": {
+    "added": [
+      "Comprehensive Actuary AI risk modeling documentation",
+      "X402 Funeral Planning protocol documentation",
+      "Fully on-chain jurisprudence architecture",
+      "195+ country jurisdiction pages with detailed rules",
+      "51 US state pages with state-specific inheritance rules",
+      "11 legal framework JSON rule files",
+      "255 jurisdiction JSON data files",
+      "6 worked examples covering common scenarios",
+      "4 complex case studies with actual calculations",
+      "HEIR API comprehensive documentation",
+      "MCP tool reference and workflow examples",
+      "Cursor IDE MCP setup guide",
+      "Enhanced Islamic calculator with Shia/Jafari support",
+      "Common law distribution calculator (per stirpes/per capita)",
+      "Community property calculator for US states",
+      "Federal estate tax calculator with 2026 sunset projections",
+      "Forced heirship (legitime) calculator for civil law systems",
+      "Professional certification study guide",
+      "White-label partner program guide",
+      "2024 tax changes update document",
+      "Detailed tax rates JSON database",
+      "Forced heirship rules JSON database",
+      "Will formalities JSON database",
+      "International treaties JSON database"
+    ],
+    "improved": [
+      "Islamic Faraid calculator now supports Awl, Radd, and Wasiyyah",
+      "Better blocking (Hajb) rules implementation",
+      "Grandchildren, grandparents support in calculations"
+    ],
+    "fixed": [
+      "Fraction handling for precise share calculations",
+      "Edge cases in residuary distribution"
+    ]
+  },
+  "contributors": [
+    "HEIR Development Team"
+  ],
+  "license": "Proprietary",
+  "repository": "https://github.com/heirlabs/claude-skill"
+}

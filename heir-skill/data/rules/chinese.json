@@ -1,0 +1,198 @@
+{
+  "ruleType": "chinese",
+  "displayName": "Chinese Traditional Inheritance",
+  "description": "Traditional Chinese inheritance emphasizing patrilineal succession, ancestral obligations, and Confucian family values",
+  "legalSystem": "Traditional Chinese Law with Modern Adaptations",
+  "foundationalPrinciples": {
+    "patrilinealSuccession": "Male line inheritance priority",
+    "ancestralObligation": "Maintaining ancestral worship and graves",
+    "familialPiety": "Filial responsibility (孝道)",
+    "collectiveWelfare": "Family unit over individual rights",
+    "harmoniousRelations": "Maintaining family harmony (和谐)"
+  },
+  "confucianFoundations": {
+    "filialPiety": {
+      "concept": "孝道 (xiao dao) - fundamental virtue",
+      "obligations": ["elder_care", "ancestral_worship", "family_honor"],
+      "inheritance": "Inheritor assumes family obligations"
+    },
+    "righteousness": {
+      "concept": "义 (yi) - moral duty",
+      "application": "Distribution based on moral obligation",
+      "family": "Family welfare over individual desire"
+    },
+    "harmony": {
+      "concept": "和 (he) - harmonious relations",
+      "disputes": "Preference for mediation over litigation",
+      "consensus": "Family decision-making by consensus"
+    }
+  },
+  "traditionalInheritance": {
+    "patrilinealSystem": {
+      "primaryHeirs": "Sons inherit family property and obligations",
+      "eldestSon": "Special responsibilities for ancestral worship",
+      "adoption": "Male adoption to continue lineage",
+      "daughterRights": "Limited traditional inheritance rights"
+    },
+    "ancestralProperty": {
+      "types": ["ancestral_graves", "family_shrines", "ceremonial_objects", "genealogical_records"],
+      "obligations": ["maintenance", "worship_ceremonies", "grave_sweeping"],
+      "succession": "Usually eldest son or designated heir"
+    },
+    "familyBusiness": {
+      "continuity": "Maintaining family trade or profession",
+      "training": "Apprenticeship within family",
+      "reputation": "Preserving family business reputation",
+      "expansion": "Growing family wealth and influence"
+    }
+  },
+  "modernAdaptations": {
+    "genderEquality": {
+      "legal": "Modern legal systems provide equal inheritance",
+      "practice": "Traditional practices slowly changing",
+      "urban": "Urban families more egalitarian",
+      "rural": "Rural areas more traditional"
+    },
+    "propertyTypes": {
+      "realEstate": "Modern property ownership and inheritance",
+      "business": "Corporate structures and family business",
+      "financial": "Bank accounts, investments, insurance",
+      "intellectual": "Education, professional credentials"
+    },
+    "legal": {
+      "prc": "People's Republic of China inheritance law",
+      "taiwan": "Republic of China civil code",
+      "hong": "Hong Kong inheritance ordinance",
+      "singapore": "Singapore inheritance provisions for Chinese families"
+    }
+  },
+  "familyStructure": {
+    "extendedFamily": {
+      "concept": "Multi-generational family units",
+      "responsibility": "Collective care for all members",
+      "hierarchy": "Age and generation-based authority",
+      "decisionMaking": "Elder consultation and approval"
+    },
+    "lineageGroups": {
+      "clan": "Extended kinship networks (宗族)",
+      "ancestralHalls": "Physical and spiritual centers",
+      "collective": "Clan property and resources",
+      "mutual": "Mutual aid and support systems"
+    }
+  },
+  "ceremonialObligations": {
+    "ancestralWorship": {
+      "dailyRites": "Regular offerings and prayers",
+      "festivals": "Qingming grave sweeping",
+      "memorial": "Death anniversary observances",
+      "tablets": "Maintaining ancestral tablets"
+    },
+    "filialDuties": {
+      "elderCare": "Supporting aging parents",
+      "medicalCare": "Healthcare responsibilities",
+      "funeral": "Proper burial and mourning rituals",
+      "memory": "Preserving family memory and honor"
+    }
+  },
+  "businessInheritance": {
+    "traditionalTrade": {
+      "apprenticeship": "Skills passed through generations",
+      "customerRelations": "Inherited business relationships",
+      "reputation": "Family business reputation management",
+      "expansion": "Growing and diversifying business"
+    },
+    "modernEnterprise": {
+      "familyBusiness": "Modern Chinese family enterprises",
+      "succession": "Professional management transition",
+      "governance": "Family business governance structures",
+      "international": "Global Chinese business networks"
+    }
+  },
+  "propertyDistribution": {
+    "traditionalShares": {
+      "sons": "Equal shares among sons traditionally",
+      "eldest": "Additional share for eldest son duties",
+      "daughters": "Dowry instead of inheritance traditionally",
+      "widow": "Lifetime support, limited ownership"
+    },
+    "modernPractices": {
+      "equalShares": "Legal equality between children",
+      "needsBased": "Distribution based on family needs",
+      "education": "Investment in children's education",
+      "business": "Succession based on capability"
+    }
+  },
+  "culturalVariations": {
+    "regional": {
+      "northern": "More patriarchal traditions",
+      "southern": "Some matrilineal influences",
+      "hakka": "Unique Hakka inheritance customs",
+      "minorities": "Ethnic minority variations"
+    },
+    "diaspora": {
+      "overseas": "Overseas Chinese communities",
+      "adaptation": "Adapting to foreign legal systems",
+      "preservation": "Maintaining Chinese cultural elements",
+      "integration": "Balancing tradition with local requirements"
+    },
+    "economic": {
+      "wealthy": "High-net-worth family considerations",
+      "middle": "Middle-class adaptation of traditions",
+      "rural": "Agricultural property inheritance",
+      "urban": "Urban property and business inheritance"
+    }
+  },
+  "modernChallenges": {
+    "onechild": {
+      "policy": "One-child policy inheritance implications",
+      "burden": "Single children inheriting all obligations",
+      "eldercare": "Caring for multiple grandparents",
+      "pressure": "Pressure on single heirs"
+    },
+    "urbanization": {
+      "migration": "Rural-urban migration effects",
+      "properties": "Rural property vs urban assets",
+      "lifestyle": "Changing lifestyle and values",
+      "distance": "Geographic separation challenges"
+    },
+    "westernization": {
+      "values": "Western individualism influence",
+      "legal": "Western legal system integration",
+      "family": "Nuclear vs extended family",
+      "gender": "Gender equality expectations"
+    }
+  },
+  "internationalConsiderations": {
+    "crossBorder": {
+      "property": "Assets in multiple countries",
+      "legal": "Different legal system coordination",
+      "tax": "International tax implications",
+      "recognition": "Cultural practice recognition abroad"
+    },
+    "diaspora": {
+      "communities": "Chinese communities worldwide",
+      "cultural": "Maintaining cultural practices abroad",
+      "legal": "Adapting to foreign inheritance laws",
+      "networks": "International Chinese business networks"
+    }
+  },
+  "modernLegalFrameworks": {
+    "prc": {
+      "inheritance": "PRC Inheritance Law",
+      "marriage": "Marriage and Family Law",
+      "property": "Property Rights Law",
+      "rural": "Rural Land Rights"
+    },
+    "taiwan": {
+      "civilCode": "ROC Civil Code inheritance provisions",
+      "familyLaw": "Family law modernization",
+      "indigenous": "Indigenous inheritance recognition"
+    },
+    "overseas": {
+      "singapore": "Singapore Chinese inheritance patterns",
+      "malaysia": "Malaysian Chinese family law",
+      "usa": "Chinese-American inheritance planning",
+      "canada": "Chinese-Canadian cultural integration"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Heir</string>
+    <string name="widget_name">Heir Agent</string>
+    <string name="widget_description">Quick access to your Heir AI Agent</string>
+</resources>
+

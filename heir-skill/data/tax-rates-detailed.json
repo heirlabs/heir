@@ -1,0 +1,182 @@
+{
+  "_meta": {
+    "description": "Detailed inheritance and estate tax rates by country",
+    "lastUpdated": "2024-01-15",
+    "currency": "Local currency noted per country",
+    "disclaimer": "Rates may change. Verify with local authorities."
+  },
+  "rates": {
+    "united-states": {
+      "federal": {
+        "estateTax": true,
+        "exemption": 13610000,
+        "exemptionCurrency": "USD",
+        "rate": 0.40,
+        "portability": true,
+        "notes": "Unified credit system; exemption may decrease in 2026"
+      },
+      "giftTax": {
+        "annualExclusion": 18000,
+        "lifetimeExemption": 13610000
+      }
+    },
+    "united-kingdom": {
+      "inheritanceTax": true,
+      "nilRateBand": 325000,
+      "residenceNilRateBand": 175000,
+      "currency": "GBP",
+      "rate": 0.40,
+      "spouseExempt": true,
+      "charityRate": 0.36,
+      "businessRelief": 1.00,
+      "agriculturalRelief": 1.00
+    },
+    "france": {
+      "inheritanceTax": true,
+      "currency": "EUR",
+      "brackets": {
+        "directLine": [
+          {"upTo": 8072, "rate": 0.05},
+          {"upTo": 12109, "rate": 0.10},
+          {"upTo": 15932, "rate": 0.15},
+          {"upTo": 552324, "rate": 0.20},
+          {"upTo": 902838, "rate": 0.30},
+          {"upTo": 1805677, "rate": 0.40},
+          {"above": 1805677, "rate": 0.45}
+        ],
+        "siblings": [
+          {"upTo": 24430, "rate": 0.35},
+          {"above": 24430, "rate": 0.45}
+        ],
+        "others": [{"flat": 0.60}]
+      },
+      "exemptions": {
+        "spouse": 1.00,
+        "pacsPartner": 1.00,
+        "children": 100000,
+        "grandchildren": 31865,
+        "disabled": 159325
+      }
+    },
+    "germany": {
+      "inheritanceTax": true,
+      "currency": "EUR",
+      "classes": {
+        "I": {
+          "includes": ["spouse", "children", "grandchildren"],
+          "exemptions": {
+            "spouse": 500000,
+            "children": 400000,
+            "grandchildren": 200000
+          },
+          "brackets": [
+            {"upTo": 75000, "rate": 0.07},
+            {"upTo": 300000, "rate": 0.11},
+            {"upTo": 600000, "rate": 0.15},
+            {"upTo": 6000000, "rate": 0.19},
+            {"upTo": 13000000, "rate": 0.23},
+            {"upTo": 26000000, "rate": 0.27},
+            {"above": 26000000, "rate": 0.30}
+          ]
+        },
+        "II": {
+          "includes": ["parents", "siblings"],
+          "exemptions": {"all": 20000},
+          "rates": "15-43%"
+        },
+        "III": {
+          "includes": ["others"],
+          "exemptions": {"all": 20000},
+          "rates": "30-50%"
+        }
+      }
+    },
+    "spain": {
+      "inheritanceTax": true,
+      "currency": "EUR",
+      "stateRates": {
+        "brackets": [
+          {"upTo": 7993, "rate": 0.0765},
+          {"upTo": 31956, "rate": 0.085},
+          {"upTo": 79881, "rate": 0.0935},
+          {"upTo": 239389, "rate": 0.102},
+          {"upTo": 398778, "rate": 0.1105},
+          {"upTo": 797555, "rate": 0.1190},
+          {"above": 797555, "rate": 0.340}
+        ]
+      },
+      "regionalVariation": true,
+      "notes": "Significant regional exemptions in Madrid, Andalusia, etc."
+    },
+    "italy": {
+      "inheritanceTax": true,
+      "currency": "EUR",
+      "rates": {
+        "spouseChildren": {"rate": 0.04, "exemption": 1000000},
+        "siblings": {"rate": 0.06, "exemption": 100000},
+        "relatives4thDegree": {"rate": 0.06, "exemption": 0},
+        "others": {"rate": 0.08, "exemption": 0}
+      }
+    },
+    "switzerland": {
+      "inheritanceTax": true,
+      "currency": "CHF",
+      "cantonalVariation": true,
+      "examples": {
+        "zurich": {
+          "spouseChildren": "exempt",
+          "siblings": "6-18%",
+          "others": "18-36%"
+        },
+        "geneva": {
+          "directLine": "exempt",
+          "others": "up to 54%"
+        }
+      }
+    },
+    "japan": {
+      "inheritanceTax": true,
+      "currency": "JPY",
+      "basicExemption": 30000000,
+      "perHeirExemption": 6000000,
+      "brackets": [
+        {"upTo": 10000000, "rate": 0.10},
+        {"upTo": 30000000, "rate": 0.15},
+        {"upTo": 50000000, "rate": 0.20},
+        {"upTo": 100000000, "rate": 0.30},
+        {"upTo": 200000000, "rate": 0.40},
+        {"upTo": 300000000, "rate": 0.45},
+        {"upTo": 600000000, "rate": 0.50},
+        {"above": 600000000, "rate": 0.55}
+      ]
+    },
+    "australia": {
+      "inheritanceTax": false,
+      "estateDuty": false,
+      "capitalGainsTax": {
+        "applies": true,
+        "notes": "Beneficiaries may inherit cost base and face CGT on disposal"
+      }
+    },
+    "canada": {
+      "inheritanceTax": false,
+      "deemedDisposition": true,
+      "notes": "Deemed disposition at death triggers capital gains; spousal rollover available"
+    },
+    "uae": {
+      "inheritanceTax": false,
+      "estateTax": false,
+      "notes": "No taxation on inheritance"
+    },
+    "singapore": {
+      "inheritanceTax": false,
+      "estateDuty": false,
+      "abolishedDate": "2008-02-15"
+    },
+    "hong-kong": {
+      "inheritanceTax": false,
+      "estateDuty": false,
+      "abolishedDate": "2006-02-11"
+    }
+  }
+}

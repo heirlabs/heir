@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "el-salvador",
+  "displayName": "El Salvador",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Strict Forced Heirship",
+    "rates": {
+      "legitima": "1/2 of the estate reserved for heirs.",
+      "free": "1/2 Free Disposal."
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

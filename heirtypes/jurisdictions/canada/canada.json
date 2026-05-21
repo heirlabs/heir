@@ -1,0 +1,43 @@
+{
+  "jurisdiction": "canada",
+  "displayName": "Canada",
+  "legalSystem": "Common Law (except Quebec - Civil Law)",
+  "probateSystem": {
+    "court": "Superior Court / Probate Court (Provincial)",
+    "jurisdiction": "Province of residence",
+    "administration": "Executor (Estate Trustee) manages distribution",
+    "efficiency": "Probate fees (EAT) apply in most provinces (approx 1.5%)"
+  },
+  "intestacyRules": {
+    "description": "Varies by Province. (Example: Ontario)",
+    "spouseAndChildren": {
+      "preferentialShare": "Spouse gets first $350,000 (Ontario)",
+      "remainder": "If 1 child: Split 50/50. If >1 child: Spouse 1/3, Children 2/3"
+    },
+    "spouseOnly": "100% to Spouse",
+    "childrenOnly": "100% to Children (Equal shares)"
+  },
+  "willRequirements": {
+    "minimumAge": 18,
+    "capacity": "Testamentary capacity",
+    "types": {
+      "formal": "Written, signed at end, 2 witnesses",
+      "holographic": "Entirely handwritten and signed (valid in Ontario/Alberta/Quebec, not all)"
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "Resource, Tech, Real Estate",
+    "considerations": "Estate Freeze (Section 85 rollover) used to cap tax liability"
+  },
+  "taxation": {
+    "estateTax": "NONE (Technically)",
+    "inheritanceTax": "NONE",
+    "incomeTax": "DEEMED DISPOSITION: Deceased is deemed to have sold all assets at Fair Market Value upon death. Estate pays Capital Gains Tax on the final return.",
+    "probateFees": "Estate Administration Tax (approx 1.5% of gross assets)"
+  },
+  "culturalFactors": {
+    "religious": "Diverse",
+    "traditional": "Testamentary freedom is high (outside Quebec)",
+    "modern": "Wills often include 'Digital Assets' clauses explicitly"
+  }
+}

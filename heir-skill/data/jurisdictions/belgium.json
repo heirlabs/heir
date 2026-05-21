@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "belgium",
+  "displayName": "Belgium",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Forced Heirship",
+    "rate": "1/2 of the estate reserved for Children (regardless of number). 1/2 Free Disposal."
+  },
+  "taxation": {
+    "inheritanceTax": "Regional (Flanders, Wallonia, Brussels). Rates vary (3% to 80%)."
+  }
+}

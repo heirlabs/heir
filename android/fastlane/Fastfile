@@ -1,0 +1,366 @@
+# Heir Android Fastlane Configuration
+# https://docs.fastlane.tools
+#
+# Usage:
+#   bundle exec fastlane [lane]
+#
+# Setup:
+#   1. Install Ruby 3.2+
+#   2. gem install bundler
+#   3. cd fastlane && bundle install
+#   4. Set SUPPLY_JSON_KEY_DATA env var or create play-service-account.json
+
+default_platform(:android)
+
+platform :android do
+  
+  # ==========================================
+  # BUILD LANES
+  # ==========================================
+  
+  desc "Build debug APK"
+  lane :debug do
+    gradle(
+      task: "assembleDebug",
+      project_dir: ".."
+    )
+  end
+
+  desc "Build release APK"
+  lane :release_apk do
+    gradle(
+      task: "assembleRelease",
+      project_dir: ".."
+    )
+  end
+
+  desc "Build release AAB (App Bundle) for Play Store"
+  lane :release_bundle do
+    gradle(
+      task: "bundleRelease",
+      project_dir: ".."
+    )
+  end
+
+  desc "Run all tests"
+  lane :test do
+    gradle(
+      task: "test",
+      project_dir: ".."
+    )
+  end
+
+  # ==========================================
+  # VERSION MANAGEMENT
+  # ==========================================
+
+  desc "Bump version code and optionally version name"
+  desc "Usage: fastlane bump [type:patch|minor|major] or fastlane bump version:1.2.3"
+  lane :bump do |options|
+    # Read current version
+    build_gradle = File.read("../app/build.gradle.kts")
+    
+    current_version_code = build_gradle.match(/versionCode = (\d+)/)[1].to_i
+    current_version_name = build_gradle.match(/versionName = "(.+?)"/)[1]
+    
+    # Increment version code
+    new_version_code = current_version_code + 1
+    
+    # Handle version name
+    if options[:version]
+      new_version_name = options[:version]
+    elsif options[:type]
+      parts = current_version_name.split(".")
+      case options[:type]
+      when "major"
+        parts[0] = (parts[0].to_i + 1).to_s
+        parts[1] = "0"
+        parts[2] = "0"
+      when "minor"
+        parts[1] = (parts[1].to_i + 1).to_s
+        parts[2] = "0"
+      when "patch"
+        parts[2] = (parts[2].to_i + 1).to_s
+      end
+      new_version_name = parts.join(".")
+    else
+      new_version_name = current_version_name
+    end
+    
+    # Update build.gradle.kts
+    updated_gradle = build_gradle
+      .gsub(/versionCode = \d+/, "versionCode = #{new_version_code}")
+      .gsub(/versionName = ".+?"/, "versionName = \"#{new_version_name}\"")
+    
+    File.write("../app/build.gradle.kts", updated_gradle)
+    
+    UI.success("Version bumped: #{current_version_name} (#{current_version_code}) → #{new_version_name} (#{new_version_code})")
+    
+    # Return new version info
+    {
+      version_name: new_version_name,
+      version_code: new_version_code
+    }
+  end
+
+  desc "Get current version info"
+  lane :version do
+    build_gradle = File.read("../app/build.gradle.kts")
+    version_code = build_gradle.match(/versionCode = (\d+)/)[1]
+    version_name = build_gradle.match(/versionName = "(.+?)"/)[1]
+    
+    UI.message("Current version: #{version_name} (#{version_code})")
+    
+    {
+      version_name: version_name,
+      version_code: version_code.to_i
+    }
+  end
+
+  # ==========================================
+  # CHANGELOG MANAGEMENT
+  # ==========================================
+
+  desc "Generate changelog from git commits"
+  lane :changelog do |options|
+    # Get commits since last tag
+    last_tag = sh("git describe --abbrev=0 --tags 2>/dev/null || echo ''").strip
+    
+    if last_tag.empty?
+      commits = sh("git log --pretty=format:'- %s' -20").strip
+    else
+      commits = sh("git log #{last_tag}..HEAD --pretty=format:'- %s'").strip
+    end
+    
+    # Group commits by type
+    features = []
+    fixes = []
+    other = []
+    
+    commits.split("\n").each do |commit|
+      case commit
+      when /feat/i, /add/i, /new/i
+        features << commit
+      when /fix/i, /bug/i, /patch/i
+        fixes << commit
+      else
+        other << commit
+      end
+    end
+    
+    # Build changelog
+    changelog = []
+    changelog << "## What's New\n" unless features.empty?
+    changelog.concat(features)
+    changelog << "\n## Bug Fixes\n" unless fixes.empty?
+    changelog.concat(fixes)
+    changelog << "\n## Other Changes\n" unless other.empty?
+    changelog.concat(other)
+    
+    changelog_text = changelog.join("\n")
+    
+    # Save to file
+    version_info = version
+    changelog_path = "metadata/android/en-US/changelogs/#{version_info[:version_code]}.txt"
+    FileUtils.mkdir_p(File.dirname(changelog_path))
+    File.write(changelog_path, changelog_text)
+    
+    UI.success("Changelog saved to #{changelog_path}")
+    
+    changelog_text
+  end
+
+  # ==========================================
+  # DEPLOYMENT LANES
+  # ==========================================
+
+  desc "Deploy to Google Play Internal Testing"
+  lane :internal do
+    # Bump version
+    bump(type: "patch")
+    
+    # Generate changelog
+    changelog
+    
+    # Build
+    gradle(
+      task: "bundleRelease",
+      project_dir: ".."
+    )
+    
+    # Upload
+    upload_to_play_store(
+      track: "internal",
+      aab: "../app/build/outputs/bundle/release/app-release.aab",
+      skip_upload_metadata: false,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      release_status: "draft",
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    
+    UI.success("✅ Deployed to Internal track")
+  end
+
+  desc "Deploy to Google Play Alpha (Closed Testing)"
+  lane :alpha do
+    bump(type: "patch")
+    changelog
+    
+    gradle(
+      task: "bundleRelease",
+      project_dir: ".."
+    )
+    
+    upload_to_play_store(
+      track: "alpha",
+      aab: "../app/build/outputs/bundle/release/app-release.aab",
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    
+    UI.success("✅ Deployed to Alpha track")
+  end
+
+  desc "Deploy to Google Play Beta (Open Testing)"
+  lane :beta do
+    bump(type: "minor")
+    changelog
+    
+    gradle(
+      task: "bundleRelease",
+      project_dir: ".."
+    )
+    
+    upload_to_play_store(
+      track: "beta",
+      aab: "../app/build/outputs/bundle/release/app-release.aab",
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    
+    UI.success("✅ Deployed to Beta track")
+  end
+
+  desc "Deploy to Google Play Production"
+  lane :production do
+    # Confirm before production release
+    UI.user_error!("Set FASTLANE_CONFIRM_PRODUCTION=true to deploy to production") unless ENV["FASTLANE_CONFIRM_PRODUCTION"] == "true"
+    
+    bump(type: "minor")
+    changelog
+    
+    gradle(
+      task: "bundleRelease",
+      project_dir: ".."
+    )
+    
+    upload_to_play_store(
+      track: "production",
+      aab: "../app/build/outputs/bundle/release/app-release.aab",
+      rollout: "0.1",  # Start with 10% rollout
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    
+    UI.success("✅ Deployed to Production (10% rollout)")
+  end
+
+  # ==========================================
+  # PROMOTION LANES
+  # ==========================================
+
+  desc "Promote internal to alpha"
+  lane :promote_to_alpha do
+    upload_to_play_store(
+      track: "internal",
+      track_promote_to: "alpha",
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    UI.success("✅ Promoted from Internal → Alpha")
+  end
+
+  desc "Promote alpha to beta"
+  lane :promote_to_beta do
+    upload_to_play_store(
+      track: "alpha",
+      track_promote_to: "beta",
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    UI.success("✅ Promoted from Alpha → Beta")
+  end
+
+  desc "Promote beta to production"
+  lane :promote_to_production do |options|
+    rollout = options[:rollout] || "0.2"  # Default 20%
+    
+    upload_to_play_store(
+      track: "beta",
+      track_promote_to: "production",
+      rollout: rollout,
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    UI.success("✅ Promoted from Beta → Production (#{(rollout.to_f * 100).to_i}% rollout)")
+  end
+
+  desc "Increase production rollout"
+  lane :increase_rollout do |options|
+    rollout = options[:rollout] || "0.5"  # Default 50%
+    
+    upload_to_play_store(
+      track: "production",
+      rollout: rollout,
+      skip_upload_aab: true,
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    UI.success("✅ Production rollout increased to #{(rollout.to_f * 100).to_i}%")
+  end
+
+  desc "Complete production rollout (100%)"
+  lane :full_rollout do
+    upload_to_play_store(
+      track: "production",
+      rollout: "1.0",
+      skip_upload_aab: true,
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    UI.success("✅ Production rollout complete (100%)")
+  end
+
+  # ==========================================
+  # UTILITY LANES
+  # ==========================================
+
+  desc "Download current metadata from Play Store"
+  lane :sync_metadata do
+    download_from_play_store(
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    UI.success("✅ Metadata synced from Play Store")
+  end
+
+  desc "Validate Play Store credentials"
+  lane :validate_credentials do
+    validate_play_store_json_key(
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"]
+    )
+    UI.success("✅ Credentials are valid")
+  end
+
+  desc "Full release workflow: bump → build → test → deploy"
+  lane :release do |options|
+    track = options[:track] || "internal"
+    
+    # Run tests first
+    test
+    
+    # Deploy to specified track
+    case track
+    when "internal"
+      internal
+    when "alpha"
+      alpha
+    when "beta"
+      beta
+    when "production"
+      production
+    end
+  end
+end

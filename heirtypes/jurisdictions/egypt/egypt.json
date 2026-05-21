@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "egypt",
+  "displayName": "Egypt",
+  "legalSystem": "Islamic Law (Sharia - Hanafi)",
+  "intestacyRules": {
+    "muslim": "Fara'id (Quranic Shares).",
+    "christian": "Coptic Orthodox regulations (Spouse/Children share)."
+  },
+  "legitime": {
+    "description": "Wasiyyah Limit",
+    "rule": "Cannot bequeath > 1/3 of estate."
+  },
+  "taxation": {
+    "estateTax": "None (Abolished)."
+  }
+}

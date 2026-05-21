@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "paraguay",
+  "displayName": "Paraguay",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Forced Portion",
+    "rates": {
+      "descendants": "4/5 (80%) Reserved",
+      "ascendants": "2/3 Reserved",
+      "spouse": "1/2 Reserved"
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

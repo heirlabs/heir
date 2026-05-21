@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Heir Brand Colors -->
+    <color name="heir_gold">#CFB53B</color>
+    <color name="heir_gold_dark">#A08C2C</color>
+    <color name="heir_black">#0A0A0A</color>
+    <color name="heir_dark_surface">#111111</color>
+    <color name="heir_dark_border">#333333</color>
+    <color name="heir_text_primary">#FFFFFF</color>
+    <color name="heir_text_secondary">#CCCCCC</color>
+    <color name="heir_text_muted">#666666</color>
+    
+    <!-- Eliza (Estate Planning) -->
+    <color name="eliza_accent">#4ECDC4</color>
+    
+    <!-- Elysium (Funeral Planning) -->
+    <color name="elysium_accent">#9B59B6</color>
+</resources>
+

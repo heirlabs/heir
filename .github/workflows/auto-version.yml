@@ -1,0 +1,233 @@
+# Automated Version Management
+# Creates semantic version tags after successful merges to main
+name: Auto Version
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump_type:
+        description: 'Version bump type'
+        required: true
+        default: 'patch'
+        type: choice
+        options:
+        - patch
+        - minor
+        - major
+        - prerelease
+
+concurrency:
+  group: auto-version
+  cancel-in-progress: false
+
+jobs:
+  auto-version:
+    name: Auto Version Tag
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' || 
+      (github.event_name == 'push' && 
+       contains(github.event.head_commit.message, '[version]') &&
+       github.actor != 'dependabot[bot]')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "GitHub Actions[bot]"
+          git config --global user.email "actions[bot]@users.noreply.github.com"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Determine version bump
+        id: version-bump
+        run: |
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            BUMP_TYPE="${{ github.event.inputs.bump_type }}"
+          else
+            # Analyze commits since last tag for automatic bumping
+            LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
+            
+            # Check for breaking changes
+            if git log "$LAST_TAG"..HEAD --grep="BREAKING CHANGE" --grep="!" --oneline | grep -q .; then
+              BUMP_TYPE="major"
+            # Check for new features
+            elif git log "$LAST_TAG"..HEAD --grep="^feat" --oneline | grep -q .; then
+              BUMP_TYPE="minor"
+            # Default to patch
+            else
+              BUMP_TYPE="patch"
+            fi
+          fi
+          
+          echo "bump_type=$BUMP_TYPE" >> $GITHUB_OUTPUT
+          echo "🎯 Version bump type: $BUMP_TYPE"
+
+      - name: Get current version
+        id: current-version
+        run: |
+          CURRENT_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
+          echo "current_version=$CURRENT_TAG" >> $GITHUB_OUTPUT
+          echo "📋 Current version: $CURRENT_TAG"
+
+      - name: Calculate next version
+        id: next-version
+        run: |
+          CURRENT="${{ steps.current-version.outputs.current_version }}"
+          BUMP="${{ steps.version-bump.outputs.bump_type }}"
+          
+          # Extract version numbers
+          VERSION_REGEX="^v?([0-9]+)\.([0-9]+)\.([0-9]+)"
+          if [[ $CURRENT =~ $VERSION_REGEX ]]; then
+            MAJOR="${BASH_REMATCH[1]}"
+            MINOR="${BASH_REMATCH[2]}" 
+            PATCH="${BASH_REMATCH[3]}"
+          else
+            MAJOR=0
+            MINOR=0
+            PATCH=0
+          fi
+          
+          # Calculate new version
+          case $BUMP in
+            "major")
+              MAJOR=$((MAJOR + 1))
+              MINOR=0
+              PATCH=0
+              ;;
+            "minor")
+              MINOR=$((MINOR + 1))
+              PATCH=0
+              ;;
+            "patch")
+              PATCH=$((PATCH + 1))
+              ;;
+            "prerelease")
+              PATCH=$((PATCH + 1))
+              NEW_VERSION="v$MAJOR.$MINOR.$PATCH-alpha.1"
+              ;;
+          esac
+          
+          if [ "$BUMP" != "prerelease" ]; then
+            NEW_VERSION="v$MAJOR.$MINOR.$PATCH"
+          fi
+          
+          echo "next_version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          echo "🎯 Next version: $NEW_VERSION"
+
+      - name: Validate main branch stability
+        run: |
+          echo "🔍 Validating main branch stability..."
+          
+          # Lint check
+          echo "  Running lint..."
+          npm run lint
+          
+          # Build check  
+          echo "  Running build..."
+          npm run build
+          
+          # Test check
+          echo "  Running tests..."
+          npm test
+          
+          echo "✅ Main branch is stable"
+
+      - name: Generate release notes
+        id: release-notes
+        run: |
+          CURRENT_TAG="${{ steps.current-version.outputs.current_version }}"
+          NEW_VERSION="${{ steps.next-version.outputs.next_version }}"
+          
+          # Create temp file for release notes
+          NOTES_FILE=$(mktemp)
+          
+          echo "# Release $NEW_VERSION" > "$NOTES_FILE"
+          echo "" >> "$NOTES_FILE"
+          echo "## Changes" >> "$NOTES_FILE"
+          echo "" >> "$NOTES_FILE"
+          
+          # Get commits since last tag
+          if [ "$CURRENT_TAG" != "v0.0.0" ]; then
+            git log --pretty=format:"- %s (%h)" "$CURRENT_TAG"..HEAD >> "$NOTES_FILE"
+            COMMITS_COUNT=$(git rev-list --count "$CURRENT_TAG"..HEAD)
+          else
+            git log --pretty=format:"- %s (%h)" HEAD~20..HEAD >> "$NOTES_FILE"
+            COMMITS_COUNT=$(git rev-list --count HEAD~20..HEAD)
+          fi
+          
+          echo "" >> "$NOTES_FILE"
+          echo "" >> "$NOTES_FILE"
+          echo "## Statistics" >> "$NOTES_FILE"
+          echo "- **Commits**: $COMMITS_COUNT" >> "$NOTES_FILE"
+          echo "- **Release Date**: $(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> "$NOTES_FILE"
+          
+          # Set output
+          echo "notes_file=$NOTES_FILE" >> $GITHUB_OUTPUT
+          
+          echo "📝 Generated release notes"
+
+      - name: Create and push tag
+        run: |
+          NEW_VERSION="${{ steps.next-version.outputs.next_version }}"
+          NOTES_FILE="${{ steps.release-notes.outputs.notes_file }}"
+          
+          # Create annotated tag
+          echo "🏷️ Creating tag: $NEW_VERSION"
+          git tag -a "$NEW_VERSION" -F "$NOTES_FILE"
+          
+          # Push tag
+          echo "⬆️ Pushing tag to repository..."
+          git push origin "$NEW_VERSION"
+          
+          echo "✅ Tag $NEW_VERSION created and pushed"
+
+      - name: Update package.json version
+        run: |
+          NEW_VERSION="${{ steps.next-version.outputs.next_version }}"
+          
+          # Remove 'v' prefix for package.json
+          PACKAGE_VERSION=$(echo "$NEW_VERSION" | sed 's/^v//')
+          
+          echo "📦 Updating package.json to version $PACKAGE_VERSION"
+          npm version "$PACKAGE_VERSION" --no-git-tag-version --allow-same-version
+          
+          # Commit and push version update
+          git add package.json package-lock.json 2>/dev/null || git add package.json
+          git commit -m "chore: bump version to $NEW_VERSION [skip ci]"
+          git push origin main
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.next-version.outputs.next_version }}
+          name: ${{ steps.next-version.outputs.next_version }}
+          body_path: ${{ steps.release-notes.outputs.notes_file }}
+          draft: false
+          prerelease: ${{ contains(steps.next-version.outputs.next_version, 'alpha') || contains(steps.next-version.outputs.next_version, 'beta') }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Summary
+        run: |
+          echo "🎉 Version Management Complete!"
+          echo ""
+          echo "📊 Summary:"
+          echo "  • Previous version: ${{ steps.current-version.outputs.current_version }}"
+          echo "  • New version: ${{ steps.next-version.outputs.next_version }}"
+          echo "  • Bump type: ${{ steps.version-bump.outputs.bump_type }}"
+          echo "  • GitHub release: Created"
+          echo "  • Package.json: Updated"

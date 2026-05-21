@@ -1,0 +1,46 @@
+{
+  "jurisdiction": "nigeria",
+  "displayName": "Nigeria",
+  "legalSystem": "Mixed (Statutory, Customary, and Islamic Law)",
+  "probateSystem": {
+    "court": "High Court (Probate Registry)",
+    "jurisdiction": "State of domicile / property location",
+    "administration": "Letters of Administration (Intestacy) or Probate (Will)"
+  },
+  "intestacyRules": {
+    "description": "Depends on the TYPE of marriage.",
+    "statutoryMarriage": {
+      "source": "Marriage Act / Administration of Estates Laws",
+      "rule": "Spouse and Children inherit (similar to old English law). E.g., Lagos: Spouse + Children share."
+    },
+    "customaryMarriage": {
+      "source": "Native Law & Custom",
+      "rule": "Varies by tribe. Often patrilineal (Eldest son takes all). Note: Supreme Court ruled exclusion of women unconstitutional (Ukeje v Ukeje)."
+    },
+    "islamicMarriage": {
+      "source": "Sharia",
+      "rule": "Fara'id shares."
+    }
+  },
+  "willRequirements": {
+    "minimumAge": 18,
+    "capacity": "Sound mind",
+    "types": {
+      "statutory": "Written, signed, 2 witnesses (Wills Act)",
+      "customary": "Oral deathbed declaration (Nuncupative) - valid if witnessed properly under custom."
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "Oil, Trading, Banking",
+    "considerations": "Corporate entities survive death; shares transfer."
+  },
+  "taxation": {
+    "estateTax": "Varies by State (e.g., Lagos ~10% Probate Fee)",
+    "inheritanceTax": "No federal inheritance tax, but 'Estate Duties' or Probate Fees can be high (up to 10% of value).",
+    "incomeTax": "Capital Gains Tax may apply on disposal."
+  },
+  "culturalFactors": {
+    "religious": "Islam (North) vs Christianity (South) dictate the legal path.",
+    "traditional": "Polygamy is common under customary law; all wives/children usually share, but disputes are frequent."
+  }
+}

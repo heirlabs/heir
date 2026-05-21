@@ -1,0 +1,164 @@
+{
+  "ruleType": "jewish",
+  "displayName": "Jewish Inheritance (Halakha)",
+  "description": "Jewish inheritance law derived from Torah, Talmud, and rabbinic interpretations",
+  "legalSystem": "Halakhic Law",
+  "foundationalPrinciples": {
+    "torahBasis": true,
+    "talmudicalInterpretation": true,
+    "rabbinicAuthority": true,
+    "maleLineEmphasis": true,
+    "firstbornDoubleShare": true
+  },
+  "coreInheritanceLaws": {
+    "primaryHeirs": {
+      "sons": {
+        "firstborn": "double share (pi shnayim)",
+        "otherSons": "equal shares",
+        "inheritancePriority": 1
+      },
+      "daughters": {
+        "inheritanceCondition": "only if no sons",
+        "equalShares": true,
+        "inheritancePriority": 2
+      }
+    },
+    "secondaryInheritance": {
+      "father": {
+        "inheritanceCondition": "if no children",
+        "inheritancePriority": 3
+      },
+      "brothers": {
+        "inheritanceCondition": "if no children or father",
+        "firstbornRule": "applies to father's firstborn",
+        "inheritancePriority": 4
+      },
+      "paternalUncles": {
+        "inheritanceCondition": "if no closer relatives",
+        "inheritancePriority": 5
+      }
+    }
+  },
+  "genderRules": {
+    "maleInheritance": {
+      "primaryLine": true,
+      "carriesName": true,
+      "religiousObligations": true
+    },
+    "femaleInheritance": {
+      "conditionalRights": true,
+      "dowryRights": "ketubah provisions",
+      "modernAdaptations": "Orthodox vs. Conservative differences"
+    }
+  },
+  "modernAdaptations": {
+    "ethicalWills": {
+      "tzavaah": "spiritual and moral guidance document",
+      "legalStatus": "moral obligation, not legally binding",
+      "content": ["values", "family_history", "blessings", "guidance"]
+    },
+    "halachicTrusts": {
+      "description": "Trust structures conforming to Jewish law",
+      "applications": ["charity", "education", "family_support"]
+    },
+    "denominationalVariations": {
+      "orthodox": {
+        "strictInterpretation": true,
+        "rabbinicAuthority": "absolute",
+        "modernModifications": "minimal"
+      },
+      "conservative": {
+        "adaptiveInterpretation": true,
+        "genderEquality": "increased consideration",
+        "modernModifications": "moderate"
+      },
+      "reform": {
+        "flexibleInterpretation": true,
+        "genderEquality": "full equality often implemented",
+        "modernModifications": "significant"
+      },
+      "reconstructionist": {
+        "culturalEmphasis": true,
+        "democraticDecision": true,
+        "modernModifications": "community-driven"
+      }
+    }
+  },
+  "charitableObligations": {
+    "tzedakah": {
+      "obligatoryGiving": "up to 20% of income",
+      "inheritanceContext": "estate charitable obligations",
+      "priorities": ["poor_relatives", "local_community", "torah_study", "land_of_israel"]
+    },
+    "maaser": {
+      "tithe": "10% giving obligation",
+      "estateApplication": "charitable bequests"
+    }
+  },
+  "businessSuccession": {
+    "principles": {
+      "ethicalConduct": "honest business practices",
+      "communityBenefit": true,
+      "familyUnity": true
+    },
+    "halachicCompliance": {
+      "sabbathObservance": "business operation restrictions",
+      "kashrut": "kosher business practices",
+      "interestProhibition": "ribbit restrictions"
+    }
+  },
+  "marriageAndFamily": {
+    "ketubah": {
+      "wifeFinancialRights": true,
+      "inheritanceInterface": "widow's financial security",
+      "modernValues": "vary by denomination"
+    },
+    "geRules": {
+      "convertInheritance": "full rights after conversion",
+      "preConversionAssets": "complex rabbinical decisions"
+    },
+    "intermarriage": {
+      "halachicStatus": "affects inheritance rights in traditional interpretation",
+      "denominationalVariations": "significant differences"
+    }
+  },
+  "internationalConsiderations": {
+    "israeliLaw": {
+      "secularVsReligious": "dual court system",
+      "personalStatusLaw": "religious court jurisdiction for inheritance"
+    },
+    "diasporaCompliance": {
+      "civilLawCoordination": "integration with secular inheritance law",
+      "rabbinicOversight": "maintaining halachic compliance"
+    }
+  },
+  "culturalVariations": {
+    "ashkenazi": {
+      "europeanTraditions": true,
+      "communityStructure": "kehillah organization",
+      "scholarlyTradition": "yeshiva emphasis"
+    },
+    "sephardic": {
+      "mediterranean": true,
+      "ottomanInfluence": true,
+      "communityLeadership": "hakham authority"
+    },
+    "mizrahi": {
+      "middleEastern": true,
+      "localCustoms": "regional variations",
+      "familyStructure": "extended family emphasis"
+    }
+  },
+  "modernChallenges": {
+    "genderEquality": {
+      "traditionalVsModern": "ongoing debate",
+      "womenRights": "increased advocacy",
+      "rabbinicResponses": "varied approaches"
+    },
+    "secularIntegration": {
+      "civilLawCompliance": true,
+      "religiousAuthenticity": "maintaining tradition",
+      "practicalSolutions": "halachic trusts and arrangements"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "czech-republic",
+  "displayName": "Czech Republic",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Forced Share",
+    "rates": {
+      "minorChildren": "3/4 of statutory share.",
+      "adultChildren": "1/4 of statutory share."
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Abolished (Included in Income Tax, but exempt for close family)."
+  }
+}

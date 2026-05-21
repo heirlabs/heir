@@ -1,0 +1,33 @@
+{
+  "jurisdiction": "thailand",
+  "displayName": "Thailand",
+  "legalSystem": "Civil Law (Thai Civil and Commercial Code)",
+  "probateSystem": {
+    "court": "Civil Court",
+    "administration": "Administrator (Phu Jad Karn Moradok) appointed by court",
+    "efficiency": "Straightforward but can take 3-6 months"
+  },
+  "intestacyRules": {
+    "classes": "6 Statutory Heir Classes (Each excludes the next)",
+    "spouse": "Inherits alongside the highest class present.",
+    "shares": {
+      "spouseAndChildren": "Spouse gets equal share to one child.",
+      "spouseAndParents": "Spouse gets 50%, Parents 50%."
+    }
+  },
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Unique for a Civil Law country: Thailand generally does NOT have forced heirship (Legitime). A testator can disinherit family members."
+  },
+  "willRequirements": {
+    "types": {
+      "holographic": "Handwritten, signed, dated",
+      "public": "Registered at District Office",
+      "witnessed": "Written, signed, 2 witnesses"
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "10% rate (5% for ascendants/descendants).",
+    "exemption": "First 100 million THB is exempt."
+  }
+}

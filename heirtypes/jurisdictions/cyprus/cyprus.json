@@ -1,0 +1,29 @@
+{
+  "jurisdiction": "cyprus",
+  "displayName": "Cyprus",
+  "legalSystem": "Common Law",
+  "probateSystem": {
+    "court": "High Court / Probate Registry",
+    "jurisdiction": "Domicile of deceased",
+    "administration": "Executor/Administrator via Grant of Probate"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "spouseShare": "Statutory Legacy + Life Interest or Share of Residue",
+      "childrenShare": "Remainder"
+    },
+    "spouseOnly": "100% to Spouse"
+  },
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Generally free to disinherit, subject to Family Provision claims for dependents."
+  },
+  "willRequirements": {
+    "types": {
+      "formal": "Written, signed, 2 witnesses present at same time"
+    }
+  },
+  "taxation": {
+    "estateTax": "Check local laws (Estate Duty or Capital Gains on death)"
+  }
+}

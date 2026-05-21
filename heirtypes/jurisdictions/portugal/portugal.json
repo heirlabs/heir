@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "portugal",
+  "displayName": "Portugal",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Quota Indisponível",
+    "rates": {
+      "spouseAndChildren": "2/3 of estate reserved.",
+      "spouseOnly": "1/2 of estate reserved."
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Stamp Duty 10%. Spouse/Children are EXEMPT."
+  }
+}

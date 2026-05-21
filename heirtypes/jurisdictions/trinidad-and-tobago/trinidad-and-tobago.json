@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "trinidad-and-tobago",
+  "displayName": "Trinidad and Tobago",
+  "legalSystem": "Common Law",
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Subject to Family Law Act claims."
+  },
+  "taxation": {
+    "inheritanceTax": "Abolished."
+  }
+}

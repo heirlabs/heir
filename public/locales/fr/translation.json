@@ -1,0 +1,20 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "getStarted": "Commencer",
+    "learnMore": "En savoir plus"
+  },
+  "landing": {
+    "heroTitle": "Héritage Numérique Sécurisé",
+    "heroSubtitle": "Protégez votre héritage numérique aujourd'hui.",
+    "cta": "Créer un testament",
+    "comparison": "Comparer avec d'autres"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Héritage Numérique & Planification Successorale",
+    "defaultDescription": "Sécurisez vos actifs numériques, vos crypto-monnaies et votre héritage avec Heir. La plateforme d'héritage basée sur des contrats intelligents."
+  }
+}
+
+

@@ -1,0 +1,52 @@
+{
+  "jurisdiction": "global",
+  "name": "Global (Default)",
+  "description": "General international inheritance principles - please select your specific jurisdiction",
+  "rules": {
+    "forcedHeirship": {
+      "applies": false,
+      "description": "Varies by jurisdiction"
+    },
+    "spousalRights": {
+      "percentage": 50,
+      "description": "Default 50% - varies significantly by jurisdiction"
+    },
+    "childrenRights": {
+      "percentage": 50,
+      "description": "Remaining estate divided equally among children"
+    },
+    "distribution": {
+      "default": "perCapita",
+      "options": ["perCapita", "perStirpes"],
+      "description": "Default equal distribution model"
+    },
+    "templates": [
+      {
+        "id": "perCapita",
+        "name": "Per Capita (Equal Distribution)",
+        "description": "Equal distribution among all heirs at the same level"
+      },
+      {
+        "id": "perStirpes", 
+        "name": "Per Stirpes (By Branch)",
+        "description": "Distribution by family branches"
+      },
+      {
+        "id": "custom",
+        "name": "Custom Distribution",
+        "description": "Define your own distribution rules"
+      }
+    ]
+  },
+  "warnings": [
+    "This is a generic template only",
+    "Please select your specific jurisdiction for accurate rules",
+    "Consult with local legal professionals",
+    "Consider local tax implications"
+  ],
+  "metadata": {
+    "lastUpdated": "2024-02-24",
+    "source": "International general principles",
+    "disclaimer": "Not legal advice - for reference only"
+  }
+}

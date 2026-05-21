@@ -1,0 +1,20 @@
+{
+  "jurisdiction": "kenya",
+  "displayName": "Kenya",
+  "legalSystem": "Mixed (Law of Succession Act + Customary + Islamic)",
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "spouseShare": "Life Interest in the estate (ends on remarriage). Personal household items.",
+      "childrenShare": "Ownership of the estate (held in trust during spouse's life)."
+    },
+    "spouseOnly": "Life Interest.",
+    "polygamy": "Houses divided according to the number of wives (houses)."
+  },
+  "legitime": {
+    "description": "Dependency",
+    "rule": "Court can order provision for dependents (children, spouse, parents) if Will excludes them."
+  },
+  "taxation": {
+    "estateTax": "None."
+  }
+}

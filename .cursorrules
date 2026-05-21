@@ -1,0 +1,184 @@
+# Cursor Rules for HEIR.ES Project
+
+## Critical: Preserve Working Features
+**NEVER modify working code without explicit permission. When fixing bugs:**
+1. First understand the existing implementation completely
+2. Make minimal, targeted changes only to the broken functionality
+3. Test all related features after changes
+4. Do NOT refactor or "improve" unrelated code
+
+## Project Overview
+HEIR.ES is a production inheritance smart contract platform with:
+- Multi-blockchain support (EVM chains and Solana)
+- No-code contract generation via wizard interface
+- Legal inheritance templates (Common Law, Civil Law, Islamic Law)
+- Dead man's switch mechanisms
+- Beneficiary and asset management
+- Wallet generation and verification systems
+- Dashboard for contract monitoring
+
+## Tech Stack
+- **Frontend**: React 19, Vite, Three.js, Framer Motion
+- **Blockchain**: Wagmi, Viem, Ethers.js, Solana Web3.js
+- **Styling**: Tailwind CSS (assumed based on project structure)
+- **Backend**: Express.js server at `/server`
+- **State Management**: React Context + TanStack Query
+- **Routing**: React Router v6
+- **Payments**: Stripe integration
+- **Analytics**: Custom analytics service
+
+## Code Style & Conventions
+1. **Component Structure**: 
+   - Functional components with hooks
+   - JSX file extension for React components
+   - Components in `/src/components/` with feature-based subdirectories
+
+2. **Import Order**:
+   - React and core libraries first
+   - Third-party libraries
+   - Local components/utilities
+   - Styles last
+
+3. **State Management**:
+   - useState for local component state
+   - Context API for global state (Web3Provider, TelegramProvider)
+   - TanStack Query for server state
+
+4. **Error Handling**:
+   - Always use try-catch blocks for async operations
+   - Display user-friendly error messages
+   - Log errors to console in development
+
+## Critical Files & Their Purpose
+- `src/App.jsx` - Main app routing and providers
+- `src/pages/ContractBuilder.jsx` - Core wizard interface
+- `src/components/wizard/*` - Wizard step components
+- `src/providers/Web3Provider.jsx` - Web3 wallet connections
+- `src/services/vault.js` - Vault contract interactions
+- `server/generators/` - Contract code generation logic
+- `src/components/deployment/` - Contract deployment UI
+
+## Do NOT Modify Without Understanding
+1. **Wallet Generation** (`src/utils/walletGenerator.js`)
+2. **Contract Templates** (`server/templates/`)
+3. **Web3 Provider Logic** (`src/providers/Web3Provider.jsx`)
+4. **Vault Service** (`src/services/vault.js`)
+5. **CSRF Protection** (`src/services/csrf.js`)
+
+## Testing Requirements
+Before ANY changes:
+1. Run `npm run lint` - Must pass without errors
+2. Test the wizard flow end-to-end
+3. Verify wallet connections still work
+4. Check dashboard loads existing contracts
+5. Ensure contract generation produces valid code
+
+## Common Pitfalls to Avoid
+1. **State Updates**: Never mutate state directly, always use spread operator or new objects
+2. **Async Operations**: Always handle loading and error states
+3. **Web3 Interactions**: Check wallet connection before any blockchain calls
+4. **Route Changes**: Preserve query parameters when navigating
+5. **Form Data**: Validate all inputs before submission
+
+## Bug Fix Protocol
+1. **Isolate the Issue**: Identify exact component/function causing the bug
+2. **Minimal Changes**: Fix only what's broken, don't refactor
+3. **Preserve State**: Ensure wizard progress isn't lost on fixes
+4. **Test Related Features**: Check all connected functionality
+5. **Document Changes**: Comment any non-obvious fixes
+
+## Security Best Practices
+- Never store private keys in state or localStorage
+- Validate all user inputs on both client and server
+- Use CSRF tokens for API calls
+- Sanitize any rendered user content
+- Check wallet ownership before sensitive operations
+
+## Performance Considerations
+- Lazy load heavy components (Three.js scenes)
+- Use React.memo for expensive re-renders
+- Debounce input handlers
+- Optimize images before adding to project
+- Keep bundle size minimal
+
+## When Adding Features
+1. Check if similar functionality exists
+2. Follow existing patterns and conventions
+3. Add to existing components when possible
+4. Create new components only when necessary
+5. Update this file with new critical information
+
+## API Endpoints
+- POST `/api/generate` - Generate contract code
+- POST `/api/estimate-gas` - Estimate deployment costs
+- GET `/api/vault/:address` - Get vault details
+- POST `/api/login` - User authentication
+- All APIs require CSRF token in production
+
+## Environment Variables
+Required in `.env`:
+- `VITE_API_URL` - Backend API URL
+- `VITE_STRIPE_PUBLIC_KEY` - Stripe public key
+- `VITE_WALLET_CONNECT_PROJECT_ID` - WalletConnect project ID
+- Various blockchain RPC URLs
+
+## Before Deployment
+1. Run full build: `npm run build`
+2. Test production build: `npm run preview`
+3. Verify all environment variables are set
+4. Check that server is properly configured
+5. Test wallet connections on mainnet
+
+## AI Coding Workflow Principles
+
+Based on "The AI Coding Workflow" by Shaw Walters, follow these key principles:
+
+### Before Writing Code
+1. **Plan First**: Analyze problem space, identify constraints, research patterns
+2. **Ask Questions**: Clarify ambiguous requirements before implementation
+3. **Understand Context**: Review existing code and architecture first
+
+### During Implementation
+1. **No Stubs or TODOs**: Write real, functional code only
+2. **Handle Errors Properly**: Include error handling as you code
+3. **Test As You Go**: Verify each piece works before moving on
+4. **Keep It Simple**: Avoid over-engineering and unnecessary abstractions
+
+### Code Quality Checks
+1. **Compact**: Remove dead code and redundancy
+2. **Concise**: Use idiomatic patterns, simplify verbose logic  
+3. **Clean**: Consistent naming and proper formatting
+4. **Capable**: Handle edge cases and fail gracefully
+
+### Testing Requirements
+1. **Beyond Happy Path**: Test boundaries, errors, and edge cases
+2. **Real Dependencies**: Use actual code, not mocks where possible
+3. **Verify Outputs**: Check actual data, not just "no errors"
+4. **Performance**: Test under expected load conditions
+
+### Before Deployment
+1. **Zero Open Issues**: Fix all TODOs, bugs, and skipped tests
+2. **No Fake Code**: Ensure all functionality is real and tested
+3. **Production Ready**: External config, error handling, monitoring
+4. **Honest Assessment**: Critique your own work objectively
+
+### Key Principle
+"AI doesn't write bad code because it's bad at coding. It writes bad code because we give it permission to." - Shaw Walters
+
+Reference: `/public/assets/ai_coding_workflow_ebook (1).pdf`
+
+## Git Commit Rules - NO AI SIGNATURES
+**CRITICAL: AI assistants must NOT sign commits:**
+- NO AI signatures like "🤖 Generated with Claude Code" 
+- NO co-author lines like "Co-Authored-By: Claude"
+- NO AI attribution in commit messages
+- Use standard commit format: `type: description`
+
+## UI/UX Resources for iOS Development
+- **LiquidGlassReference**: https://github.com/conorluddy/LiquidGlassReference
+  - Reference for glassmorphism and liquid UI effects in iOS app
+  - Use for modern, smooth animations and transitions
+  - Study patterns for premium iOS interface design
+
+## Contact for Critical Issues
+For breaking changes or unclear requirements, always ask for clarification before proceeding with major modifications.

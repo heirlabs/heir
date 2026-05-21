@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "honduras",
+  "displayName": "Honduras",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "status": "Generally High, except for alimony obligations."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

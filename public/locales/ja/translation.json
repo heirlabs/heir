@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "読み込み中...",
+    "error": "エラーが発生しました",
+    "getStarted": "始める",
+    "learnMore": "詳細を見る",
+    "features": "機能",
+    "pricing": "価格",
+    "whyHeir": "Heirを選ぶ理由",
+    "secureLegacy": "遺産を守る"
+  },
+  "landing": {
+    "heroTitle": "安全なデジタル遺産",
+    "heroSubtitle": "今日、あなたのデジタル遺産を守りましょう。",
+    "cta": "遺言書を作成する",
+    "comparison": "他社と比較",
+    "setupTime": "5分でセットアップ",
+    "priceLabel": "価格",
+    "timeLabel": "セットアップ時間",
+    "cryptoLabel": "暗号資産対応",
+    "fastSecure": "迅速かつ安全",
+    "fastSecureDesc": "デジタル遺産計画全体を数日ではなく数分で設定。{{country}}のデジタル資産規制に完全準拠。",
+    "familyFirst": "家族第一",
+    "familyFirstDesc": "家族がどこにいても、情報を得て保護されるためのコラボレーションツール。",
+    "cryptoNative": "暗号資産ネイティブ",
+    "cryptoNativeDesc": "デジタル時代のために構築。ウォレット、キー、トークンを理解しています。",
+    "inCountry": "{{country}}で",
+    "whyHeir": "なぜ{{country}}でHeir？",
+    "feature": "機能",
+    "traditional": "従来型",
+    "readyLegacy": "遺産を守る準備はできていますか？"
+  },
+  "seo": {
+    "defaultTitle": "Heir | デジタル相続・遺産計画",
+    "defaultDescription": "Heirでデジタル資産、暗号通貨、遺産を守りましょう。スマートコントラクトベースの相続プラットフォーム。"
+  }
+}
+

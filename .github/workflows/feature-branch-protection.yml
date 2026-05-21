@@ -1,0 +1,244 @@
+name: Feature Branch Protection
+on:
+  push:
+    branches-ignore: [main, develop]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+jobs:
+  prevent-broken-pushes:
+    name: Prevent Broken Code Pushes
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check lint (STRICT)
+        run: |
+          echo "🔍 Running lint checks..."
+          npm run lint
+          if [ $? -ne 0 ]; then
+            echo "❌ LINT FAILED: Fix lint errors before pushing"
+            echo "💡 Run 'npm run lint' locally to see errors"
+            exit 1
+          fi
+          echo "✅ Lint passed"
+
+      - name: Check build (STRICT)
+        run: |
+          echo "🏗️ Testing build..."
+          npm run build
+          if [ $? -ne 0 ]; then
+            echo "❌ BUILD FAILED: Fix build errors before pushing"
+            echo "💡 Run 'npm run build' locally to see errors"
+            exit 1
+          fi
+          echo "✅ Build passed"
+
+      - name: Run tests (STRICT)
+        run: |
+          echo "🧪 Running test suite..."
+          npm test -- --reporter=verbose
+          if [ $? -ne 0 ]; then
+            echo "❌ TESTS FAILED: All tests must pass before pushing"
+            echo "💡 Run 'npm test' locally to see failures"
+            exit 1
+          fi
+          echo "✅ Tests passed"
+
+      - name: Block push if failures
+        if: failure()
+        run: |
+          echo ""
+          echo "🚨 PUSH REJECTED: Code quality checks failed"
+          echo ""
+          echo "Your push has been rejected because it would break the build for other collaborators."
+          echo ""
+          echo "📋 Required fixes before pushing:"
+          echo "  1. Fix all lint errors: npm run lint"
+          echo "  2. Fix all build errors: npm run build"  
+          echo "  3. Fix all test failures: npm test"
+          echo ""
+          echo "💡 Push will be allowed only when ALL checks pass locally"
+          exit 1
+
+  pr-quality-gates:
+    name: PR Quality Gates
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate PR checklist completion
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          echo "📋 Validating PR checklist completion..."
+
+          # Check if PR description exists
+          if [ -z "$PR_BODY" ]; then
+            echo "❌ PR description is empty"
+            echo "💡 Add a detailed description using the PR template"
+            exit 1
+          fi
+
+          # Count checked items in critical sections
+          QUALITY_CHECKS=$(echo "$PR_BODY" | grep -c "- \[x\] ✅" || echo "0")
+          if [ "$QUALITY_CHECKS" -lt 5 ]; then
+            echo "❌ Critical quality gates not checked ($QUALITY_CHECKS/5)"
+            echo "💡 Complete the quality gates checklist in PR description"
+            exit 1
+          fi
+          
+          echo "✅ PR checklist validation passed"
+
+      - name: Validate issue linking
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "🔗 Validating issue linking..."
+
+          # Check for issue references (GitHub, closes/fixes patterns)
+          if ! echo "$PR_BODY" | grep -qE "(Closes #|Fixes #|Related to #|closes #|fixes #|#[0-9]+)"; then
+            echo "❌ No issue reference found"
+            echo "💡 Link to relevant issues with 'Closes #123' or 'Related to #123'"
+            exit 1
+          fi
+          
+          echo "✅ Issue linking validation passed"
+
+      - name: Run quality checks (MANDATORY)
+        run: |
+          echo "🔍 Running mandatory quality checks..."
+          
+          # Lint check
+          echo "Running lint..."
+          npm run lint
+          LINT_EXIT=$?
+          
+          # Build check  
+          echo "Running build..."
+          npm run build
+          BUILD_EXIT=$?
+          
+          # Test check
+          echo "Running tests..."
+          npm test
+          TEST_EXIT=$?
+          
+          # Report results
+          echo ""
+          echo "📊 Quality Check Results:"
+          if [ $LINT_EXIT -eq 0 ]; then
+            echo "✅ Lint: PASSED"
+          else
+            echo "❌ Lint: FAILED"
+          fi
+          
+          if [ $BUILD_EXIT -eq 0 ]; then
+            echo "✅ Build: PASSED"
+          else
+            echo "❌ Build: FAILED"
+          fi
+          
+          if [ $TEST_EXIT -eq 0 ]; then
+            echo "✅ Tests: PASSED"
+          else
+            echo "❌ Tests: FAILED"
+          fi
+          
+          # Block if any check failed
+          if [ $LINT_EXIT -ne 0 ] || [ $BUILD_EXIT -ne 0 ] || [ $TEST_EXIT -ne 0 ]; then
+            echo ""
+            echo "🚨 MERGE BLOCKED: Quality checks failed"
+            echo "🔧 Fix all issues before this PR can be merged"
+            exit 1
+          fi
+          
+          echo ""
+          echo "✅ All quality gates passed - PR ready for review"
+
+      - name: Check atomic commit requirements
+        run: |
+          echo "⚛️ Validating atomic commit requirements..."
+          
+          # Get commits in this PR
+          git fetch origin main
+          COMMITS=$(git rev-list origin/main..HEAD --count)
+          
+          if [ "$COMMITS" -gt 15 ]; then
+            echo "❌ Too many commits ($COMMITS > 15)"
+            echo "💡 Consider squashing commits or splitting into multiple PRs"
+            exit 1
+          fi
+          
+          # Check each commit for atomicity
+          git rev-list origin/main..HEAD | while read commit; do
+            FILES_CHANGED=$(git show --name-only --format="" $commit | wc -l)
+            if [ "$FILES_CHANGED" -gt 25 ]; then
+              COMMIT_MSG=$(git log --format="%s" -n 1 $commit)
+              echo "❌ Commit $commit changes too many files ($FILES_CHANGED > 25)"
+              echo "   Message: $COMMIT_MSG"
+              echo "💡 Split large commits into atomic changes"
+              exit 1
+            fi
+          done
+          
+          echo "✅ Atomic commit validation passed"
+
+      - name: Security audit
+        run: |
+          echo "🔐 Running security audit..."
+          
+          # Check for secrets in code
+          if git diff origin/main..HEAD | grep -iE "(api_key|secret|password|token).*[=:].*['\"][^'\"]{8,}"; then
+            echo "❌ Potential secrets detected in code changes"
+            echo "💡 Use environment variables for secrets"
+            exit 1
+          fi
+          
+          # Run npm audit
+          npm audit --audit-level high
+          if [ $? -ne 0 ]; then
+            echo "❌ High/critical security vulnerabilities found"
+            echo "💡 Run 'npm audit fix' to address issues"
+            exit 1
+          fi
+          
+          echo "✅ Security audit passed"
+
+  draft-pr-check:
+    name: Draft PR Validation
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == true
+    steps:
+      - name: Allow draft PRs
+        run: |
+          echo "📝 Draft PR detected - skipping strict validation"
+          echo "💡 Convert to ready for review when complete"
+          echo "🔍 Basic checks will still run on push to feature branch"

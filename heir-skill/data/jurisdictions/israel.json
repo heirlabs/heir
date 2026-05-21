@@ -1,0 +1,17 @@
+{
+  "jurisdiction": "israel",
+  "displayName": "Israel",
+  "legalSystem": "Common Law / Mixed (Succession Law 1965)",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse 1/2, Children 1/2.",
+    "spouseOnly": "100% (if no children/parents/siblings).",
+    "commonLawSpouse": "Recognized (Yeduim BeTzibur)."
+  },
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "High freedom. Only restriction is maintenance for spouse/children."
+  },
+  "taxation": {
+    "inheritanceTax": "Abolished in 1981."
+  }
+}

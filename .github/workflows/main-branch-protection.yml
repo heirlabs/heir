@@ -1,0 +1,218 @@
+name: Main Branch Protection
+on:
+  push:
+    branches: [main, develop]
+  schedule:
+    - cron: '0 */6 * * *'  # Every 6 hours
+
+jobs:
+  validate-main-stability:
+    name: Validate Main Branch Stability
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Critical stability checks
+        run: |
+          echo "🔍 Running critical stability checks on main branch..."
+          
+          # Lint check (zero tolerance)
+          echo "Running lint check..."
+          npm run lint
+          if [ $? -ne 0 ]; then
+            echo "❌ CRITICAL: Main branch has lint errors"
+            echo "🚨 Main branch is BROKEN - immediate action required"
+            exit 1
+          fi
+          
+          # Build check (zero tolerance)
+          echo "Running build check..."
+          npm run build
+          if [ $? -ne 0 ]; then
+            echo "❌ CRITICAL: Main branch build is broken"
+            echo "🚨 Main branch is BROKEN - immediate action required"
+            exit 1
+          fi
+          
+          # Test check (zero tolerance)
+          echo "Running test suite..."
+          npm test
+          if [ $? -ne 0 ]; then
+            echo "❌ CRITICAL: Main branch has test failures"
+            echo "🚨 Main branch is BROKEN - immediate action required"
+            exit 1
+          fi
+          
+          echo "✅ Main branch stability validated"
+
+      - name: Post-merge cleanup check
+        if: github.event_name == 'push'
+        run: |
+          echo "🧹 Checking for post-merge cleanup requirements..."
+          
+          # Check if feature branches should be deleted
+          MERGED_BRANCHES=$(git branch -r --merged origin/main | grep -v "origin/main\|origin/develop\|origin/HEAD" | head -10 || echo "")
+          
+          if [ -n "$MERGED_BRANCHES" ]; then
+            echo "⚠️ Found merged feature branches that should be deleted:"
+            echo "$MERGED_BRANCHES"
+            echo "💡 Delete these branches to keep repository clean"
+          fi
+          
+          echo "✅ Post-merge cleanup check complete"
+
+      - name: Version tag recommendation
+        if: github.event_name == 'push'
+        run: |
+          echo "🏷️ Checking version tagging recommendations..."
+          
+          # Check commits since last tag
+          LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+          if [ -n "$LAST_TAG" ]; then
+            COMMITS_SINCE_TAG=$(git rev-list $LAST_TAG..HEAD --count)
+            echo "Commits since last tag ($LAST_TAG): $COMMITS_SINCE_TAG"
+            
+            if [ "$COMMITS_SINCE_TAG" -gt 10 ]; then
+              echo "💡 Consider creating a new version tag"
+              echo "   Recent significant changes may warrant a release"
+            fi
+          else
+            echo "💡 No version tags found - consider establishing versioning"
+          fi
+
+  emergency-rollback-test:
+    name: Emergency Rollback Validation
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+    steps:
+      - name: Test rollback procedure
+        run: |
+          echo "🔄 Testing emergency rollback procedure..."
+          
+          # Simulate rollback steps
+          echo "1. Identifying last stable commit..."
+          git log --oneline -5
+          
+          echo "2. Checking if rollback branch can be created..."
+          ROLLBACK_BRANCH="emergency-rollback-$(date +%Y%m%d-%H%M%S)"
+          echo "Would create branch: $ROLLBACK_BRANCH"
+          
+          echo "3. Validating rollback documentation..."
+          if [ ! -f "ROLLBACK.md" ]; then
+            echo "⚠️ No ROLLBACK.md documentation found"
+            echo "💡 Create rollback procedure documentation"
+          fi
+          
+          echo "✅ Rollback procedure validation complete"
+
+  security-monitoring:
+    name: Security Monitoring
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 100  # Check last 100 commits
+
+      - name: Scan for committed secrets
+        run: |
+          echo "🔐 Scanning recent commits for secrets..."
+          
+          # Check last 10 commits for potential secrets
+          for commit in $(git rev-list HEAD~10..HEAD); do
+            echo "Checking commit: $commit"
+            if git show $commit | grep -iE "(api_key|secret_key|password|private_key|access_token).*[=:].*['\"][^'\"]{8,}"; then
+              echo "❌ SECURITY ALERT: Potential secret found in commit $commit"
+              echo "🚨 Immediate action required to rotate credentials"
+              exit 1
+            fi
+          done
+          
+          echo "✅ No secrets detected in recent commits"
+
+      - name: Check dependency vulnerabilities
+        run: |
+          echo "📦 Checking for dependency vulnerabilities..."
+          
+          npm audit --audit-level moderate
+          if [ $? -ne 0 ]; then
+            echo "⚠️ Dependency vulnerabilities detected"
+            echo "💡 Review and update vulnerable dependencies"
+          else
+            echo "✅ No critical dependency vulnerabilities"
+          fi
+
+  performance-baseline:
+    name: Performance Baseline Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build for performance check
+        run: npm run build
+
+      - name: Check bundle sizes
+        run: |
+          echo "📊 Checking bundle size performance..."
+          
+          # Check if build output exists
+          if [ -d "dist" ]; then
+            # Find largest chunks
+            echo "Largest bundle chunks:"
+            find dist -name "*.js" -exec ls -lh {} \; | sort -k5 -hr | head -5
+            
+            # Check for excessively large chunks (>1MB)
+            LARGE_CHUNKS=$(find dist -name "*.js" -size +1M | wc -l)
+            if [ "$LARGE_CHUNKS" -gt 0 ]; then
+              echo "⚠️ Found $LARGE_CHUNKS chunks larger than 1MB"
+              echo "💡 Consider code splitting to improve load performance"
+            fi
+          fi
+          
+          echo "✅ Bundle size check complete"
+
+  notify-on-failure:
+    name: Failure Notification
+    runs-on: ubuntu-latest
+    needs: [validate-main-stability, security-monitoring, performance-baseline]
+    if: failure()
+    steps:
+      - name: Create emergency issue
+        run: |
+          echo "🚨 MAIN BRANCH STABILITY FAILURE DETECTED"
+          echo ""
+          echo "The main branch has failed critical stability checks."
+          echo "This requires immediate attention to prevent impact on:"
+          echo "- Other developers pulling broken code"
+          echo "- Production deployments"
+          echo "- Feature branch development"
+          echo ""
+          echo "Failed job: ${{ github.run_id }}"
+          echo "Commit: ${{ github.sha }}"
+          echo ""
+          echo "REQUIRED ACTIONS:"
+          echo "1. Identify the breaking commit"
+          echo "2. Create a hotfix branch from last stable commit" 
+          echo "3. Apply minimal fix to restore stability"
+          echo "4. Fast-track merge with admin override if needed"
+          echo "5. Post-incident review and process improvement"

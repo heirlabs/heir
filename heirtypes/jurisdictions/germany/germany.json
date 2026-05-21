@@ -1,0 +1,40 @@
+{
+  "jurisdiction": "germany",
+  "displayName": "Germany",
+  "legalSystem": "Civil Law (Bürgerliches Gesetzbuch - BGB)",
+  "probateSystem": {
+    "court": "Probate Court (Nachlassgericht)",
+    "certificate": "Certificate of Inheritance (Erbschein)",
+    "administration": "Heirs inherit directly (Universal Succession)"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "communityOfSurplus": "Spouse 1/2 (1/4 statutory + 1/4 surplus), Children 1/2",
+      "separationOfProperty": "Spouse/Children share equally (min 1/4 for spouse)"
+    },
+    "spouseOnly": "100% (if no parents/siblings/grandparents)",
+    "spouseAndParents": "Spouse 3/4, Parents 1/4",
+    "childrenOnly": "100% (equal shares)"
+  },
+  "legitime": {
+    "description": "Compulsory Portion (Pflichtteil)",
+    "share": "50% of the statutory intestate share",
+    "claim": "Monetary claim against heirs (not in-kind assets)",
+    "beneficiaries": ["Children", "Spouse", "Parents"]
+  },
+  "willRequirements": {
+    "types": {
+      "holographic": "Handwritten and signed by testator",
+      "public": "Notarized deed"
+    },
+    "jointWill": "Allowed for spouses (Berliner Testament)"
+  },
+  "taxation": {
+    "inheritanceTax": {
+      "class1": "Spouse/Kids: 7% - 30% (High allowances)",
+      "class2": "Siblings/Niece/Nephew: 15% - 43%",
+      "class3": "Unrelated: 30% - 50%",
+      "allowances": "Spouse €500k, Child €400k"
+    }
+  }
+}

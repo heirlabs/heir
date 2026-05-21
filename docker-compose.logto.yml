@@ -1,0 +1,64 @@
+version: '3.9'
+
+# Logto Self-Hosted Authentication Infrastructure
+# This runs alongside the existing HEIR backend, not replacing it
+#
+# Usage:
+#   docker compose -f docker-compose.logto.yml up -d
+#
+# Access:
+#   - Logto App: http://localhost:3001 (or https://auth.heir.es in production)
+#   - Admin Console: http://localhost:3002 (or https://auth-admin.heir.es in production)
+
+services:
+  logto:
+    image: svhd/logto:latest
+    container_name: heir-logto
+    restart: unless-stopped
+    ports:
+      - '3001:3001'  # Main Logto app (OIDC endpoints)
+      - '3002:3002'  # Admin console
+    environment:
+      - TRUST_PROXY_HEADER=1
+      - DB_URL=postgres://logto:${LOGTO_DB_PASSWORD:-logto_dev_password}@logto-postgres:5432/logto
+      # Production endpoints (update these for your domain)
+      - ENDPOINT=${LOGTO_ENDPOINT:-http://localhost:3001}
+      - ADMIN_ENDPOINT=${LOGTO_ADMIN_ENDPOINT:-http://localhost:3002}
+    depends_on:
+      logto-postgres:
+        condition: service_healthy
+    networks:
+      - heir-logto-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  logto-postgres:
+    image: postgres:14-alpine
+    container_name: heir-logto-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: logto
+      POSTGRES_PASSWORD: ${LOGTO_DB_PASSWORD:-logto_dev_password}
+      POSTGRES_DB: logto
+    volumes:
+      - logto_postgres_data:/var/lib/postgresql/data
+    networks:
+      - heir-logto-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U logto -d logto"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  logto_postgres_data:
+    name: heir-logto-postgres-data
+
+networks:
+  heir-logto-network:
+    name: heir-logto-network
+    driver: bridge

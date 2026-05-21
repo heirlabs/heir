@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "title": "Heir - Eredità Digitale Sicura & Pianificazione Patrimoniale Crypto",
+    "description": "Proteggi i tuoi asset digitali, criptovalute e account online per la tua famiglia. Piattaforma di eredità digitale sicura e conforme GDPR a partire da 49€.",
+    "keywords": "eredità digitale, pianificazione patrimoniale crypto, testamento digitale, eredità criptovalute, protezione asset digitali, eredità bitcoin, pianificazione patrimoniale ethereum"
+  },
+  "navigation": {
+    "home": "Home",
+    "features": "Funzionalità",
+    "pricing": "Prezzi",
+    "about": "Chi siamo",
+    "contact": "Contatti",
+    "blog": "Blog",
+    "docs": "Documentazione",
+    "login": "Accedi",
+    "signup": "Inizia"
+  },
+  "common": {
+    "loading": "Caricamento...",
+    "error": "Si è verificato un errore",
+    "success": "Successo",
+    "cancel": "Annulla",
+    "submit": "Invia",
+    "continue": "Continua",
+    "back": "Indietro",
+    "next": "Avanti",
+    "finish": "Fine",
+    "save": "Salva",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "confirm": "Conferma",
+    "learnMore": "Scopri di più",
+    "getStarted": "Inizia",
+    "freeTrial": "Prova gratuita",
+    "contactSupport": "Contatta supporto"
+  },
+  "hero": {
+    "headline": "Proteggi la Tua Eredità Digitale",
+    "subheadline": "Proteggi le tue criptovalute, asset digitali e account online per la tua famiglia con la nostra piattaforma di eredità conforme GDPR.",
+    "ctaPrimary": "Proteggi i Miei Asset",
+    "ctaSecondary": "Guarda Demo",
+    "trustBadge": "Utilizzato da oltre 10.000 famiglie nel mondo",
+    "videoAlt": "Demo della piattaforma di eredità digitale Heir"
+  },
+  "features": {
+    "title": "Protezione Completa del Patrimonio Digitale",
+    "subtitle": "Tutto ciò di cui hai bisogno per proteggere la tua eredità digitale e il futuro della tua famiglia.",
+    "cryptoInheritance": {
+      "title": "Eredità di Criptovalute",
+      "description": "Eredità sicura multi-firma per Bitcoin, Ethereum, DeFi e oltre 100 criptovalute."
+    },
+    "digitalAssets": {
+      "title": "Protezione Asset Digitali",
+      "description": "Proteggi tutti i tuoi account online, password e file digitali in una cassaforte sicura."
+    },
+    "secureVault": {
+      "title": "Sicurezza Militare",
+      "description": "Crittografia a conoscenza zero con archiviazione distribuita e autenticazione multi-fattore."
+    },
+    "legalCompliance": {
+      "title": "Conformità Legale",
+      "description": "Conforme GDPR con validità legale in oltre 15 paesi. Template rivisti da avvocati."
+    },
+    "emergencyAccess": {
+      "title": "Accesso di Emergenza",
+      "description": "Accesso di emergenza temporizzato per beneficiari con periodi di attesa personalizzabili."
+    },
+    "multiSigSecurity": {
+      "title": "Sicurezza Multi-Firma",
+      "description": "Sicurezza crittografica avanzata che richiede più chiavi per l'accesso agli asset."
+    }
+  },
+  "pricing": {
+    "title": "Scegli il Tuo Piano di Protezione",
+    "subtitle": "Inizia a proteggere la tua eredità digitale oggi con prezzi trasparenti e senza costi nascosti.",
+    "basic": {
+      "name": "Basic",
+      "description": "Protezione essenziale per privati",
+      "features": [
+        "Fino a 10 asset digitali",
+        "Pianificazione eredità base",
+        "Supporto email",
+        "2 beneficiari",
+        "Sicurezza standard"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "Protezione completa per famiglie",
+      "features": [
+        "Asset digitali illimitati",
+        "Pianificazione eredità avanzata",
+        "Supporto prioritario",
+        "Fino a 5 beneficiari",
+        "Sicurezza militare",
+        "Template documenti legali",
+        "Accesso di emergenza"
+      ]
+    },
+    "family": {
+      "name": "Famiglia",
+      "description": "Protezione aziendale",
+      "features": [
+        "Tutto in Premium",
+        "Fino a 10 beneficiari",
+        "Condivisione cassaforte famiglia",
+        "Supporto dedicato",
+        "Revisione legale personalizzata",
+        "Sicurezza multi-firma",
+        "Setup personalizzato"
+      ]
+    },
+    "currency": "€",
+    "billingMonthly": "Mensile",
+    "billingYearly": "Annuale (2 mesi gratis)",
+    "popularPlan": "Più Popolare",
+    "choosePlan": "Scegli Piano",
+    "contactSales": "Contatta Vendite"
+  },
+  "footer": {
+    "company": {
+      "title": "Heir",
+      "description": "Piattaforma sicura di eredità digitale che protegge asset digitali e criptovalute delle famiglie nel mondo."
+    },
+    "copyright": "© 2024 Heir. Tutti i diritti riservati."
+  },
+  "seo": {
+    "alternateUrls": {
+      "en": "https://heir.es/en",
+      "es": "https://heir.es/es",
+      "de": "https://heir.es/de",
+      "fr": "https://heir.es/fr",
+      "it": "https://heir.es/it",
+      "nl": "https://heir.es/nl",
+      "pt": "https://heir.es/pt",
+      "ja": "https://heir.es/ja",
+      "ko": "https://heir.es/ko",
+      "ar": "https://heir.es/ar"
+    }
+  }
+}

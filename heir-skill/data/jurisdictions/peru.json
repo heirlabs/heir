@@ -1,0 +1,24 @@
+{
+  "jurisdiction": "peru",
+  "displayName": "Peru",
+  "legalSystem": "Civil Law (Código Civil)",
+  "probateSystem": {
+    "court": "Civil Court or Notary",
+    "administration": "Sucesión Intestada (Notarial)"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse inherits as a child (equal share) PLUS keeps 50% of marital property.",
+    "spouseOnly": "Inherits 100%"
+  },
+  "legitime": {
+    "description": "Legítima",
+    "rates": {
+      "childrenAndSpouse": "2/3 Reserved",
+      "parentsOnly": "1/2 Reserved",
+      "freeDisposal": "1/3 (if kids/spouse) or 1/2 (if only parents)"
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "NONE. Transfer of real estate pays Alcabala (3%)."
+  }
+}

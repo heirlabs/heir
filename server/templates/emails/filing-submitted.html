@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filing Submitted - HEIR Filings</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #cfb53b 0%, #b8860b 100%);
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            color: #0a0a0a;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .header p {
+            color: #1a1a1a;
+            margin: 10px 0 0;
+            font-size: 16px;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .filing-details {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #495057;
+        }
+        .detail-value {
+            color: #212529;
+            text-align: right;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #cfb53b 0%, #b8860b 100%);
+            color: #0a0a0a;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .info-box h3 {
+            margin: 0 0 10px;
+            color: #1565c0;
+            font-size: 16px;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        .footer a {
+            color: #cfb53b;
+            text-decoration: none;
+        }
+        @media only screen and (max-width: 600px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+            }
+            .content, .header, .footer {
+                padding: 20px;
+            }
+            .detail-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .detail-value {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Filing Submitted Successfully</h1>
+            <p>Your government filing has been received and is being processed</p>
+        </div>
+        
+        <div class="content">
+            <p>Dear Valued Client,</p>
+            
+            <p>We have successfully received and submitted your <strong>{{filingType}}</strong> filing to the appropriate government office. Your filing is now in the processing queue.</p>
+            
+            <div class="filing-details">
+                <div class="detail-row">
+                    <span class="detail-label">Filing ID:</span>
+                    <span class="detail-value">{{filingId}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Filing Type:</span>
+                    <span class="detail-value">{{filingType}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Entity Name:</span>
+                    <span class="detail-value">{{entityName}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Jurisdiction:</span>
+                    <span class="detail-value">{{jurisdiction}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Submitted:</span>
+                    <span class="detail-value">{{submittedAt}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Expected Processing Time:</span>
+                    <span class="detail-value">{{processingTime}}</span>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3>What Happens Next?</h3>
+                <ul style="margin: 0; padding-left: 20px;">
+                    <li>Your filing will be reviewed by the appropriate government office</li>
+                    <li>We will notify you immediately upon approval or if any issues arise</li>
+                    <li>Once approved, you will receive your official filing documents</li>
+                    <li>You can track your filing status anytime using the link below</li>
+                </ul>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="{{trackingUrl}}" class="cta-button">Track Your Filing Status</a>
+            </div>
+            
+            <p>If you have any questions about your filing, please don't hesitate to contact us at <a href="mailto:{{contactEmail}}">{{contactEmail}}</a>.</p>
+            
+            <p>Thank you for choosing HEIR Filings!</p>
+            
+            <p>Best regards,<br>
+            The HEIR Filings Team</p>
+        </div>
+        
+        <div class="footer">
+            <p>This is an automated message. Please do not reply directly to this email.</p>
+            <p>&copy; 2024 HEIR Filings. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

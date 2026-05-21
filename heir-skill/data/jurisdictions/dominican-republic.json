@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "dominican-republic",
+  "displayName": "Dominican Republic",
+  "legalSystem": "Civil Law (Code Napoleon based)",
+  "legitime": {
+    "description": "Strict Reserve",
+    "rates": {
+      "oneChild": "50% Reserved",
+      "twoChildren": "2/3 Reserved",
+      "threePlusChildren": "3/4 Reserved"
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Flat 3% rate on the estate value."
+  }
+}

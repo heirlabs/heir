@@ -1,0 +1,143 @@
+/**
+ * HEIR.ES Custom CSS for Logto
+ * Version 4 - Using Logto's CSS Variables
+ * 
+ * This works WITH Logto's theming system instead of fighting it.
+ * Make sure to also set Dark mode in Sign-in Experience settings.
+ */
+
+/* ============================================
+   LOGTO CSS VARIABLES OVERRIDE
+   ============================================ */
+:root {
+  /* Brand colors */
+  --color-brand-default: #cfb53b !important;
+  --color-brand-hover: #dfc94d !important;
+  --color-brand-pressed: #b8a235 !important;
+  --color-on-brand: #000000 !important;
+  
+  /* Background colors - dark theme */
+  --color-bg-body: #0a0a14 !important;
+  --color-bg-layer-1: #12121f !important;
+  --color-bg-layer-2: #1a1a2e !important;
+  --color-bg-float: #1a1a2e !important;
+  --color-bg-body-overlay: rgba(10, 10, 20, 0.8) !important;
+  
+  /* Surface colors */
+  --color-surface-1: #12121f !important;
+  --color-surface-2: #1a1a2e !important;
+  --color-surface-3: #22223a !important;
+  --color-surface-variant: #1a1a2e !important;
+  
+  /* Border colors */
+  --color-border: rgba(80, 80, 120, 0.3) !important;
+  --color-outline: rgba(80, 80, 120, 0.4) !important;
+  --color-divider: rgba(80, 80, 120, 0.2) !important;
+  
+  /* Text colors */
+  --color-text: #ffffff !important;
+  --color-text-secondary: #8a8aa0 !important;
+  --color-text-link: #cfb53b !important;
+  --color-text-disabled: #555566 !important;
+  --color-type-primary: #ffffff !important;
+  --color-type-secondary: #8a8aa0 !important;
+  
+  /* Input colors */
+  --color-input-background: #0a0a14 !important;
+  --color-input-border: rgba(80, 80, 120, 0.4) !important;
+  --color-input-border-focus: #cfb53b !important;
+  
+  /* Button colors */
+  --color-button-primary: #cfb53b !important;
+  --color-button-primary-hover: #dfc94d !important;
+  --color-button-secondary: transparent !important;
+  --color-button-secondary-hover: rgba(207, 181, 59, 0.1) !important;
+  
+  /* Focus ring */
+  --color-focus: rgba(207, 181, 59, 0.4) !important;
+  --color-focused: rgba(207, 181, 59, 0.3) !important;
+  
+  /* Error/success */
+  --color-error: #ef4444 !important;
+  --color-success: #22c55e !important;
+  --color-alert: #f59e0b !important;
+  
+  /* Shadow */
+  --shadow-layer-1: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+  --shadow-layer-2: 0 8px 40px rgba(0, 0, 0, 0.4) !important;
+  
+  /* Border radius */
+  --radius-medium: 12px !important;
+  --radius-large: 16px !important;
+  --radius-xl: 20px !important;
+  
+  /* Font */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* ============================================
+   ADDITIONAL STYLE FIXES
+   ============================================ */
+
+/* Hide Logto branding footer */
+[class*="BrandingFooter"],
+[class*="poweredBy"],
+footer {
+  display: none !important;
+}
+
+/* Primary button - ensure gold styling */
+button[class*="primary"],
+[class*="Button"][class*="primary"] {
+  background: linear-gradient(135deg, #cfb53b 0%, #a89530 100%) !important;
+  box-shadow: 0 4px 16px rgba(207, 181, 59, 0.25) !important;
+}
+
+/* Secondary/text buttons - gold text, no background */
+button[class*="secondary"],
+button[class*="text"],
+[class*="TextLink"] {
+  color: #cfb53b !important;
+  background: transparent !important;
+}
+
+/* Social connectors */
+[class*="SocialLinkButton"],
+[class*="connector"] {
+  background: #0a0a14 !important;
+  border: 1px solid rgba(80, 80, 120, 0.4) !important;
+}
+
+/* Input fields */
+input, [class*="Input"] input {
+  background: #0a0a14 !important;
+  border-color: rgba(80, 80, 120, 0.4) !important;
+  color: #ffffff !important;
+}
+
+input:focus {
+  border-color: #cfb53b !important;
+  box-shadow: 0 0 0 3px rgba(207, 181, 59, 0.2) !important;
+}
+
+/* Links */
+a, [class*="Link"] {
+  color: #cfb53b !important;
+}
+
+/* Card/container - if needed */
+[class*="viewBox"],
+[class*="container"] > div:first-child {
+  background: #1a1a2e !important;
+  border-radius: 20px !important;
+}
+
+/* ============================================
+   MOBILE FIXES
+   ============================================ */
+@media (max-width: 480px) {
+  :root {
+    --radius-large: 16px !important;
+    --radius-xl: 18px !important;
+  }
+}

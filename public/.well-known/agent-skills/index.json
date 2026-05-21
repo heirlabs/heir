@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agentskills.io/schemas/v0.2.0/index.json",
+  "skills": [
+    {
+      "name": "heir-platform-overview",
+      "type": "https://schema.org/TechArticle",
+      "description": "Overview of HEIR.ES digital inheritance platform capabilities for AI agents.",
+      "url": "https://www.heir.es/.well-known/agent-skills/heir-platform-overview.md",
+      "sha256": "a17c2b54918570f0c22eb9fd5966a6604aaad2e5953f54864d6e1d7885af5e78"
+    }
+  ]
+}

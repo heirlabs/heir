@@ -1,0 +1,177 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://api.heir.es/api/:path*"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/policy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/ios",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/early",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/early-vip",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/early-admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/vip",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/get-started",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/news",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/inv/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/vip-inv/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/builder",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/((?!\\.well-known|apple-app-site-association|sitemap|robots|locales|assets|vite|sw|workbox|manifest|privacy\\.html|policy\\.html).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.heir.es/.well-known/api-catalog>; rel=\"api-catalog\", <https://api.heir.es/api/docs>; rel=\"service-doc\", <https://api.heir.es/api/docs/openapi.json>; rel=\"service-desc\", <https://www.heir.es/.well-known/agent-skills/index.json>; rel=\"https://github.com/cloudflare/agent-skills-discovery-rfc\", <https://www.heir.es/.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io\""
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.heir.es/.well-known/api-catalog>; rel=\"api-catalog\", <https://api.heir.es/api/docs>; rel=\"service-doc\", <https://api.heir.es/api/docs/openapi.json>; rel=\"service-desc\", <https://www.heir.es/.well-known/agent-skills/index.json>; rel=\"https://github.com/cloudflare/agent-skills-discovery-rfc\", <https://www.heir.es/.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io\""
+        }
+      ]
+    },
+    {
+      "source": "/\\.well-known/api-catalog",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\""
+        },
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/\\.well-known/oauth-protected-resource",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/\\.well-known/openid-configuration",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/\\.well-known/oauth-authorization-server",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/\\.well-known/http-message-signatures-directory",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/http-message-signatures-directory+json"
+        },
+        { "key": "Cache-Control", "value": "public, max-age=86400" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/\\.well-known/mcp/server-card.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/\\.well-known/agent-skills/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/\\.well-known/apple-app-site-association",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/\\.well-known/apple-developer-merchantid-domain-association(.*)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/apple-app-site-association",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/(sitemap.*\\.xml|robots\\.txt)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "jurisdiction": "netherlands",
+  "displayName": "Netherlands",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Legitieme Portie",
+    "rate": "1/2 of statutory share for Children only (Money claim, not goods).",
+    "spouse": "No legitime, but has 'other statutory rights' (usufruct)."
+  },
+  "taxation": {
+    "inheritanceTax": "10-20% for kids/spouse. Up to 40% for others."
+  }
+}

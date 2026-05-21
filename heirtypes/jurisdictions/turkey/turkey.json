@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "turkey",
+  "displayName": "Turkey",
+  "legalSystem": "Civil Law (Based on Swiss Code)",
+  "legitime": {
+    "description": "Reserved Portion (Saklı Pay)",
+    "rates": {
+      "children": "1/2 of statutory share",
+      "spouse": "All statutory share (if no kids/parents? No, typically 1/4 or 1/2 depending on heirs)",
+      "parents": "1/4 of statutory share"
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "1% to 10% (Progressive)."
+  }
+}

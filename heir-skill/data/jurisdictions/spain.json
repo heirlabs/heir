@@ -1,0 +1,56 @@
+{
+  "jurisdiction": "spain",
+  "displayName": "Spain",
+  "legalSystem": "Civil Law (Código Civil) + Regional Foral Laws",
+  "probateSystem": {
+    "court": "Juzgado de Primera Instancia",
+    "jurisdiction": "Last habitual residence",
+    "administration": "Notarial declaration of heirs",
+    "efficiency": "Notarial system is efficient"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "childrenShare": "100% Ownership (Equal shares)",
+      "spouseShare": "Usufruct (Life interest) of 1/3 of the estate (The 'Betterment' third)"
+    },
+    "spouseOnly": "100% Ownership (if no ascendants/descendants)",
+    "spouseAndParents": "Parents get ownership; Spouse gets Usufruct of 1/2",
+    "childrenOnly": "100% Ownership"
+  },
+  "legitime": {
+    "description": "The Three Thirds System",
+    "structure": {
+      "strict": "1/3 (Legítima Estricta) - Equal share to all children",
+      "betterment": "1/3 (Mejora) - To children/descendants, but can be distributed unequally",
+      "free": "1/3 (Libre Disposición) - To anyone"
+    },
+    "totalReserved": "2/3 for Descendants"
+  },
+  "willRequirements": {
+    "minimumAge": 14,
+    "capacity": "Sound mind",
+    "types": {
+      "open": "Notarial, public (Testamento Abierto)",
+      "closed": "Sealed envelope given to Notary",
+      "holographic": "Handwritten, signed, dated (Must be adults)"
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "Tourism, Agriculture, SMEs",
+    "considerations": "95-99% Reduction in Inheritance Tax for family business assets if held for 5-10 years"
+  },
+  "taxation": {
+    "estateTax": null,
+    "inheritanceTax": {
+      "type": "Succession Tax (Impuesto de Sucesiones)",
+      "rates": "7.65% to 34% (State Base)",
+      "regionalVariations": "HUGE differences. Madrid/Andalusia have near 100% exemptions for family. Catalonia/others charge more.",
+      "multipliers": "Based on pre-existing wealth of heir"
+    }
+  },
+  "culturalFactors": {
+    "religious": "Catholic tradition",
+    "traditional": "Family property preservation",
+    "modern": "Regional identity (Catalan/Basque law) is very strong"
+  }
+}

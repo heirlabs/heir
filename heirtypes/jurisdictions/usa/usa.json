@@ -1,0 +1,134 @@
+{
+  "jurisdiction": "usa",
+  "displayName": "United States",
+  "legalSystem": "Common Law with State Variations",
+  "federalStructure": {
+    "type": "federal_republic",
+    "jurisdictionLevel": "state",
+    "numberOfStates": 50,
+    "territories": ["puerto_rico", "us_virgin_islands", "guam", "american_samoa"],
+    "constitutionalAuthority": "state_jurisdiction_over_inheritance"
+  },
+  "inheritanceLaw": {
+    "testamentaryFreedom": "very_high",
+    "familyProvision": "limited_elective_share",
+    "forcedHeirship": false,
+    "uniformProbateCode": "adopted_by_some_states"
+  },
+  "stateCategories": {
+    "communityProperty": {
+      "states": ["arizona", "california", "idaho", "louisiana", "nevada", "new_mexico", "texas", "washington", "wisconsin"],
+      "inheritanceRule": "spouse_owns_half_community_property",
+      "separate": "individual_ownership_of_separate_property"
+    },
+    "commonLaw": {
+      "states": "majority_of_states",
+      "electiveShare": "spousal_protection_mechanism",
+      "homestead": "family_home_protection"
+    },
+    "upcStates": {
+      "description": "states_adopting_uniform_probate_code",
+      "features": ["simplified_procedures", "modern_intestacy_rules", "spousal_protection"]
+    }
+  },
+  "intestacyRules": {
+    "upcModel": {
+      "spouseOnly": "100_percent_to_spouse",
+      "spouseAndDescendants": {
+        "allFromSpouse": "100_percent_to_spouse",
+        "someFromPriorRelationship": "50_percent_to_spouse_50_to_descendants"
+      },
+      "spouseAndParents": "75_percent_spouse_25_percent_parents"
+    },
+    "variations": "significant_state_by_state_differences"
+  },
+  "federalTaxation": {
+    "estateTax": {
+      "exemption": 12920000,
+      "rate": "40_percent_maximum",
+      "portability": "between_spouses",
+      "maritalDeduction": "unlimited_for_citizen_spouses"
+    },
+    "giftTax": {
+      "annualExclusion": 17000,
+      "lifetimeExemption": "unified_with_estate_tax",
+      "rate": "same_as_estate_tax"
+    },
+    "gst": {
+      "exemption": 12920000,
+      "rate": "40_percent",
+      "dynastyTrusts": "generation_skipping_planning"
+    }
+  },
+  "trustLaw": {
+    "sophistication": "highly_developed",
+    "revocableTrusts": "will_substitute_common",
+    "irrevocableTrusts": "tax_and_asset_protection",
+    "dynastyTrusts": {
+      "states": ["delaware", "nevada", "south_dakota"],
+      "duration": "perpetual_allowed_in_some_states"
+    }
+  },
+  "businessSuccession": {
+    "familyBusiness": "comprehensive_planning_available",
+    "valuation": "professional_valuation_required",
+    "buyoutAgreements": "common_succession_planning_tool",
+    "taxBenefits": ["section_2036", "valuation_discounts"]
+  },
+  "retirementAccounts": {
+    "secureAct": "10_year_distribution_rule",
+    "spousalRollover": "unlimited_rollover_rights",
+    "requiredDistributions": "annual_rmds_for_some_beneficiaries",
+    "trustBeneficiaries": "special_trust_rules"
+  },
+  "modernConsiderations": {
+    "digitalAssets": "emerging_state_legislation",
+    "multiGenerational": "dynasty_trust_planning",
+    "international": "tax_treaty_coordination",
+    "businessSuccession": "sophisticated_valuation_strategies"
+  },
+  "culturalDiversity": {
+    "religiousAccommodation": "broad_religious_freedom",
+    "nativeAmerican": {
+      "tribalLaw": "tribal_court_jurisdiction",
+      "trustLand": "special_federal_rules",
+      "culturalProperty": "traditional_practices_recognition"
+    },
+    "immigration": {
+      "nonCitizenSpouse": "qdot_requirements",
+      "mixedStatus": "special_planning_considerations"
+    }
+  },
+  "stateSpecifics": {
+    "california": {
+      "features": ["community_property", "simplified_procedures", "trust_friendly"],
+      "probate": "complex_but_avoidable_through_trusts"
+    },
+    "newyork": {
+      "features": ["traditional_common_law", "complex_probate", "high_value_estates"],
+      "electiveShare": "spousal_protection_available"
+    },
+    "texas": {
+      "features": ["community_property", "business_friendly", "no_state_income_tax"],
+      "homestead": "strong_homestead_protections"
+    },
+    "florida": {
+      "features": ["no_state_income_tax", "asset_protection", "homestead_protection"],
+      "attractiveness": "popular_retirement_destination"
+    },
+    "delaware": {
+      "features": ["dynasty_trusts", "directed_trusts", "business_friendly"],
+      "trustLaw": "leading_trust_jurisdiction"
+    }
+  },
+  "professionalFramework": {
+    "attorneys": "state_bar_licensing_required",
+    "estatePlanners": "specialization_common",
+    "trustees": {
+      "individual": "family_friends_common",
+      "corporate": "banks_and_trust_companies",
+      "directed": "directed_trustee_arrangements"
+    },
+    "cpas": "tax_planning_coordination_essential"
+  }
+}

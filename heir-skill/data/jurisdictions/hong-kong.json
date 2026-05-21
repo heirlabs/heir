@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "hong-kong",
+  "displayName": "Hong Kong",
+  "legalSystem": "Common Law",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse gets personal chattels + 500k HKD + 50% of residue. Children get 50% of residue."
+  },
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Generally free, subject to Inheritance (Provision for Family and Dependents) Ordinance."
+  },
+  "taxation": {
+    "estateDuty": "Abolished in 2006."
+  }
+}

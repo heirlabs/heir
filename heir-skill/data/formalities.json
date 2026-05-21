@@ -1,0 +1,178 @@
+{
+  "_meta": {
+    "description": "Will formalities and probate requirements by jurisdiction",
+    "lastUpdated": "2024-01-15"
+  },
+  "formalities": {
+    "united-states": {
+      "willTypes": ["attested", "holographic", "nuncupative"],
+      "attestedWill": {
+        "written": true,
+        "signed": true,
+        "witnesses": 2,
+        "notarized": "recommended",
+        "selfProving": "available_most_states"
+      },
+      "holographicWill": {
+        "recognized": "varies_by_state",
+        "states_accepting": ["california", "texas", "virginia", "others"],
+        "requirements": ["material_provisions_handwritten", "signed"]
+      },
+      "probate": {
+        "required": true,
+        "smallEstate": "simplified_procedure_available",
+        "typicalDuration": "6-18_months"
+      }
+    },
+    "united-kingdom": {
+      "willTypes": ["attested"],
+      "attestedWill": {
+        "written": true,
+        "signed": true,
+        "witnesses": 2,
+        "witnessRequirements": "must_see_testator_sign",
+        "beneficiaryAsWitness": "loses_gift"
+      },
+      "probate": {
+        "called": "grant_of_probate",
+        "required": true,
+        "threshold": 10000,
+        "typicalDuration": "4-8_weeks"
+      }
+    },
+    "france": {
+      "willTypes": ["olographe", "authentique", "mystique"],
+      "olographe": {
+        "entirelyHandwritten": true,
+        "dated": true,
+        "signed": true,
+        "witnesses": false,
+        "mostCommon": true
+      },
+      "authentique": {
+        "dictatedToNotary": true,
+        "notaries": 2,
+        "orWitnessesWithOneNotary": 2,
+        "mostSecure": true
+      },
+      "mystique": {
+        "sealed": true,
+        "presentedToNotary": true,
+        "rare": true
+      },
+      "probate": {
+        "notaireRequired": true,
+        "typicalDuration": "6-12_months"
+      }
+    },
+    "germany": {
+      "willTypes": ["eigenhändig", "notariell", "erbvertrag"],
+      "eigenhandig": {
+        "entirelyHandwritten": true,
+        "dated": true,
+        "signed": true,
+        "witnesses": false
+      },
+      "notariell": {
+        "notarized": true,
+        "deposited": "court_or_notary"
+      },
+      "erbvertrag": {
+        "type": "inheritance_contract",
+        "binding": true,
+        "notarized": true
+      },
+      "probate": {
+        "called": "Erbschein",
+        "court": "Nachlassgericht",
+        "typicalDuration": "4-8_weeks"
+      }
+    },
+    "spain": {
+      "willTypes": ["abierto", "cerrado", "olografo"],
+      "abierto": {
+        "public_will": true,
+        "notarized": true,
+        "mostCommon": true
+      },
+      "cerrado": {
+        "sealed": true,
+        "notarized": true
+      },
+      "olografo": {
+        "handwritten": true,
+        "witnesses": 3,
+        "forAdultsOnly": true
+      },
+      "probate": {
+        "notaryBased": true,
+        "typicalDuration": "3-6_months"
+      }
+    },
+    "uae": {
+      "muslims": {
+        "willType": "wasiyyah",
+        "notRequired": true,
+        "shariaApplies": true,
+        "wasiyyahLimit": 0.3333
+      },
+      "nonMuslims": {
+        "difcWill": {
+          "available": true,
+          "registeredAt": "DIFC_Wills_Service_Centre",
+          "governedBy": "common_law_principles"
+        },
+        "adgmWill": {
+          "available": true,
+          "registeredAt": "ADGM_Courts"
+        }
+      },
+      "probate": {
+        "muslims": "sharia_court",
+        "nonMuslims": "difc_or_local_court"
+      }
+    },
+    "japan": {
+      "willTypes": ["jihitsu", "kosei", "himitu"],
+      "jihitsu": {
+        "type": "holographic",
+        "handwritten": true,
+        "dated": true,
+        "sealed": true
+      },
+      "kosei": {
+        "type": "public_notarized",
+        "notary": true,
+        "witnesses": 2
+      },
+      "himitu": {
+        "type": "secret",
+        "sealedEnvelope": true,
+        "notaryVerifies": true
+      },
+      "probate": {
+        "required": true,
+        "familyCourt": true,
+        "typicalDuration": "3-6_months"
+      }
+    },
+    "singapore": {
+      "willTypes": ["attested"],
+      "attestedWill": {
+        "written": true,
+        "signed": true,
+        "witnesses": 2,
+        "witnessRequirements": "must_be_present_together"
+      },
+      "probate": {
+        "required": true,
+        "simpleEstates": "letters_of_administration",
+        "typicalDuration": "2-4_months"
+      },
+      "muslims": {
+        "shariaApplies": true,
+        "syariahCourt": true
+      }
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "title": "Heir - Herencia Digital Segura y Planificación Patrimonial Crypto",
+    "description": "Protege tus activos digitales, criptomonedas y cuentas online para tu familia. Plataforma de herencia digital segura y compatible con GDPR desde 49€.",
+    "keywords": "herencia digital, planificación patrimonial crypto, testamento digital, herencia criptomonedas, protección activos digitales, herencia bitcoin, planificación patrimonial ethereum"
+  },
+  "navigation": {
+    "home": "Inicio",
+    "features": "Características",
+    "pricing": "Precios",
+    "about": "Acerca de",
+    "contact": "Contacto",
+    "blog": "Blog",
+    "docs": "Documentación",
+    "login": "Iniciar Sesión",
+    "signup": "Comenzar"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ocurrió un error",
+    "success": "Éxito",
+    "cancel": "Cancelar",
+    "submit": "Enviar",
+    "continue": "Continuar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "finish": "Finalizar",
+    "save": "Guardar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "confirm": "Confirmar",
+    "learnMore": "Saber Más",
+    "getStarted": "Comenzar",
+    "freeTrial": "Prueba Gratuita",
+    "contactSupport": "Contactar Soporte"
+  },
+  "hero": {
+    "headline": "Asegura Tu Legado Digital",
+    "subheadline": "Protege tus criptomonedas, activos digitales y cuentas online para tu familia con nuestra plataforma de herencia compatible con GDPR.",
+    "ctaPrimary": "Proteger Mis Activos",
+    "ctaSecondary": "Ver Demo",
+    "trustBadge": "Confiado por más de 10,000 familias en todo el mundo",
+    "videoAlt": "Demo de la plataforma de herencia digital Heir"
+  },
+  "features": {
+    "title": "Protección Completa del Patrimonio Digital",
+    "subtitle": "Todo lo que necesitas para asegurar tu legado digital y proteger el futuro de tu familia.",
+    "cryptoInheritance": {
+      "title": "Herencia de Criptomonedas",
+      "description": "Herencia segura multi-firma para Bitcoin, Ethereum, DeFi y más de 100 criptomonedas."
+    },
+    "digitalAssets": {
+      "title": "Protección de Activos Digitales",
+      "description": "Protege todas tus cuentas online, contraseñas y archivos digitales en una bóveda segura."
+    },
+    "secureVault": {
+      "title": "Seguridad de Grado Militar",
+      "description": "Cifrado de conocimiento cero con almacenamiento distribuido y autenticación multifactor."
+    },
+    "legalCompliance": {
+      "title": "Cumplimiento Legal",
+      "description": "Compatible con GDPR y validez legal en más de 15 países. Plantillas revisadas por abogados."
+    },
+    "emergencyAccess": {
+      "title": "Acceso de Emergencia",
+      "description": "Acceso de emergencia con bloqueo temporal para beneficiarios con períodos de espera personalizables."
+    },
+    "multiSigSecurity": {
+      "title": "Seguridad Multi-Firma",
+      "description": "Seguridad criptográfica avanzada que requiere múltiples claves para el acceso a activos."
+    }
+  },
+  "pricing": {
+    "title": "Elige Tu Plan de Protección",
+    "subtitle": "Comienza a asegurar tu legado digital hoy con precios transparentes y sin tarifas ocultas.",
+    "basic": {
+      "name": "Básico",
+      "description": "Protección esencial para individuos",
+      "features": [
+        "Hasta 10 activos digitales",
+        "Planificación de herencia básica",
+        "Soporte por email",
+        "2 beneficiarios",
+        "Seguridad estándar"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "Protección completa para familias",
+      "features": [
+        "Activos digitales ilimitados",
+        "Planificación de herencia avanzada",
+        "Soporte prioritario",
+        "Hasta 5 beneficiarios",
+        "Seguridad de grado militar",
+        "Plantillas de documentos legales",
+        "Acceso de emergencia"
+      ]
+    },
+    "family": {
+      "name": "Familiar",
+      "description": "Protección de nivel empresarial",
+      "features": [
+        "Todo en Premium",
+        "Hasta 10 beneficiarios",
+        "Bóveda familiar compartida",
+        "Soporte dedicado",
+        "Revisión legal personalizada",
+        "Seguridad multi-firma",
+        "Configuración personalizada"
+      ]
+    },
+    "currency": "€",
+    "billingMonthly": "Mensual",
+    "billingYearly": "Anual (2 meses gratis)",
+    "popularPlan": "Más Popular",
+    "choosePlan": "Elegir Plan",
+    "contactSales": "Contactar Ventas"
+  },
+  "testimonials": {
+    "title": "Confiado por Familias en Todo el Mundo",
+    "subtitle": "Ve por qué miles de familias eligen Heir para proteger su legado digital.",
+    "testimonials": [
+      {
+        "quote": "Heir me dio tranquilidad sabiendo que mis Bitcoin y activos digitales están protegidos para mis hijos. La configuración fue increíblemente fácil.",
+        "author": "Sarah Johnson",
+        "role": "Ingeniera de Software",
+        "company": "Tech Corp"
+      },
+      {
+        "quote": "Como inversor en crypto, necesitaba una forma segura de pasar mis activos a mi familia. La seguridad multi-firma de Heir es exactamente lo que buscaba.",
+        "author": "Michael Chen",
+        "role": "Inversor Crypto",
+        "company": "DeFi Fund"
+      },
+      {
+        "quote": "El cumplimiento con GDPR y la protección de datos europea fue crucial para nuestra familia. Heir entregó exactamente lo que necesitábamos.",
+        "author": "Anna Mueller",
+        "role": "Consultora de Privacidad",
+        "company": "Security First"
+      }
+    ]
+  },
+  "footer": {
+    "company": {
+      "title": "Heir",
+      "description": "Plataforma segura de herencia digital que protege los activos digitales y criptomonedas de familias en todo el mundo."
+    },
+    "links": {
+      "product": {
+        "title": "Producto",
+        "features": "Características",
+        "pricing": "Precios",
+        "security": "Seguridad",
+        "integrations": "Integraciones"
+      },
+      "company": {
+        "title": "Empresa",
+        "about": "Acerca de Nosotros",
+        "blog": "Blog",
+        "careers": "Carreras",
+        "press": "Prensa"
+      },
+      "legal": {
+        "title": "Legal",
+        "privacy": "Política de Privacidad",
+        "terms": "Términos de Servicio",
+        "cookies": "Política de Cookies",
+        "compliance": "Cumplimiento"
+      },
+      "support": {
+        "title": "Soporte",
+        "help": "Centro de Ayuda",
+        "contact": "Contáctanos",
+        "status": "Estado del Servicio",
+        "documentation": "Documentación API"
+      }
+    },
+    "social": {
+      "twitter": "Seguir en Twitter",
+      "linkedin": "Conectar en LinkedIn",
+      "github": "Estrella en GitHub",
+      "discord": "Unirse a Discord"
+    },
+    "newsletter": {
+      "title": "Mantente Actualizado",
+      "description": "Obtén las últimas actualizaciones sobre herencia digital y seguridad de criptomonedas.",
+      "placeholder": "Ingresa tu email",
+      "subscribe": "Suscribirse"
+    },
+    "copyright": "© 2024 Heir. Todos los derechos reservados."
+  },
+  "seo": {
+    "keywords": {
+      "primary": ["herencia digital", "planificación patrimonial crypto", "herencia criptomonedas"],
+      "secondary": ["testamento digital", "herencia bitcoin", "planificación patrimonial ethereum", "protección activos digitales"],
+      "longtail": ["como heredar criptomonedas", "planificación patrimonial activos digitales", "planificación herencia crypto"]
+    },
+    "alternateUrls": {
+      "en": "https://heir.es/en",
+      "es": "https://heir.es/es",
+      "de": "https://heir.es/de",
+      "fr": "https://heir.es/fr",
+      "it": "https://heir.es/it",
+      "nl": "https://heir.es/nl",
+      "pt": "https://heir.es/pt",
+      "ja": "https://heir.es/ja",
+      "ko": "https://heir.es/ko",
+      "ar": "https://heir.es/ar"
+    }
+  }
+}

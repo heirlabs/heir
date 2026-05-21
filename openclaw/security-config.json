@@ -1,0 +1,329 @@
+{
+  "security": {
+    "authentication": {
+      "enabled": true,
+      "methods": ["jwt", "api_key", "wallet_signature"],
+      "jwt": {
+        "secret": "${OPENCLAW_JWT_SECRET}",
+        "algorithm": "HS256",
+        "expiresIn": "24h",
+        "refreshTokenExpiresIn": "30d"
+      },
+      "api_key": {
+        "header": "X-OpenClaw-API-Key",
+        "rotation_days": 90
+      },
+      "wallet_signature": {
+        "message_prefix": "Sign this message to authenticate with HEIR.ES Estate Planning: ",
+        "nonce_expiry": 300
+      }
+    },
+    "authorization": {
+      "rbac_enabled": true,
+      "roles": {
+        "admin": {
+          "permissions": ["*"]
+        },
+        "estate_owner": {
+          "permissions": [
+            "estate:read:own",
+            "estate:write:own",
+            "beneficiary:manage:own",
+            "contract:deploy:own",
+            "ai:consult"
+          ]
+        },
+        "beneficiary": {
+          "permissions": [
+            "estate:read:assigned",
+            "beneficiary:read:self",
+            "ai:consult:limited"
+          ]
+        },
+        "legal_advisor": {
+          "permissions": [
+            "estate:read:client",
+            "estate:advise:client",
+            "compliance:check",
+            "ai:consult:professional"
+          ]
+        },
+        "auditor": {
+          "permissions": [
+            "estate:read:all",
+            "compliance:audit",
+            "logs:read"
+          ]
+        }
+      }
+    },
+    "encryption": {
+      "at_rest": {
+        "algorithm": "AES-256-GCM",
+        "key_derivation": "PBKDF2",
+        "iterations": 100000,
+        "salt_length": 32
+      },
+      "in_transit": {
+        "tls_version": "1.3",
+        "cipher_suites": [
+          "TLS_AES_256_GCM_SHA384",
+          "TLS_CHACHA20_POLY1305_SHA256"
+        ],
+        "certificate_pinning": true
+      },
+      "field_level": {
+        "sensitive_fields": [
+          "private_keys",
+          "seed_phrases",
+          "beneficiary_details",
+          "asset_values",
+          "personal_information"
+        ],
+        "algorithm": "AES-256-CBC",
+        "key_management": "AWS_KMS"
+      }
+    },
+    "access_control": {
+      "ip_whitelist": {
+        "enabled": false,
+        "allowed_ips": []
+      },
+      "rate_limiting": {
+        "enabled": true,
+        "window_ms": 60000,
+        "max_requests": 100,
+        "skip_successful_auth": false,
+        "by_endpoint": {
+          "/api/generate": 10,
+          "/api/deploy": 5,
+          "/api/ai/consult": 50
+        }
+      },
+      "cors": {
+        "enabled": true,
+        "origins": ["https://heir.es", "http://localhost:5173"],
+        "credentials": true,
+        "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        "allowed_headers": ["Content-Type", "Authorization", "X-CSRF-Token"],
+        "exposed_headers": ["X-Request-ID", "X-Response-Time"]
+      },
+      "csrf": {
+        "enabled": true,
+        "token_length": 32,
+        "double_submit_cookie": true,
+        "same_site": "strict"
+      }
+    },
+    "data_privacy": {
+      "gdpr_compliance": {
+        "enabled": true,
+        "data_retention_days": 2555,
+        "right_to_deletion": true,
+        "data_portability": true,
+        "consent_required": true
+      },
+      "pii_handling": {
+        "auto_detection": true,
+        "masking_enabled": true,
+        "mask_pattern": "****",
+        "fields_to_mask": [
+          "ssn",
+          "tax_id",
+          "passport_number",
+          "driver_license"
+        ]
+      },
+      "audit_logging": {
+        "enabled": true,
+        "log_level": "INFO",
+        "sensitive_data_excluded": true,
+        "retention_days": 365,
+        "immutable_storage": true
+      }
+    },
+    "blockchain_security": {
+      "wallet_validation": {
+        "checksum_verification": true,
+        "ens_resolution": true,
+        "contract_detection": true,
+        "blacklist_check": true
+      },
+      "transaction_security": {
+        "simulation_required": true,
+        "gas_limit_check": true,
+        "slippage_protection": 0.5,
+        "multi_signature": {
+          "enabled": false,
+          "threshold": 2,
+          "signers": 3
+        }
+      },
+      "smart_contract": {
+        "audit_required": true,
+        "formal_verification": false,
+        "upgrade_mechanism": "transparent_proxy",
+        "emergency_pause": true,
+        "timelock_delay": 172800
+      }
+    },
+    "input_validation": {
+      "strict_mode": true,
+      "sanitization": {
+        "html_escape": true,
+        "sql_escape": true,
+        "command_injection_prevention": true,
+        "path_traversal_prevention": true
+      },
+      "validation_rules": {
+        "wallet_address": "^0x[a-fA-F0-9]{40}$",
+        "beneficiary_percentage": {
+          "min": 0,
+          "max": 100,
+          "decimal_places": 2
+        },
+        "asset_amount": {
+          "min": 0,
+          "max": "1000000000000000000000000",
+          "format": "uint256"
+        },
+        "lockup_period": {
+          "min_days": 1,
+          "max_days": 36500
+        }
+      }
+    },
+    "threat_detection": {
+      "anomaly_detection": {
+        "enabled": true,
+        "ml_model": "isolation_forest",
+        "threshold": 0.95,
+        "features": [
+          "request_frequency",
+          "transaction_volume",
+          "beneficiary_changes",
+          "unusual_jurisdictions"
+        ]
+      },
+      "intrusion_detection": {
+        "enabled": true,
+        "waf_enabled": true,
+        "ddos_protection": true,
+        "bot_detection": true
+      },
+      "incident_response": {
+        "auto_block_suspicious": true,
+        "alert_channels": ["email", "slack", "pagerduty"],
+        "escalation_threshold": 3,
+        "recovery_procedures": true
+      }
+    },
+    "compliance": {
+      "regulatory": {
+        "jurisdictions": ["US", "EU", "UK", "JP"],
+        "frameworks": ["SOC2", "ISO27001", "GDPR", "CCPA"],
+        "reporting_enabled": true,
+        "automated_compliance_checks": true
+      },
+      "kyc_aml": {
+        "enabled": true,
+        "verification_required": true,
+        "risk_scoring": true,
+        "sanctions_screening": true,
+        "pep_screening": true,
+        "ongoing_monitoring": true
+      },
+      "legal_holds": {
+        "enabled": true,
+        "preservation_required": true,
+        "notification_required": true
+      }
+    },
+    "backup_recovery": {
+      "backup": {
+        "enabled": true,
+        "frequency": "hourly",
+        "retention_copies": 30,
+        "encryption": true,
+        "offsite_storage": true,
+        "geographic_redundancy": 3
+      },
+      "disaster_recovery": {
+        "rpo_minutes": 60,
+        "rto_minutes": 240,
+        "automated_failover": true,
+        "health_checks": true,
+        "dr_testing_frequency": "monthly"
+      }
+    },
+    "secure_development": {
+      "code_scanning": {
+        "sast_enabled": true,
+        "dast_enabled": true,
+        "dependency_scanning": true,
+        "secret_scanning": true
+      },
+      "deployment": {
+        "signed_commits_required": true,
+        "pr_reviews_required": 2,
+        "automated_testing_required": true,
+        "security_gates": true
+      }
+    },
+    "monitoring": {
+      "real_time": {
+        "enabled": true,
+        "metrics": [
+          "authentication_failures",
+          "authorization_violations",
+          "encryption_errors",
+          "suspicious_transactions",
+          "api_abuse"
+        ],
+        "alert_threshold": {
+          "auth_failures": 5,
+          "api_rate_exceeded": 10,
+          "suspicious_activity": 1
+        }
+      },
+      "reporting": {
+        "security_dashboard": true,
+        "weekly_reports": true,
+        "incident_reports": true,
+        "compliance_reports": true
+      }
+    }
+  },
+  "security_headers": {
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' wss://localhost:* ws://127.0.0.1:*",
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "X-XSS-Protection": "1; mode=block",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "geolocation=(), microphone=(), camera=()"
+  },
+  "vulnerability_management": {
+    "scanning_frequency": "daily",
+    "patch_management": {
+      "auto_update_critical": true,
+      "maintenance_window": "Sunday 02:00-04:00 UTC",
+      "rollback_enabled": true
+    },
+    "penetration_testing": {
+      "frequency": "quarterly",
+      "scope": "full",
+      "provider": "third_party"
+    },
+    "bug_bounty": {
+      "enabled": true,
+      "platform": "hackerone",
+      "rewards": {
+        "critical": 10000,
+        "high": 5000,
+        "medium": 1000,
+        "low": 250
+      }
+    }
+  }
+}

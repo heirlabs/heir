@@ -1,0 +1,33 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "features": "Features",
+    "pricing": "Pricing",
+    "whyHeir": "Why Heir?",
+    "secureLegacy": "Secure Your Legacy"
+  },
+  "landing": {
+    "heroTitle": "Secure Intelligent Inheritance",
+    "heroSubtitle": "Protect your digital legacy today.",
+    "cta": "Start Your Will",
+    "comparison": "Compare vs Others",
+    "setupTime": "5-minute setup",
+    "priceLabel": "Price",
+    "timeLabel": "Time to Setup",
+    "cryptoLabel": "Crypto Native",
+    "fastSecure": "Fast & Secure",
+    "fastSecureDesc": "Set up your entire digital legacy plan in minutes, not days.",
+    "familyFirst": "Family First",
+    "familyFirstDesc": "Collaboration tools to ensure your family is informed and protected.",
+    "cryptoNative": "Crypto Native",
+    "cryptoNativeDesc": "Built for the digital age. We understand wallets, keys, and tokens."
+  },
+  "seo": {
+    "defaultTitle": "Heir | Intelligent Inheritance & Estate Planning",
+    "defaultDescription": "Secure your digital assets, crypto, and legacy with Heir. The smart contract-based inheritance platform."
+  }
+}
+

@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Yükleniyor...",
+    "error": "Bir hata oluştu",
+    "getStarted": "Başlayın",
+    "learnMore": "Daha fazla bilgi",
+    "features": "Özellikler",
+    "pricing": "Fiyatlar",
+    "whyHeir": "Neden Heir?",
+    "secureLegacy": "Mirasınızı koruyun"
+  },
+  "landing": {
+    "heroTitle": "Güvenli Dijital Miras",
+    "heroSubtitle": "Dijital mirasınızı bugün koruyun.",
+    "cta": "Vasiyetinizi oluşturun",
+    "comparison": "Diğerleriyle karşılaştırın",
+    "setupTime": "5 dakikada kurulum",
+    "priceLabel": "Fiyat",
+    "timeLabel": "Kurulum süresi",
+    "cryptoLabel": "Kripto Native",
+    "fastSecure": "Hızlı ve Güvenli",
+    "fastSecureDesc": "Tüm dijital miras planınızı günler değil dakikalar içinde ayarlayın. {{country}}'deki dijital varlık düzenlemelerine tam uyumlu.",
+    "familyFirst": "Önce Aile",
+    "familyFirstDesc": "Ailenizin nerede olursa olsun bilgilendirilmesini ve korunmasını sağlamak için işbirliği araçları.",
+    "cryptoNative": "Kripto Native",
+    "cryptoNativeDesc": "Dijital çağ için inşa edildi. Cüzdanları, anahtarları ve tokenleri anlıyoruz.",
+    "inCountry": "{{country}}'de",
+    "whyHeir": "Neden {{country}}'de Heir?",
+    "feature": "Özellik",
+    "traditional": "Geleneksel",
+    "readyLegacy": "Mirasınızı korumaya hazır mısınız?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Dijital Miras ve Miras Planlaması",
+    "defaultDescription": "Dijital varlıklarınızı, kriptonuzu ve mirasınızı Heir ile koruyun. Akıllı sözleşme tabanlı miras platformu."
+  }
+}
+

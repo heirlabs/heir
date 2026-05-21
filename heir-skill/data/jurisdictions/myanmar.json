@@ -1,0 +1,38 @@
+{
+  "jurisdiction": "myanmar",
+  "displayName": "Myanmar",
+  "legalSystem": "Civil Law",
+  "probateSystem": {
+    "court": "Civil Court / Family Court",
+    "jurisdiction": "Domicile of deceased",
+    "administration": "Universal Succession (Assets pass directly to heirs)",
+    "efficiency": "Generally efficient via Notary"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "spouseShare": "Share varies (commonly 25-50%)",
+      "childrenShare": "Remainder (Equal shares)"
+    },
+    "spouseOnly": "Inherits entire estate (unless parents survive)",
+    "childrenOnly": "100% (Equal shares)"
+  },
+  "legitime": {
+    "description": "Forced Heirship (Legitime) applies",
+    "beneficiaries": [
+      "Children",
+      "Spouse",
+      "Ascendants"
+    ],
+    "rule": "A portion of the estate is reserved for close family and cannot be willed away."
+  },
+  "willRequirements": {
+    "types": {
+      "holographic": "Handwritten, signed, dated",
+      "notarial": "Public deed before a notary"
+    }
+  },
+  "taxation": {
+    "estateTax": "Check local laws",
+    "inheritanceTax": "Likely applies to beneficiaries based on relationship class"
+  }
+}

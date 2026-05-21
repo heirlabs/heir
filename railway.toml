@@ -1,0 +1,31 @@
+# Railway configuration for HEIR.ES project.
+#
+# We use the Dockerfile builder (see /Dockerfile) instead of Nixpacks so that
+# secret environment variables (JWT_SECRET, STRIPE_SECRET_KEY, *_API_KEY, etc.)
+# are NOT exposed as ARG/ENV instructions in image layers. Only public VITE_*
+# build-time values (which Vite inlines into the public JS bundle anyway) are
+# declared as build args; everything else is supplied by Railway at runtime.
+#
+# Previous attempt (#364) was rolled back because the container started but
+# Railway's proxy couldn't reach it: Node's `listen(PORT)` defaulted to the
+# IPv6 wildcard, and the slim Debian base image's `bindv6only=1` kernel
+# setting meant Railway's IPv4 traffic never landed on the socket. That root
+# cause is fixed in `server/server.js` (explicit `listen(PORT, '0.0.0.0')`),
+# which is what makes it safe to bring this Dockerfile back.
+#
+# REQUIRED dashboard setting: Networking → Public Networking → Target Port =
+# 3001. Without that, Railway's proxy doesn't know where to send traffic
+# regardless of what this Dockerfile or PORT env var say.
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/api/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+
+[env]
+NODE_ENV = "production"
+PORT = "3001"

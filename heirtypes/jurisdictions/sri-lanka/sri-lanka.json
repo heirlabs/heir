@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "sri-lanka",
+  "displayName": "Sri Lanka",
+  "legalSystem": "Mixed (Roman-Dutch General Law + Thesawalamai + Muslim Law + Kandyan Law)",
+  "intestacyRules": {
+    "general": "Matrimonial Rights and Inheritance Ordinance. Spouse 1/2, Children 1/2."
+  },
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Generally free under General Law."
+  },
+  "taxation": {
+    "estateDuty": "Abolished."
+  }
+}

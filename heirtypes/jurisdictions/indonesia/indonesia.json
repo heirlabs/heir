@@ -1,0 +1,22 @@
+{
+  "jurisdiction": "indonesia",
+  "displayName": "Indonesia",
+  "legalSystem": "Pluralistic (Civil Law, Islamic Law, Adat/Customary Law)",
+  "intestacyRules": {
+    "civilCode": {
+      "description": "For Non-Muslims/Westerners",
+      "rule": "Spouse and Children inherit equally (First Group)"
+    },
+    "islamicLaw": {
+      "description": "For Muslims (Kompilasi Hukum Islam)",
+      "rule": "Fara'id rules apply."
+    }
+  },
+  "legitime": {
+    "civil": "Legitime Portie (3/4 to 1/2 depending on number of children)",
+    "islamic": "Max 1/3 bequest allowed"
+  },
+  "taxation": {
+    "inheritanceTax": "None. But Acquisition Duty (BPHTB) applies to land transfer (5%)."
+  }
+}

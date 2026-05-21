@@ -1,0 +1,54 @@
+{
+  "jurisdiction": "south-africa",
+  "displayName": "South Africa",
+  "legalSystem": "Mixed (Roman-Dutch Civil Law + English Common Law)",
+  "probateSystem": {
+    "court": "Master of the High Court",
+    "jurisdiction": "Master's Office where deceased resided",
+    "administration": "Executor (must be appointed by Master)",
+    "efficiency": "Can be slow (months/years)"
+  },
+  "intestacyRules": {
+    "act": "Intestate Succession Act 1987",
+    "spouseOnly": "100%",
+    "descendantsOnly": "100% (Equal shares)",
+    "spouseAndDescendants": {
+      "spouseShare": "Greater of: A child's share OR R250,000 (Statutory amount)",
+      "childrenShare": "Residue"
+    },
+    "parents": "Inherit if no spouse/descendants"
+  },
+  "legitime": {
+    "description": "Freedom of Testation is paramount.",
+    "status": "NO forced heirship (Legitime) exists.",
+    "limitation": "Maintenance of Surviving Spouse Act: Spouse can claim reasonable maintenance if disinherited. Minor children can also claim support."
+  },
+  "willRequirements": {
+    "minimumAge": 16,
+    "capacity": "Mentally capable of appreciating the nature of the act",
+    "types": {
+      "formal": "Written, signed on every page by testator + 2 witnesses present simultaneously.",
+      "livingWill": "Separate document for medical decisions."
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "Mining, Agriculture, Retail",
+    "considerations": "Buy-and-Sell arrangements essential for continuity."
+  },
+  "taxation": {
+    "estateTax": "Estate Duty",
+    "inheritanceTax": "None (paid by Estate, not Heir)",
+    "rates": {
+      "standard": "20% on first R30 million",
+      "excess": "25% on amount above R30 million"
+    },
+    "deductions": {
+      "abatement": "R3.5 million general abatement",
+      "spouse": "Section 4q deduction: Bequests to spouse are tax-free (Unlimited)."
+    }
+  },
+  "culturalFactors": {
+    "customaryLaw": "Reform of Customary Law of Succession Act 2009 ensures widows/children in customary marriages inherit.",
+    "polygamy": "Spouses in polygamous marriages share the spousal entitlement."
+  }
+}

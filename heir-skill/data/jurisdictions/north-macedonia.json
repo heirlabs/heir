@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "north-macedonia",
+  "displayName": "North Macedonia",
+  "legalSystem": "Civil Law",
+  "intestacyRules": {
+    "firstOrder": "Spouse and Children share equally."
+  },
+  "legitime": {
+    "rate": "1/2 of statutory share."
+  },
+  "taxation": {
+    "inheritanceTax": "0% for first order (Spouse/Kids). 2-3% for others."
+  }
+}
+

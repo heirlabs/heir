@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "error": "发生错误",
+    "getStarted": "开始使用",
+    "learnMore": "了解更多",
+    "features": "功能",
+    "pricing": "价格",
+    "whyHeir": "为什么选择Heir？",
+    "secureLegacy": "保护您的遗产"
+  },
+  "landing": {
+    "heroTitle": "安全的数字遗产",
+    "heroSubtitle": "今天就保护您的数字遗产。",
+    "cta": "创建遗嘱",
+    "comparison": "与其他服务比较",
+    "setupTime": "5分钟设置",
+    "priceLabel": "价格",
+    "timeLabel": "设置时间",
+    "cryptoLabel": "加密原生",
+    "fastSecure": "快速且安全",
+    "fastSecureDesc": "在几分钟而不是几天内设置您的整个数字遗产计划。完全符合{{country}}的数字资产法规。",
+    "familyFirst": "家庭优先",
+    "familyFirstDesc": "协作工具确保您的家人无论身在何处都能获得信息并受到保护。",
+    "cryptoNative": "加密原生",
+    "cryptoNativeDesc": "为数字时代而构建。我们了解钱包、密钥和代币。",
+    "inCountry": "在{{country}}",
+    "whyHeir": "为什么在{{country}}选择Heir？",
+    "feature": "功能",
+    "traditional": "传统",
+    "readyLegacy": "准备好保护您的遗产了吗？"
+  },
+  "seo": {
+    "defaultTitle": "Heir | 数字继承与遗产规划",
+    "defaultDescription": "使用Heir保护您的数字资产、加密货币和遗产。基于智能合约的继承平台。"
+  }
+}
+

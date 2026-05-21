@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Reminder - HEIR Filings</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            padding: 30px;
+            text-align: center;
+        }
+        .header.medium {
+            background: linear-gradient(135deg, #fd7e14 0%, #e55a00 100%);
+        }
+        .header.low {
+            background: linear-gradient(135deg, #cfb53b 0%, #b8860b 100%);
+        }
+        .header h1 {
+            color: #ffffff;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .header.low h1 {
+            color: #0a0a0a;
+        }
+        .header p {
+            color: #ffffff;
+            margin: 10px 0 0;
+            font-size: 16px;
+        }
+        .header.low p {
+            color: #1a1a1a;
+        }
+        .urgency-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .urgency-high {
+            background: #dc3545;
+            color: white;
+        }
+        .urgency-medium {
+            background: #fd7e14;
+            color: white;
+        }
+        .urgency-low {
+            background: #28a745;
+            color: white;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .reminder-details {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #495057;
+        }
+        .detail-value {
+            color: #212529;
+            text-align: right;
+        }
+        .days-counter {
+            background: #dc3545;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .days-counter.medium {
+            background: #fd7e14;
+        }
+        .days-counter.low {
+            background: #28a745;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .cta-button {
+            flex: 1;
+            display: inline-block;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 140px;
+        }
+        .cta-primary {
+            background: linear-gradient(135deg, #cfb53b 0%, #b8860b 100%);
+            color: #0a0a0a;
+        }
+        .cta-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .action-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .action-box h3 {
+            margin: 0 0 10px;
+            color: #856404;
+            font-size: 16px;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        .footer a {
+            color: #cfb53b;
+            text-decoration: none;
+        }
+        @media only screen and (max-width: 600px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+            }
+            .content, .header, .footer {
+                padding: 20px;
+            }
+            .detail-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .detail-value {
+                text-align: left;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+            .cta-button {
+                flex: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header {{urgencyLevel}}">
+            <h1>{{reminderTitle}}</h1>
+            <p>Important compliance deadline approaching</p>
+            <span class="urgency-badge urgency-{{urgencyLevel}}">{{urgencyLevel}} Priority</span>
+        </div>
+        
+        <div class="content">
+            <div class="days-counter {{urgencyLevel}}">
+                {{#if daysUntilDue}}
+                    {{daysUntilDue}} days until deadline
+                {{else}}
+                    Due today
+                {{/if}}
+            </div>
+            
+            <p>Dear Business Owner,</p>
+            
+            <p>This is an important reminder that your <strong>{{reminderType}}</strong> is due soon. Failing to meet compliance deadlines can result in penalties, late fees, or loss of good standing.</p>
+            
+            <div class="reminder-details">
+                <div class="detail-row">
+                    <span class="detail-label">Entity Name:</span>
+                    <span class="detail-value">{{entityName}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Jurisdiction:</span>
+                    <span class="detail-value">{{jurisdiction}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Due Date:</span>
+                    <span class="detail-value">{{dueDate}}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Requirement Type:</span>
+                    <span class="detail-value">{{reminderType}}</span>
+                </div>
+            </div>
+            
+            <div class="action-box">
+                <h3>Action Required</h3>
+                <p>{{actionRequired}}</p>
+                {{#if description}}
+                <p><strong>Details:</strong> {{description}}</p>
+                {{/if}}
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="{{filingUrl}}" class="cta-button cta-primary">File Now</a>
+                <a href="{{calendarUrl}}" class="cta-button cta-secondary">Add to Calendar</a>
+            </div>
+            
+            <h3>Why This Matters</h3>
+            <ul>
+                <li><strong>Maintain Good Standing:</strong> Stay compliant with state requirements</li>
+                <li><strong>Avoid Penalties:</strong> Late filings often incur substantial fees</li>
+                <li><strong>Protect Your Business:</strong> Non-compliance can affect your ability to operate</li>
+                <li><strong>Peace of Mind:</strong> Stay on top of all regulatory requirements</li>
+            </ul>
+            
+            <p>If you have any questions or need assistance with this filing, please contact us immediately at <a href="mailto:{{contactEmail}}">{{contactEmail}}</a>.</p>
+            
+            <p><strong>Important:</strong> This is an automated reminder. Please verify all information and deadlines independently.</p>
+            
+            <p>Best regards,<br>
+            The HEIR Filings Compliance Team</p>
+        </div>
+        
+        <div class="footer">
+            <p>You're receiving this because you have entities registered with HEIR Filings.</p>
+            <p>Need help? Contact us at <a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>
+            <p>&copy; 2024 HEIR Filings. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

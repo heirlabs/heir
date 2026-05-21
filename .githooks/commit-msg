@@ -1,0 +1,141 @@
+#!/bin/bash
+# Commit Message Hook for HEIR.ES  
+# Validates commit message format and content
+
+set -e
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+print_error() {
+    echo -e "${RED}❌ $1${NC}"
+}
+
+print_success() {
+    echo -e "${GREEN}✅ $1${NC}"
+}
+
+print_warning() {
+    echo -e "${YELLOW}⚠️  $1${NC}"
+}
+
+COMMIT_MSG_FILE=$1
+COMMIT_MSG=$(cat $COMMIT_MSG_FILE)
+FIRST_LINE=$(head -1 $COMMIT_MSG_FILE)
+
+# Skip merge commits, revert commits, and initial commits
+if [[ "$FIRST_LINE" =~ ^Merge\ branch ]] || \
+   [[ "$FIRST_LINE" =~ ^Revert ]] || \
+   [[ "$FIRST_LINE" =~ ^Initial\ commit ]]; then
+    print_success "Special commit type - skipping validation"
+    exit 0
+fi
+
+# Skip empty commits (shouldn't happen but just in case)
+if [ -z "$FIRST_LINE" ]; then
+    print_error "Empty commit message not allowed"
+    exit 1
+fi
+
+# Check conventional commit format
+PATTERN="^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\(.+\))?: .+"
+
+if ! echo "$FIRST_LINE" | grep -qE "$PATTERN"; then
+    print_error "Commit message must follow conventional commit format"
+    echo ""
+    echo "Expected format:"
+    echo "  type(scope): description"
+    echo ""
+    echo "Valid types:"
+    echo "  feat     - new feature for user"
+    echo "  fix      - bug fix for user"
+    echo "  docs     - documentation changes"
+    echo "  style    - formatting, missing semicolons, etc"
+    echo "  refactor - refactoring production code"
+    echo "  perf     - performance improvements"
+    echo "  test     - adding/modifying tests"
+    echo "  chore    - updating grunt tasks, package.json, etc"
+    echo "  ci       - CI configuration changes"
+    echo "  build    - build system changes"
+    echo "  revert   - reverting a previous commit"
+    echo ""
+    echo "Examples:"
+    echo "  feat(auth): add wallet connection retry logic"
+    echo "  fix(wizard): resolve percentage validation error"
+    echo "  docs(api): update contract generation endpoint"
+    echo ""
+    echo "Your commit message:"
+    echo "  $FIRST_LINE"
+    exit 1
+fi
+
+# Check subject line length (50 characters)
+SUBJECT_LENGTH=${#FIRST_LINE}
+if [ $SUBJECT_LENGTH -gt 50 ]; then
+    print_error "Subject line too long: $SUBJECT_LENGTH characters (limit: 50)"
+    echo "Subject: $FIRST_LINE"
+    echo "Consider shortening or moving details to body"
+    exit 1
+fi
+
+# Check for imperative mood in subject
+FORBIDDEN_PATTERNS=(
+    "^(feat|fix|docs|style|refactor|perf|test|chore|ci|build)(\(.+\))?: (added|fixed|updated|changed|removed)"
+    "^(feat|fix|docs|style|refactor|perf|test|chore|ci|build)(\(.+\))?: (adding|fixing|updating|changing|removing)"
+)
+
+for pattern in "${FORBIDDEN_PATTERNS[@]}"; do
+    if echo "$FIRST_LINE" | grep -qiE "$pattern"; then
+        print_error "Use imperative mood in subject line"
+        echo "❌ Don't use: added, fixed, updated, adding, fixing, updating"
+        echo "✅ Use: add, fix, update, remove, refactor, etc."
+        echo ""
+        echo "Your subject: $FIRST_LINE"
+        exit 1
+    fi
+done
+
+# Check for capitalization (should not be capitalized after type)
+TYPE_REGEX="^(feat|fix|docs|style|refactor|perf|test|chore|ci|build)(\(.+\))?: "
+DESCRIPTION=$(echo "$FIRST_LINE" | sed -E "s/$TYPE_REGEX//")
+FIRST_CHAR=${DESCRIPTION:0:1}
+
+if [[ "$FIRST_CHAR" =~ [A-Z] ]]; then
+    print_error "Subject description should not be capitalized"
+    echo "Your subject: $FIRST_LINE"
+    echo "Should be: $(echo "$FIRST_LINE" | sed -E "s/($TYPE_REGEX)([A-Z])/\1\L\2/")"
+    exit 1
+fi
+
+# Check for trailing period
+if [[ "$FIRST_LINE" =~ \.$ ]]; then
+    print_error "Subject line should not end with a period"
+    echo "Your subject: $FIRST_LINE"
+    exit 1
+fi
+
+# Check body line length (72 characters)
+if [ $(echo "$COMMIT_MSG" | wc -l) -gt 1 ]; then
+    echo "$COMMIT_MSG" | tail -n +3 | while IFS= read -r line; do
+        if [ ${#line} -gt 72 ] && [ -n "$line" ]; then
+            print_warning "Body line too long: ${#line} characters (recommended: ≤72)"
+            echo "Line: $line"
+        fi
+    done
+fi
+
+# Check for BREAKING CHANGE in footer
+if echo "$COMMIT_MSG" | grep -q "BREAKING CHANGE:"; then
+    print_warning "Breaking change detected - ensure version bump planned"
+fi
+
+# Check for issue references
+if ! echo "$COMMIT_MSG" | grep -qE "(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+|refs? #[0-9]+"; then
+    print_warning "Consider referencing issues: Closes #123, Fixes #456, Refs #789"
+fi
+
+print_success "Commit message format validated"
+exit 0

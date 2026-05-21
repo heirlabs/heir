@@ -1,0 +1,17 @@
+{
+  "jurisdiction": "guernsey",
+  "displayName": "Guernsey",
+  "legalSystem": "Mixed (Norman Customary Law)",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse gets chattels + £200,000 + 1/2 remainder. Children 1/2.",
+    "spouseOnly": "100%."
+  },
+  "legitime": {
+    "description": "Forced Heirship (Abolished 2012)",
+    "rule": "Since 2012, Guernsey allows full testamentary freedom, subject to family provision claims."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}
+

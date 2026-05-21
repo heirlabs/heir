@@ -1,0 +1,29 @@
+{
+  "jurisdiction": "colombia",
+  "displayName": "Colombia",
+  "legalSystem": "Civil Law (Código Civil)",
+  "probateSystem": {
+    "court": "Family Judge or Notary (if agreed)",
+    "administration": "Succession process"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": "Children inherit all assets. Spouse inherits only if no children (or takes share of marital society property).",
+    "spouseOnly": "Inherits if no descendants/ascendants."
+  },
+  "legitime": {
+    "description": "Forced Heirship (Reformed by Law 1934 of 2018)",
+    "rates": {
+      "legitima": "50% Reserved for Descendants/Ascendants",
+      "libre": "50% Free Disposal"
+    }
+  },
+  "willRequirements": {
+    "types": {
+      "open": "Notarial deed with 3 witnesses",
+      "closed": "Sealed envelope with 5 witnesses"
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Taxed as Occasional Gain (Ganancia Ocasional) at flat rate of 10%."
+  }
+}

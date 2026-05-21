@@ -1,0 +1,7 @@
+{
+  "_meta": {
+    "source": "Provide verified rates per jurisdiction",
+    "notes": "Populate country slugs with {\"rate\": <decimal>, \"threshold\": <amount>}."
+  },
+  "rates": {}
+}

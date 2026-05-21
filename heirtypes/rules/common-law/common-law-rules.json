@@ -1,0 +1,216 @@
+{
+  "ruleType": "common-law",
+  "displayName": "Common Law Inheritance System", 
+  "description": "Anglo-American inheritance law emphasizing testamentary freedom with family protection mechanisms",
+  "legalSystem": "Common Law (Anglo-American)",
+  "foundationalPrinciples": {
+    "testamentaryFreedom": "Broad freedom to dispose of property by will",
+    "familyProtection": "Limited but important family safeguards",
+    "judiciaryRole": "Courts interpret and develop inheritance law",
+    "precedent": "Case law and judicial precedent important",
+    "flexibility": "Adaptability to changing circumstances"
+  },
+  "legalSources": {
+    "commonLaw": "Judge-made law through court decisions",
+    "statutes": "Parliamentary/legislative enactments",
+    "equity": "Fairness principles and trust law",
+    "precedent": "Binding authority of prior court decisions"
+  },
+  "testamentaryFreedom": {
+    "scope": {
+      "generalRule": "Property owner can dispose of property as desired",
+      "limitations": "Subject to family provision and public policy",
+      "capacity": "Must have mental capacity to make will"
+    },
+    "willRequirements": {
+      "writing": "Generally must be in writing",
+      "signature": "Signed by testator",
+      "witnesses": "Usually two independent witnesses",
+      "capacity": "Mental capacity and absence of undue influence"
+    },
+    "revocation": {
+      "laterWill": "Subsequent will revokes earlier will",
+      "physicalAct": "Physical destruction with intent",
+      "marriage": "Marriage may revoke will (varies by jurisdiction)",
+      "divorce": "Divorce may affect spousal bequests"
+    }
+  },
+  "familyProtection": {
+    "spouseProtection": {
+      "electiveShare": "Statutory share spouse can claim (US)",
+      "family provision": "Court discretion for adequate provision (Commonwealth)",
+      "homesteadRights": "Protected interest in family home",
+      "allowances": "Family allowance for maintenance during probate"
+    },
+    "childProtection": {
+      "pretermittedChild": "Protection for omitted children",
+      "minorChildren": "Special protection for minor children",
+      "familyProvision": "Court discretion for dependent children",
+      "advancement": "Lifetime gifts may be advances on inheritance"
+    },
+    "dependentRelatives": {
+      "familyProvision": "Court may order provision for dependents",
+      "eligiblePersons": "Defined classes of persons who may claim",
+      "needs": "Assessment based on financial need",
+      "moral": "Moral obligation of deceased considered"
+    }
+  },
+  "intestacyRules": {
+    "distributionScheme": {
+      "spouse": "Surviving spouse receives substantial portion",
+      "children": "Children share remainder or all if no spouse",
+      "parents": "If no spouse or children",
+      "siblings": "If no spouse, children, or parents",
+      "remoter": "More distant relatives in order of closeness"
+    },
+    "perStirpes": {
+      "description": "Inheritance by representation",
+      "application": "Children inherit parent's share if parent deceased",
+      "generations": "Applies to multiple generations"
+    },
+    "variations": {
+      "upc": "Uniform Probate Code approach (US)",
+      "english": "English Administration of Estates Act",
+      "canadian": "Provincial variations",
+      "australian": "State-based intestacy laws"
+    }
+  },
+  "probateProcess": {
+    "grantOfProbate": {
+      "description": "Court order validating will",
+      "executor": "Person nominated in will to administer estate",
+      "process": "Application to probate court with required documents"
+    },
+    "lettersOfAdministration": {
+      "description": "Court appointment for intestate estates",
+      "administrator": "Usually next of kin",
+      "bondRequirement": "May require bond for protection"
+    },
+    "estateTasks": {
+      "assetCollection": "Gathering all estate assets",
+      "debtPayment": "Paying legitimate debts and expenses",
+      "taxFiling": "Filing required tax returns",
+      "distribution": "Distributing assets to beneficiaries"
+    }
+  },
+  "trustLaw": {
+    "expressItrysts": {
+      "description": "Trusts created by explicit declaration",
+      "settlor": "Person creating the trust",
+      "trustee": "Person managing trust assets",
+      "beneficiary": "Person benefiting from trust"
+    },
+    "willTrusts": {
+      "description": "Trusts created by will",
+      "testamentary": "Take effect upon death",
+      "flexibility": "Can provide ongoing management"
+    },
+    "purposes": {
+      "assetProtection": "Protecting assets from creditors",
+      "taxPlanning": "Managing tax consequences",
+      "familyProvision": "Ongoing support for family",
+      "charity": "Charitable giving vehicles"
+    }
+  },
+  "businessSuccession": {
+    "partnershipAssets": {
+      "partnershipAgreement": "Agreement governs succession",
+      "buyoutProvisions": "Purchase of deceased partner's interest",
+      "valuation": "Methods for determining business value"
+    },
+    "corporateShares": {
+      "shareholderAgreements": "Agreements restricting share transfer",
+      "buyoutRights": "Right of first refusal or mandatory purchase",
+      "valuation": "Professional valuation methods"
+    },
+    "professionalpractices": {
+      "restrictions": "Professional licensing restrictions",
+      "goodwill": "Whether goodwill can be inherited",
+      "clientRelationships": "Transfer of client relationships"
+    }
+  },
+  "internationalAspects": {
+    "conflictOfLaws": {
+      "domicile": "Law of deceased's domicile generally applies",
+      "realProperty": "Law where real property is located",
+      "personalProperty": "Law of domicile for personal property"
+    },
+    "recognition": {
+      "foreignWills": "Recognition of wills made in other countries",
+      "foreignGrants": "Recognition of foreign probate grants",
+      "treaties": "International agreements for mutual recognition"
+    }
+  },
+  "taxation": {
+    "estateTax": {
+      "description": "Tax on estate assets before distribution", 
+      "exemptions": "Spousal and charitable exemptions",
+      "rates": "Progressive rate structure"
+    },
+    "inheritanceTax": {
+      "description": "Tax on inherited assets (some jurisdictions)",
+      "beneficiaryBased": "Tax rate depends on beneficiary relationship"
+    },
+    "capitalGains": {
+      "steppedUpBasis": "Inherited assets get new tax basis",
+      "realization": "Gains realized when assets sold"
+    }
+  },
+  "modernDevelopments": {
+    "digitalAssets": {
+      "definition": "Electronic accounts and digital property",
+      "access": "Accessing online accounts after death",
+      "legislation": "New laws addressing digital asset succession"
+    },
+    "familyStructures": {
+      "blendedFamilies": "Step-children and multiple marriages",
+      "sameRex": "Same-sex marriage recognition",
+      "cohabitation": "Unmarried cohabiting couples",
+      "assistedReproduction": "Children born through assisted reproduction"
+    },
+    "elderLaw": {
+      "incapacity": "Planning for mental incapacity",
+      "longTermCare": "Funding long-term care costs",
+      "medicaidPlanning": "Preserving assets while qualifying for benefits"
+    }
+  },
+  "jurisdictionalVariations": {
+    "unitedStates": {
+      "stateLaw": "Inheritance law varies by state",
+      "uniformLaws": "Uniform acts for consistency",
+      "federalTax": "Federal estate tax system",
+      "diversity": "Significant variation among states"
+    },
+    "england": {
+      "familyProvision": "Inheritance Act 1975 family provision",
+      "legitima": "No forced heirship rules",
+      "probate": "Centralized probate registry",
+      "tradition": "Historical common law foundation"
+    },
+    "canada": {
+      "provincial": "Provincial jurisdiction over inheritance",
+      "variations": "Significant interprovincial differences",
+      "familyProperty": "Integration with family property law",
+      "indigenous": "Indigenous law considerations"
+    },
+    "australia": {
+      "stateBase": "State-based inheritance laws",
+      "familyProvision": "Strong family provision legislation",
+      "superannuation": "Special rules for retirement savings",
+      "indigenous": "Indigenous customary law recognition"
+    }
+  },
+  "reforms": {
+    "harmonization": {
+      "uniform": "Efforts to create uniform laws",
+      "model": "Model legislation for adoption",
+      "consistency": "Reducing jurisdictional variations"
+    },
+    "modernization": {
+      "technology": "Adapting to digital age",
+      "families": "Recognizing modern family structures",
+      "simplification": "Simplifying probate procedures",
+      "efficiency": "Increasing efficiency and reducing costs"
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "ruleType": "african-customary",
+  "displayName": "African Customary Inheritance",
+  "description": "Traditional African inheritance systems emphasizing community, extended family, and ancestral continuity",
+  "legalSystem": "Customary Law with Modern Integration",
+  "foundationalPrinciples": {
+    "communalOwnership": "Community and extended family property concepts",
+    "ancestralContinuity": "Maintaining connection with ancestors",
+    "extendedFamily": "Extended family welfare and responsibility",
+    "oralTradition": "Oral transmission of inheritance customs",
+    "genderRoles": "Traditional gender-based inheritance patterns"
+  },
+  "inheritancePatterns": {
+    "patrilineal": {
+      "description": "Inheritance through male line",
+      "property": "Land, livestock, tools pass to sons",
+      "obligations": "Ancestral worship and family leadership",
+      "variations": "Dominant in many African societies"
+    },
+    "matrilineal": {
+      "description": "Inheritance through female line",
+      "property": "Property passes through maternal relatives",
+      "uncles": "Maternal uncles often inherit from nephews",
+      "variations": "Found in parts of West and Central Africa"
+    },
+    "bilateral": {
+      "description": "Inheritance from both parental lines",
+      "flexibility": "More flexible inheritance patterns",
+      "modern": "Increasingly common in contemporary settings"
+    }
+  },
+  "propertyTypes": {
+    "land": {
+      "communal": "Community land ownership concepts",
+      "family": "Family land passed through generations",
+      "sacred": "Sacred groves and ancestral burial sites",
+      "agricultural": "Farming land and grazing areas"
+    },
+    "livestock": {
+      "cattle": "Cattle as wealth and status symbols",
+      "dowry": "Livestock in marriage negotiations",
+      "inheritance": "Livestock inheritance patterns",
+      "management": "Collective livestock management"
+    },
+    "personal": {
+      "tools": "Farming tools and implements",
+      "household": "Household goods and personal items",
+      "ritual": "Ritual objects and ceremonial items",
+      "modern": "Modern personal property and assets"
+    }
+  },
+  "familyStructures": {
+    "extended": {
+      "concept": "Extended family as economic and social unit",
+      "responsibility": "Collective responsibility for all members",
+      "decision": "Elder council decision-making",
+      "support": "Mutual aid and support systems"
+    },
+    "clan": {
+      "organization": "Clan-based social organization",
+      "identity": "Clan identity and membership",
+      "property": "Clan property and resources",
+      "leadership": "Clan leadership and authority"
+    }
+  },
+  "modernAdaptations": {
+    "legal": {
+      "statutory": "Integration with statutory law systems",
+      "recognition": "Legal recognition of customary practices",
+      "courts": "Customary court systems",
+      "documentation": "Written documentation of customs"
+    },
+    "urban": {
+      "migration": "Rural-urban migration effects",
+      "adaptation": "Urban adaptation of traditional practices",
+      "nuclear": "Nuclear family structures in cities",
+      "property": "Urban property inheritance patterns"
+    },
+    "education": {
+      "investment": "Investment in children's education",
+      "mobility": "Social mobility through education",
+      "values": "Changing values and expectations",
+      "gender": "Gender equality in education and inheritance"
+    }
+  },
+  "regionalVariations": {
+    "west": {
+      "characteristics": "West African inheritance patterns",
+      "matrilineal": "Strong matrilineal traditions in some areas",
+      "trade": "Trading society influences",
+      "islam": "Islamic law integration in Muslim areas"
+    },
+    "east": {
+      "characteristics": "East African pastoral and agricultural systems",
+      "pastoral": "Pastoralist inheritance patterns",
+      "age": "Age-set systems and inheritance",
+      "highland": "Highland agricultural inheritance"
+    },
+    "southern": {
+      "characteristics": "Southern African inheritance systems",
+      "cattle": "Cattle-based wealth systems",
+      "colonial": "Colonial law integration and disruption",
+      "mining": "Mining economy effects on inheritance"
+    },
+    "central": {
+      "characteristics": "Central African forest and savanna systems",
+      "matrilineal": "Matrilineal inheritance in forest regions",
+      "resources": "Natural resource inheritance",
+      "trade": "Trade route influences"
+    }
+  },
+  "genderConsiderations": {
+    "traditional": {
+      "male": "Male inheritance privileges in patrilineal systems",
+      "female": "Women's property rights through marriage",
+      "dowry": "Bridewealth and dowry practices",
+      "widowhood": "Widow inheritance and property rights"
+    },
+    "modern": {
+      "equality": "Growing emphasis on gender equality",
+      "legal": "Legal reforms promoting women's rights",
+      "education": "Women's education and economic participation",
+      "property": "Women's independent property ownership"
+    }
+  },
+  "spiritualAspects": {
+    "ancestors": {
+      "worship": "Ancestral worship and communication",
+      "graves": "Ancestral burial sites and maintenance",
+      "rituals": "Ritual obligations for descendants",
+      "guidance": "Ancestral guidance in inheritance decisions"
+    },
+    "spirits": {
+      "land": "Land spirits and sacred sites",
+      "protection": "Spiritual protection of family property",
+      "ceremonies": "Ceremonial aspects of inheritance",
+      "consultation": "Spirit consultation in inheritance matters"
+    }
+  },
+  "disputeResolution": {
+    "traditional": {
+      "elders": "Elder council mediation",
+      "consensus": "Consensus-building approaches",
+      "ritual": "Ritual and ceremonial dispute resolution",
+      "community": "Community involvement in resolution"
+    },
+    "modern": {
+      "courts": "Integration with formal court systems",
+      "mediation": "Modern mediation techniques",
+      "legal": "Legal representation and procedures",
+      "documentation": "Written records and evidence"
+    }
+  },
+  "modernChallenges": {
+    "urbanization": {
+      "migration": "Rural-urban migration disrupting traditional patterns",
+      "nuclear": "Nuclear family structures vs extended family",
+      "property": "Urban property vs traditional land",
+      "values": "Changing values and expectations"
+    },
+    "globalization": {
+      "westernization": "Western influence on inheritance practices",
+      "education": "Western education and changing attitudes",
+      "economy": "Cash economy vs subsistence economy",
+      "migration": "International migration and diaspora"
+    },
+    "legal": {
+      "pluralism": "Legal pluralism and conflicting systems",
+      "recognition": "Recognition of customary law in modern states",
+      "documentation": "Written documentation of oral traditions",
+      "enforcement": "Enforcement of customary law decisions"
+    }
+  },
+  "economicAspects": {
+    "subsistence": {
+      "agriculture": "Subsistence agricultural inheritance",
+      "resources": "Natural resource access rights",
+      "tools": "Agricultural tools and implements",
+      "knowledge": "Traditional knowledge transmission"
+    },
+    "commercial": {
+      "business": "Family business and trading enterprises",
+      "market": "Market participation and commercial property",
+      "cash": "Cash crops and commercial agriculture",
+      "modern": "Modern economic activities and assets"
+    }
+  }
+}

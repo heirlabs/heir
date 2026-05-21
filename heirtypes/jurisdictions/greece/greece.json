@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "greece",
+  "displayName": "Greece",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Forced Share",
+    "rate": "1/2 of the intestate share for Children, Spouse, Parents."
+  },
+  "taxation": {
+    "inheritanceTax": "Progressive (1% to 40%)."
+  }
+}

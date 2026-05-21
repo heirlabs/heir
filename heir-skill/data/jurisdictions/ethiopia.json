@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "ethiopia",
+  "displayName": "Ethiopia",
+  "legalSystem": "Civil Law",
+  "intestacyRules": {
+    "firstOrder": "Children (Equal shares). Spouse takes half of community property first.",
+    "secondOrder": "Parents."
+  },
+  "legitime": {
+    "description": "Freedom",
+    "rule": "Generally high testamentary freedom."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

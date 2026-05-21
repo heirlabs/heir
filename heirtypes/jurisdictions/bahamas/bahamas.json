@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "bahamas",
+  "displayName": "Bahamas",
+  "legalSystem": "Common Law",
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Full freedom."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "_meta": {
+    "description": "International succession and tax treaties",
+    "lastUpdated": "2024-01-15"
+  },
+  "successionTreaties": {
+    "euSuccessionRegulation": {
+      "name": "EU Succession Regulation 650/2012 (Brussels IV)",
+      "effectiveDate": "2015-08-17",
+      "scope": "cross_border_succession",
+      "keyPrinciples": [
+        "habitual_residence_determines_applicable_law",
+        "professio_juris_allows_nationality_choice",
+        "european_certificate_of_succession",
+        "unity_of_succession_principle"
+      ],
+      "memberStates": [
+        "austria", "belgium", "bulgaria", "croatia", "cyprus",
+        "czech-republic", "estonia", "finland", "france", "germany",
+        "greece", "hungary", "italy", "latvia", "lithuania",
+        "luxembourg", "malta", "netherlands", "poland", "portugal",
+        "romania", "slovakia", "slovenia", "spain", "sweden"
+      ],
+      "optOuts": ["denmark", "ireland"],
+      "notApplicable": ["united-kingdom"]
+    },
+    "hagueConventions": {
+      "hagueSuccessionConvention1989": {
+        "name": "Hague Convention on the Law Applicable to Succession",
+        "status": "not_widely_ratified",
+        "signatories": ["netherlands", "luxembourg", "switzerland"]
+      },
+      "hagueTestamentaryDispositions1961": {
+        "name": "Hague Convention on Conflicts of Laws Relating to Testamentary Dispositions",
+        "ratifiers": 42,
+        "keyPrinciple": "will_valid_if_valid_under_any_connected_law"
+      },
+      "hagueAdministration1973": {
+        "name": "Hague Convention on International Administration of Estates",
+        "status": "limited_ratification"
+      }
+    },
+    "bilateralTreaties": {
+      "examples": [
+        {
+          "parties": ["france", "usa"],
+          "name": "Franco-American Estate and Inheritance Tax Treaty",
+          "year": 1978
+        },
+        {
+          "parties": ["germany", "usa"],
+          "name": "German-American Estate Tax Treaty",
+          "year": 1980
+        }
+      ]
+    }
+  },
+  "taxTreaties": {
+    "estateTaxTreaties": {
+      "usaPartners": [
+        {
+          "country": "australia",
+          "year": 1953,
+          "type": "gift_estate"
+        },
+        {
+          "country": "austria",
+          "year": 1982,
+          "type": "estate_gift"
+        },
+        {
+          "country": "canada",
+          "year": 1984,
+          "type": "estate_only"
+        },
+        {
+          "country": "denmark",
+          "year": 1984,
+          "type": "estate_gift"
+        },
+        {
+          "country": "finland",
+          "year": 1952,
+          "type": "estate_gift"
+        },
+        {
+          "country": "france",
+          "year": 1978,
+          "type": "estate_gift"
+        },
+        {
+          "country": "germany",
+          "year": 1980,
+          "type": "estate_gift"
+        },
+        {
+          "country": "greece",
+          "year": 1950,
+          "type": "estate_only"
+        },
+        {
+          "country": "ireland",
+          "year": 1951,
+          "type": "estate_only"
+        },
+        {
+          "country": "italy",
+          "year": 1955,
+          "type": "estate_only"
+        },
+        {
+          "country": "japan",
+          "year": 1954,
+          "type": "estate_gift"
+        },
+        {
+          "country": "netherlands",
+          "year": 1969,
+          "type": "estate_gift"
+        },
+        {
+          "country": "norway",
+          "year": 1971,
+          "type": "estate_gift"
+        },
+        {
+          "country": "south-africa",
+          "year": 1947,
+          "type": "estate_only"
+        },
+        {
+          "country": "sweden",
+          "year": 1983,
+          "type": "estate_gift"
+        },
+        {
+          "country": "switzerland",
+          "year": 1951,
+          "type": "estate_only"
+        },
+        {
+          "country": "united-kingdom",
+          "year": 1979,
+          "type": "estate_gift"
+        }
+      ],
+      "keyProvisions": [
+        "situs_rules_for_property",
+        "credit_for_foreign_taxes",
+        "exemption_for_certain_property",
+        "non_discrimination"
+      ]
+    },
+    "doubleNonTaxation": {
+      "jurisdictionsWithNoTax": [
+        "australia",
+        "canada",
+        "new-zealand",
+        "singapore",
+        "hong-kong",
+        "uae",
+        "bahamas",
+        "bermuda",
+        "cayman-islands"
+      ],
+      "note": "These jurisdictions have no estate/inheritance tax, simplifying cross-border planning"
+    }
+  },
+  "recognitionTreaties": {
+    "willRecognition": {
+      "washingtonConvention1973": {
+        "name": "Convention Providing a Uniform Law on the Form of an International Will",
+        "signatories": [
+          "australia", "belgium", "bosnia", "canada", "cyprus",
+          "ecuador", "france", "iran", "italy", "libya",
+          "niger", "portugal", "russia", "slovenia", "uk", "usa"
+        ],
+        "benefit": "international_will_valid_across_signatories"
+      }
+    }
+  }
+}

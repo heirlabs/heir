@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Laster...",
+    "error": "Det oppstod en feil",
+    "getStarted": "Kom i gang",
+    "learnMore": "Les mer",
+    "features": "Funksjoner",
+    "pricing": "Priser",
+    "whyHeir": "Hvorfor Heir?",
+    "secureLegacy": "Sikre din arv"
+  },
+  "landing": {
+    "heroTitle": "Sikker Digital Arv",
+    "heroSubtitle": "Beskytt din digitale arv i dag.",
+    "cta": "Opprett ditt testamente",
+    "comparison": "Sammenlign med andre",
+    "setupTime": "5 minutters oppsett",
+    "priceLabel": "Pris",
+    "timeLabel": "Oppsettstid",
+    "cryptoLabel": "Crypto Native",
+    "fastSecure": "Raskt & Sikkert",
+    "fastSecureDesc": "Sett opp hele din digitale arvsplan på minutter, ikke dager. Fullt i samsvar med regelverket for digitale eiendeler i {{country}}.",
+    "familyFirst": "Familien Først",
+    "familyFirstDesc": "Samarbeidsverktøy for å sikre at familien din er informert og beskyttet, uansett hvor de er.",
+    "cryptoNative": "Crypto Native",
+    "cryptoNativeDesc": "Bygget for den digitale tidsalderen. Vi forstår lommebøker, nøkler og tokens.",
+    "inCountry": "i {{country}}",
+    "whyHeir": "Hvorfor Heir i {{country}}?",
+    "feature": "Funksjon",
+    "traditional": "Tradisjonell",
+    "readyLegacy": "Klar til å sikre din arv?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Digital Arv & Arveplanlegging",
+    "defaultDescription": "Sikre dine digitale eiendeler, krypto og arv med Heir. Den smarte kontraktsbaserte arveplattformen."
+  }
+}
+

@@ -1,0 +1,11 @@
+[build]
+builder = "nixpacks"
+buildCommand = "npm install && npm run build"
+
+[deploy]
+startCommand = "npx serve dist -p ${PORT:-3000}"
+healthcheckPath = "/"
+restartPolicyType = "ON_FAILURE"
+
+[env]
+NODE_ENV = "production"

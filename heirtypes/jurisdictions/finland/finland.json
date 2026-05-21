@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "finland",
+  "displayName": "Finland",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Lakiosa",
+    "rate": "1/2 of statutory share for direct descendants."
+  },
+  "taxation": {
+    "inheritanceTax": "Progressive tax (7% to 33%)."
+  }
+}

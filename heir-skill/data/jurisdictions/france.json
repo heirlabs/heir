@@ -1,0 +1,112 @@
+{
+  "jurisdiction": "france",
+  "displayName": "France",
+  "legalSystem": "Civil Law (Napoleonic Code)",
+  "federalStructure": {
+    "type": "unitary_republic",
+    "jurisdictionLevel": "national",
+    "codeSource": "Code_civil_francais",
+    "constitutionalAuthority": "national_jurisdiction"
+  },
+  "inheritanceLaw": {
+    "testamentaryFreedom": "limited",
+    "familyProvision": "forced_heirship",
+    "forcedHeirship": true,
+    "willRequirements": {
+      "written": true,
+      "signed": true,
+      "witnessed": false,
+      "notarized": "recommended"
+    }
+  },
+  "forcedHeirshipSystem": {
+    "reserveHeirs": ["children", "spouse", "parents"],
+    "reservePortion": {
+      "oneChild": "50_percent",
+      "twoChildren": "66_percent",
+      "threeOrMoreChildren": "75_percent",
+      "spouseOnly": "25_percent",
+      "parentsOnly": "25_percent"
+    },
+    "availablePortion": {
+      "oneChild": "50_percent",
+      "twoChildren": "33_percent",
+      "threeOrMoreChildren": "25_percent"
+    }
+  },
+  "matrimonialRegimes": {
+    "default": "community_of_acquests",
+    "options": [
+      "separation_of_property",
+      "universal_community",
+      "participation_in_acquests"
+    ],
+    "survivorRights": "usufruct_or_ownership_quarter"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "spouseShare": "usufruct_or_quarter_ownership",
+      "childrenShare": "equal_shares_remainder"
+    },
+    "spouseOnly": "100_percent",
+    "childrenOnly": "equal_shares",
+    "parents": "if_no_spouse_or_children",
+    "siblings": "if_no_direct_heirs"
+  },
+  "willTypes": {
+    "holographic": {
+      "handwritten": true,
+      "signed": true,
+      "dated": true,
+      "witnessed": false
+    },
+    "authentic": {
+      "notarized": true,
+      "witnesses": 2,
+      "mostSecure": true
+    },
+    "mystic": {
+      "sealed": true,
+      "notarized": true,
+      "rare": true
+    }
+  },
+  "taxation": {
+    "inheritanceTax": true,
+    "rates": {
+      "directLine": "5_to_45_percent",
+      "siblings": "35_to_45_percent",
+      "others": "60_percent"
+    },
+    "exemptions": {
+      "spouse": "100_percent",
+      "pacsPartner": "100_percent",
+      "children": "100000_euros",
+      "grandchildren": "31865_euros"
+    }
+  },
+  "probateSystem": {
+    "court": "tribunal_de_grande_instance",
+    "jurisdiction": "place_of_last_residence",
+    "administration": "notarial_system",
+    "efficiency": "generally_efficient"
+  },
+  "modernChallenges": {
+    "digitalAssets": "emerging_legislation",
+    "internationalEstates": "EU_succession_regulation",
+    "blendedFamilies": "complex_reserve_calculations",
+    "businessSuccession": "pact_dutreil_provisions"
+  },
+  "culturalConsiderations": {
+    "laicite": "secular_inheritance_system",
+    "religiousDiversity": "civil_law_predominance",
+    "familyValues": "strong_family_protection",
+    "equalInheritance": "gender_neutral_system"
+  },
+  "professionalFramework": {
+    "notaires": "mandatory_estate_administration",
+    "lawyers": "specialized_inheritance_counsel",
+    "courts": "civil_jurisdiction",
+    "registries": "central_will_registry"
+  }
+}

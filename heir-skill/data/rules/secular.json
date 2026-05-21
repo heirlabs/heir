@@ -1,0 +1,215 @@
+{
+  "ruleType": "secular",
+  "displayName": "Secular Inheritance Systems",
+  "description": "Modern secular inheritance law emphasizing individual autonomy, legal equality, and rational distribution principles",
+  "legalSystem": "Secular Civil/Common Law",
+  "foundationalPrinciples": {
+    "individualAutonomy": "Personal freedom in property disposition",
+    "legalEquality": "Equal treatment regardless of gender, religion, or status",
+    "rationalDistribution": "Logical and fair distribution principles",
+    "socialWelfare": "Community welfare and social support",
+    "modernFamily": "Recognition of contemporary family structures"
+  },
+  "coreValues": {
+    "equality": {
+      "gender": "Full gender equality in inheritance rights",
+      "children": "Equal treatment of all children regardless of birth order or gender",
+      "marriage": "Equal rights for all marriage forms",
+      "adoption": "Full equality for adopted children"
+    },
+    "autonomy": {
+      "testamentary": "Broad testamentary freedom with minimal restrictions",
+      "property": "Individual property rights and control",
+      "lifestyle": "Recognition of diverse lifestyle choices",
+      "beliefs": "Neutrality regarding religious or cultural beliefs"
+    },
+    "rationality": {
+      "evidence": "Evidence-based decision making",
+      "logic": "Logical distribution principles",
+      "fairness": "Objective fairness criteria",
+      "efficiency": "Efficient legal processes"
+    }
+  },
+  "familyStructures": {
+    "nuclear": {
+      "recognition": "Nuclear family as basic unit",
+      "protection": "Protection of nuclear family interests",
+      "autonomy": "Nuclear family decision-making autonomy",
+      "support": "Support for nuclear family welfare"
+    },
+    "blended": {
+      "stepfamilies": "Recognition of blended family structures",
+      "stepchildren": "Protection of stepchildren's interests",
+      "multiple": "Multiple marriage and relationship recognition",
+      "complexity": "Managing complex family dynamics"
+    },
+    "nonTraditional": {
+      "cohabitation": "Recognition of unmarried cohabiting couples",
+      "sameRex": "Full recognition of same-sex relationships",
+      "chosen": "Recognition of chosen family structures",
+      "alternative": "Alternative family arrangements"
+    }
+  },
+  "inheritancePhilosophy": {
+    "meritocracy": {
+      "achievement": "Recognition of individual achievement",
+      "contribution": "Consideration of contributions to family/society",
+      "capability": "Assessment of capability and responsibility",
+      "need": "Needs-based distribution considerations"
+    },
+    "socialUtility": {
+      "welfare": "Maximizing overall social welfare",
+      "productivity": "Encouraging productive use of assets",
+      "charity": "Charitable giving and social contribution",
+      "development": "Supporting human development"
+    }
+  },
+  "legalFrameworks": {
+    "inheritance": {
+      "statutory": "Comprehensive statutory inheritance laws",
+      "intestacy": "Rational intestacy distribution schemes",
+      "wills": "Broad testamentary freedom with formal requirements",
+      "trusts": "Sophisticated trust law for asset management"
+    },
+    "family": {
+      "marriage": "Secular marriage law and recognition",
+      "divorce": "No-fault divorce and property division",
+      "children": "Children's rights and protection",
+      "elderly": "Elder protection and support obligations"
+    },
+    "property": {
+      "ownership": "Clear property ownership rules",
+      "transfer": "Efficient property transfer mechanisms",
+      "taxation": "Rational taxation of transfers",
+      "protection": "Asset protection and creditor rights"
+    }
+  },
+  "distributionPrinciples": {
+    "intestacy": {
+      "spouse": "Substantial spousal inheritance rights",
+      "children": "Equal inheritance for all children",
+      "parents": "Secondary inheritance for parents",
+      "relatives": "Graduated inheritance for other relatives"
+    },
+    "testamentary": {
+      "freedom": "Broad freedom to dispose of property",
+      "limitations": "Limited restrictions for family protection",
+      "capacity": "Mental capacity requirements",
+      "formalities": "Formal requirements for validity"
+    },
+    "protection": {
+      "family": "Protection of family members from destitution",
+      "dependents": "Support for dependent relatives",
+      "minors": "Special protection for minor children",
+      "disabled": "Support for disabled family members"
+    }
+  },
+  "modernnnovations": {
+    "digitalAssets": {
+      "recognition": "Recognition of digital property rights",
+      "succession": "Digital asset succession planning",
+      "privacy": "Digital privacy and posthumous rights",
+      "platforms": "Platform-specific succession rules"
+    },
+    "bioethics": {
+      "reproduction": "Inheritance rights for assisted reproduction",
+      "genetics": "Genetic information inheritance",
+      "medical": "Medical decision-making authority",
+      "research": "Biomedical research participation"
+    },
+    "environmental": {
+      "sustainability": "Environmental responsibility in inheritance",
+      "climate": "Climate change considerations",
+      "conservation": "Conservation and preservation obligations",
+      "future": "Future generations' interests"
+    }
+  },
+  "economicConsiderations": {
+    "wealth": {
+      "inequality": "Addressing wealth inequality",
+      "concentration": "Preventing excessive wealth concentration",
+      "mobility": "Promoting social and economic mobility",
+      "opportunity": "Creating equal opportunities"
+    },
+    "business": {
+      "succession": "Business succession planning",
+      "employment": "Employee rights and interests",
+      "innovation": "Supporting innovation and entrepreneurship",
+      "competition": "Maintaining competitive markets"
+    },
+    "taxation": {
+      "progressive": "Progressive taxation principles",
+      "exemptions": "Rational exemption policies",
+      "avoidance": "Preventing tax avoidance",
+      "revenue": "Government revenue needs"
+    }
+  },
+  "socialPolicy": {
+    "welfare": {
+      "safety": "Social safety net coordination",
+      "support": "Public support systems",
+      "insurance": "Social insurance integration",
+      "assistance": "Means-tested assistance programs"
+    },
+    "education": {
+      "access": "Equal access to education",
+      "funding": "Education funding mechanisms",
+      "opportunity": "Educational opportunity creation",
+      "development": "Human capital development"
+    },
+    "healthcare": {
+      "access": "Healthcare access and funding",
+      "decisions": "Medical decision-making authority",
+      "research": "Medical research support",
+      "public": "Public health considerations"
+    }
+  },
+  "internationalAspects": {
+    "mobility": {
+      "migration": "International migration and inheritance",
+      "assets": "Cross-border asset management",
+      "families": "International family structures",
+      "coordination": "International legal coordination"
+    },
+    "harmonization": {
+      "standards": "International legal standards",
+      "cooperation": "International legal cooperation",
+      "treaties": "International inheritance treaties",
+      "recognition": "Mutual recognition agreements"
+    }
+  },
+  "disputeResolution": {
+    "courts": {
+      "secular": "Secular court systems",
+      "expertise": "Specialized inheritance courts",
+      "procedure": "Efficient court procedures",
+      "appeals": "Comprehensive appeal systems"
+    },
+    "alternative": {
+      "mediation": "Professional mediation services",
+      "arbitration": "Binding arbitration options",
+      "collaborative": "Collaborative law approaches",
+      "negotiation": "Facilitated negotiation"
+    }
+  },
+  "implementation": {
+    "professional": {
+      "lawyers": "Specialized inheritance lawyers",
+      "planners": "Estate planning professionals",
+      "trustees": "Professional trustee services",
+      "counselors": "Family counseling services"
+    },
+    "technology": {
+      "systems": "Electronic inheritance systems",
+      "records": "Digital record keeping",
+      "planning": "Online planning tools",
+      "administration": "Electronic estate administration"
+    },
+    "education": {
+      "public": "Public education about inheritance rights",
+      "professional": "Professional education and training",
+      "resources": "Educational resources and materials",
+      "outreach": "Community outreach programs"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+HEIR.ES Open Source Release
+Copyright (c) 2026 HEIR Labs Pte. Ltd.
+
+This product includes software developed by third parties under the licenses
+listed below. See each package's LICENSE file in node_modules for full text.
+
+## Notable dependencies
+
+- React — MIT
+- Express — MIT
+- OpenZeppelin Contracts (referenced in generated Solidity) — MIT
+- Anchor / Solana Web3.js (Solana generator output) — Apache-2.0 / MIT
+- Wagmi / Viem — MIT
+
+## Related repositories
+
+- EVM contract patterns: https://github.com/h3irs/protocol
+- Solana estate patterns: https://github.com/heirlabs/estate
+- Eliza agent runtime (not included in this tree): https://github.com/heirlabs/heir-eliza
+- DeFai submodule: https://github.com/heirlabs/defaiza (MIT)
+
+## Excluded from this release
+
+The `eliza-service/` vendored tree was removed from the public snapshot due to
+mixed upstream licenses. Use `heirlabs/heir-eliza` for agent features.

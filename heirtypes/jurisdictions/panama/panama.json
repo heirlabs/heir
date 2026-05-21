@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "panama",
+  "displayName": "Panama",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Forced Heirship",
+    "rule": "Children/Spouse/Parents are forced heirs."
+  },
+  "taxation": {
+    "inheritanceTax": "None (Abolished)."
+  }
+}

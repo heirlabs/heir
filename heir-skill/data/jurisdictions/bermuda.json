@@ -1,0 +1,17 @@
+{
+  "jurisdiction": "bermuda",
+  "displayName": "Bermuda",
+  "legalSystem": "Common Law",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse gets 50%, Children 50%.",
+    "spouseOnly": "100%."
+  },
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Full freedom."
+  },
+  "taxation": {
+    "estateTax": "Stamp Duty on Affidavit of Value. Rates up to 20% for estates > $1M (unless primary homestead)."
+  }
+}
+

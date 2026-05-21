@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Memuat...",
+    "error": "Terjadi kesalahan",
+    "getStarted": "Mulai",
+    "learnMore": "Pelajari lebih lanjut",
+    "features": "Fitur",
+    "pricing": "Harga",
+    "whyHeir": "Mengapa Heir?",
+    "secureLegacy": "Amankan warisan Anda"
+  },
+  "landing": {
+    "heroTitle": "Warisan Digital yang Aman",
+    "heroSubtitle": "Lindungi warisan digital Anda hari ini.",
+    "cta": "Buat surat wasiat",
+    "comparison": "Bandingkan dengan lainnya",
+    "setupTime": "Pengaturan 5 menit",
+    "priceLabel": "Harga",
+    "timeLabel": "Waktu pengaturan",
+    "cryptoLabel": "Crypto Native",
+    "fastSecure": "Cepat & Aman",
+    "fastSecureDesc": "Atur seluruh rencana warisan digital Anda dalam hitungan menit, bukan hari. Sepenuhnya sesuai dengan peraturan aset digital di {{country}}.",
+    "familyFirst": "Keluarga Pertama",
+    "familyFirstDesc": "Alat kolaborasi untuk memastikan keluarga Anda tetap terinformasi dan terlindungi, di mana pun mereka berada.",
+    "cryptoNative": "Crypto Native",
+    "cryptoNativeDesc": "Dibangun untuk era digital. Kami memahami dompet, kunci, dan token.",
+    "inCountry": "di {{country}}",
+    "whyHeir": "Mengapa Heir di {{country}}?",
+    "feature": "Fitur",
+    "traditional": "Tradisional",
+    "readyLegacy": "Siap mengamankan warisan Anda?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Warisan Digital & Perencanaan Warisan",
+    "defaultDescription": "Amankan aset digital, kripto, dan warisan Anda dengan Heir. Platform warisan berbasis smart contract."
+  }
+}
+

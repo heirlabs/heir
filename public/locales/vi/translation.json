@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "getStarted": "Bắt đầu",
+    "learnMore": "Tìm hiểu thêm",
+    "features": "Tính năng",
+    "pricing": "Giá cả",
+    "whyHeir": "Tại sao chọn Heir?",
+    "secureLegacy": "Bảo vệ di sản của bạn"
+  },
+  "landing": {
+    "heroTitle": "Di Sản Số An Toàn",
+    "heroSubtitle": "Bảo vệ di sản số của bạn ngay hôm nay.",
+    "cta": "Tạo di chúc",
+    "comparison": "So sánh với dịch vụ khác",
+    "setupTime": "Thiết lập trong 5 phút",
+    "priceLabel": "Giá",
+    "timeLabel": "Thời gian thiết lập",
+    "cryptoLabel": "Crypto Native",
+    "fastSecure": "Nhanh chóng & An toàn",
+    "fastSecureDesc": "Thiết lập toàn bộ kế hoạch di sản số trong vài phút, không phải vài ngày. Tuân thủ đầy đủ các quy định về tài sản số tại {{country}}.",
+    "familyFirst": "Gia Đình Là Trên Hết",
+    "familyFirstDesc": "Công cụ cộng tác để đảm bảo gia đình bạn được thông báo và bảo vệ, dù họ ở đâu.",
+    "cryptoNative": "Crypto Native",
+    "cryptoNativeDesc": "Được xây dựng cho kỷ nguyên số. Chúng tôi hiểu ví, khóa và token.",
+    "inCountry": "tại {{country}}",
+    "whyHeir": "Tại sao chọn Heir tại {{country}}?",
+    "feature": "Tính năng",
+    "traditional": "Truyền thống",
+    "readyLegacy": "Sẵn sàng bảo vệ di sản của bạn?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Kế Thừa Số & Lập Kế Hoạch Di Sản",
+    "defaultDescription": "Bảo vệ tài sản số, tiền điện tử và di sản của bạn với Heir. Nền tảng kế thừa dựa trên hợp đồng thông minh."
+  }
+}
+

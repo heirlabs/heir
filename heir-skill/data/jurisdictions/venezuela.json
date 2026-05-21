@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "venezuela",
+  "displayName": "Venezuela",
+  "legalSystem": "Civil Law",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse gets a child's share.",
+    "spouseOnly": "Inherits 100% if no ascendants/descendants."
+  },
+  "legitime": {
+    "description": "50% Reserved (La Legítima is half of what the heir would receive by intestacy)",
+    "beneficiaries": ["Descendants", "Ascendants", "Spouse"]
+  },
+  "taxation": {
+    "inheritanceTax": "Progressive tax up to 55% (Law of Succession Tax)."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Ladataan...",
+    "error": "Tapahtui virhe",
+    "getStarted": "Aloita",
+    "learnMore": "Lue lisää",
+    "features": "Ominaisuudet",
+    "pricing": "Hinnoittelu",
+    "whyHeir": "Miksi Heir?",
+    "secureLegacy": "Turvaa perintösi"
+  },
+  "landing": {
+    "heroTitle": "Turvallinen Digitaalinen Perintö",
+    "heroSubtitle": "Suojaa digitaalinen perintösi tänään.",
+    "cta": "Luo testamenttisi",
+    "comparison": "Vertaa muihin",
+    "setupTime": "5 minuutin asennus",
+    "priceLabel": "Hinta",
+    "timeLabel": "Asennusaika",
+    "cryptoLabel": "Crypto Native",
+    "fastSecure": "Nopea & Turvallinen",
+    "fastSecureDesc": "Määritä koko digitaalinen perintösuunnitelmasi minuuteissa, ei päivissä. Täysin yhteensopiva digitaalisten varojen säädösten kanssa {{country}}.",
+    "familyFirst": "Perhe Ensin",
+    "familyFirstDesc": "Yhteistyövälineet varmistaaksesi, että perheesi on tietoinen ja suojattu, missä tahansa he ovatkin.",
+    "cryptoNative": "Crypto Native",
+    "cryptoNativeDesc": "Rakennettu digitaaliselle aikakaudelle. Ymmärrämme lompakot, avaimet ja tokenit.",
+    "inCountry": "{{country}}",
+    "whyHeir": "Miksi Heir {{country}}?",
+    "feature": "Ominaisuus",
+    "traditional": "Perinteinen",
+    "readyLegacy": "Valmis turvaamaan perintösi?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Digitaalinen Perintö & Perintösuunnittelu",
+    "defaultDescription": "Turvaa digitaaliset varasi, kryptosi ja perintösi Heirin avulla. Älysopimuspohjainen perintöalusta."
+  }
+}
+

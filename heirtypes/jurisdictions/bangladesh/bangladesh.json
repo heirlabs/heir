@@ -1,0 +1,17 @@
+{
+  "jurisdiction": "bangladesh",
+  "displayName": "Bangladesh",
+  "legalSystem": "Mixed (Muslim Personal Law + Secular Law)",
+  "intestacyRules": {
+    "muslim": "Fara'id (Hanafi School).",
+    "hindu": "Dayabhaga School (different from India's Mitakshara).",
+    "christian": "Succession Act 1925."
+  },
+  "legitime": {
+    "muslim": "1/3 Wasiyyat limit.",
+    "hindu": "Limited testamentary power over ancestral property."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

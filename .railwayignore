@@ -1,0 +1,39 @@
+# Exclude large directories not needed for deployment
+morbid_ai/
+accounting/
+legal-training/
+external/
+heir-seo-next/
+contracts/
+ios/
+heir-mcp/
+bugs/
+.claude/
+
+# Build artifacts
+node_modules/
+server/node_modules/
+dist/
+build/
+
+# Development files
+.git/
+.vscode/
+.idea/
+*.log
+coverage/
+
+# Environment files
+.env*
+secrets/
+*.pem
+*.key
+
+# AI training artifacts
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.h5
+*.gguf

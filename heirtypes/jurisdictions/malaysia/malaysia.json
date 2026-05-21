@@ -1,0 +1,21 @@
+{
+  "jurisdiction": "malaysia",
+  "displayName": "Malaysia",
+  "legalSystem": "Dual System (Common Law & Syariah)",
+  "intestacyRules": {
+    "nonMuslim": {
+      "source": "Distribution Act 1958",
+      "spouseOnly": "100%",
+      "spouseAndChildren": "Spouse 1/3, Children 2/3",
+      "spouseChildrenParents": "Spouse 1/4, Children 1/2, Parents 1/4"
+    },
+    "muslim": "Fara'id rules apply."
+  },
+  "legitime": {
+    "nonMuslim": "Testamentary Freedom (subject to Family Provision)",
+    "muslim": "2/3 Reserved for Fara'id heirs"
+  },
+  "taxation": {
+    "inheritanceTax": "Abolished in 1991."
+  }
+}

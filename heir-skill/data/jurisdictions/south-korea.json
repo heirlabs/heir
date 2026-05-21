@@ -1,0 +1,57 @@
+{
+  "jurisdiction": "south-korea",
+  "displayName": "South Korea",
+  "legalSystem": "Civil Law (Korean Civil Code)",
+  "probateSystem": {
+    "court": "Family Court",
+    "jurisdiction": "Last domicile of the deceased",
+    "administration": "Universal succession (assets and debts)",
+    "efficiency": "Efficient"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "spouseShare": "1.5 shares (50% more than a child)",
+      "childrenShare": "1.0 share per child (equal shares)"
+    },
+    "spouseAndParents": {
+      "spouseShare": "1.5 shares",
+      "parentsShare": "1.0 share per parent"
+    },
+    "spouseOnly": "100% (if no lineal ascendants/descendants)",
+    "siblings": "Only if no spouse, children, or parents"
+  },
+  "legitime": {
+    "description": "Legal Reserve of Inheritance (Yuryubun)",
+    "rates": {
+      "spouseAndChildren": "1/2 of the statutory inheritance share",
+      "parentsAndSiblings": "1/3 of the statutory inheritance share"
+    }
+  },
+  "willRequirements": {
+    "minimumAge": 17,
+    "capacity": "Mental capacity required",
+    "types": {
+      "holographic": "Handwritten, signed, dated, sealed (Do-jang)",
+      "notarial": "Notarized with 2 witnesses",
+      "secret": "Sealed, signed, 2 witnesses",
+      "recording": "Audio recording with witness"
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "Chaebols, Tech, Manufacturing",
+    "considerations": "Special deduction for family business inheritance (up to 60 billion KRW deduction)"
+  },
+  "taxation": {
+    "estateTax": "Yes, levied on the total estate",
+    "inheritanceTax": {
+      "type": "Inheritance Tax (paid by estate/heirs)",
+      "rates": "10% to 50% (Progressive). Top rate applies >3 billion KRW.",
+      "deductions": "Basic deduction 200 million KRW + extra for spouse/children"
+    },
+    "incomeTax": "No capital gains on transfer, but basis carries over"
+  },
+  "culturalFactors": {
+    "traditional": "Eldest son priority abolished in 1990 but cultural preference remains",
+    "modern": "Increasing disputes over legitime (Yuryubun)"
+  }
+}

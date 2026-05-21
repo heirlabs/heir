@@ -1,0 +1,17 @@
+{
+  "jurisdiction": "vietnam",
+  "displayName": "Vietnam",
+  "legalSystem": "Civil Law (Civil Code)",
+  "intestacyRules": {
+    "firstRank": "Spouse, Parents, Children (Equal Shares)",
+    "secondRank": "Siblings, Grandparents"
+  },
+  "legitime": {
+    "description": "Compulsory Heirs",
+    "beneficiaries": ["Minor Children", "Disabled Adult Children", "Parents", "Spouse"],
+    "rate": "At least 2/3 of the statutory intestate share."
+  },
+  "taxation": {
+    "inheritanceTax": "10% on value above 10 million VND (Personal Income Tax on Inheritance)."
+  }
+}

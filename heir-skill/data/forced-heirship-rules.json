@@ -1,0 +1,103 @@
+{
+  "_meta": {
+    "description": "Forced heirship (legitime) rules by jurisdiction",
+    "lastUpdated": "2024-01-15"
+  },
+  "systems": {
+    "french": {
+      "name": "Réserve Héréditaire",
+      "reserveHeirs": ["children", "spouse"],
+      "childrenReserve": {
+        "1": 0.50,
+        "2": 0.6667,
+        "3+": 0.75
+      },
+      "spouseReserve": 0.25,
+      "spouseWithChildren": "usufruct_or_quarter",
+      "parentsReserve": 0.25,
+      "clawbackPeriod": "15_years",
+      "jurisdictions": ["france", "belgium", "luxembourg", "monaco"]
+    },
+    "german": {
+      "name": "Pflichtteil",
+      "mechanism": "monetary_claim",
+      "calculation": "half_of_intestate_share",
+      "reserveHeirs": ["children", "spouse", "parents"],
+      "notes": "Pflichtteil is cash claim, not share of assets",
+      "jurisdictions": ["germany", "austria", "switzerland"]
+    },
+    "spanish": {
+      "name": "Legítima",
+      "childrenReserve": 0.6667,
+      "composition": {
+        "legitimaEstricta": 0.3333,
+        "mejora": 0.3333
+      },
+      "spouseReserve": "usufruct_one_third",
+      "parentsReserve": 0.50,
+      "regionalVariations": true,
+      "jurisdictions": ["spain", "most_latin_america"]
+    },
+    "italian": {
+      "name": "Legittima",
+      "spouseAndOneChild": {
+        "spouse": 0.3333,
+        "children": 0.3333
+      },
+      "spouseAndMultipleChildren": {
+        "spouse": 0.25,
+        "children": 0.50
+      },
+      "spouseOnly": 0.50,
+      "childrenOnly": {
+        "1": 0.50,
+        "2+": 0.6667
+      },
+      "parentsOnly": 0.3333,
+      "jurisdictions": ["italy"]
+    },
+    "portuguese": {
+      "name": "Legítima",
+      "reservePortion": 0.6667,
+      "distribution": "equal_among_forced_heirs",
+      "reserveHeirs": ["spouse", "descendants", "ascendants"],
+      "jurisdictions": ["portugal", "brazil"]
+    },
+    "islamic": {
+      "name": "Faraid",
+      "mechanism": "fixed_shares",
+      "wasiyyahLimit": 0.3333,
+      "fixedShares": {
+        "wife_with_children": 0.125,
+        "wife_no_children": 0.25,
+        "husband_with_children": 0.25,
+        "husband_no_children": 0.50,
+        "mother_with_children": 0.1667,
+        "mother_no_children": 0.3333,
+        "father_with_children": 0.1667,
+        "daughters_only_one": 0.50,
+        "daughters_only_multiple": 0.6667
+      },
+      "residuary": "sons_receive_double_daughters",
+      "jurisdictions": ["saudi-arabia", "uae", "qatar", "kuwait", "iran", "pakistan", "malaysia", "indonesia"]
+    },
+    "japanese": {
+      "name": "Iryubun",
+      "calculation": "half_of_intestate_share",
+      "reserveHeirs": ["spouse", "children", "parents"],
+      "linealAscendantsOnly": 0.3333,
+      "jurisdictions": ["japan"]
+    },
+    "common_law": {
+      "name": "Elective Share / Family Provision",
+      "mechanism": "varies",
+      "forced_heirship": false,
+      "protections": {
+        "us_elective_share": "spouse_can_elect_statutory_share",
+        "uk_family_provision": "court_can_modify_will",
+        "australia_family_provision": "court_can_modify_will"
+      },
+      "jurisdictions": ["united-states", "united-kingdom", "australia", "canada"]
+    }
+  }
+}

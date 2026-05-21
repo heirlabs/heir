@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "guatemala",
+  "displayName": "Guatemala",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Freedom of Testation",
+    "rule": "Subject only to maintenance obligations."
+  },
+  "taxation": {
+    "inheritanceTax": "Progressive (1% to 25%)."
+  }
+}

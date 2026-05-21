@@ -1,0 +1,159 @@
+{
+  "ruleType": "islamic",
+  "displayName": "Islamic Inheritance (Sharia)",
+  "description": "Islamic inheritance law (Mirath) derived from Quran and Sunnah, featuring mathematically precise fixed shares",
+  "legalSystem": "Sharia Law",
+  "foundationalPrinciples": {
+    "divineOrigin": true,
+    "immutableShares": true,
+    "mathematicalPrecision": true,
+    "genderDifferentiated": true,
+    "priorityDebtSettlement": true
+  },
+  "preDistributionRequirements": {
+    "funeralExpenses": {
+      "priority": 1,
+      "description": "Simple burial according to Sunnah standards",
+      "autoDeduction": true
+    },
+    "outstandingDebts": {
+      "priority": 2,
+      "types": ["financial", "zakat", "maintenance", "business", "government"],
+      "verificationRequired": true
+    }
+  },
+  "fixedShares": {
+    "spouse": {
+      "widow": {
+        "withChildren": "1/8",
+        "withoutChildren": "1/4"
+      },
+      "widower": {
+        "withChildren": "1/4", 
+        "withoutChildren": "1/2"
+      }
+    },
+    "parents": {
+      "mother": {
+        "withChildrenOrSiblings": "1/6",
+        "withoutChildrenOneSibling": "1/3",
+        "gharrawainCase": "1/3 of residue"
+      },
+      "father": {
+        "withChildren": "1/6 + residue",
+        "withoutChildren": "residue as Asabah"
+      }
+    },
+    "children": {
+      "daughters": {
+        "oneDaughter": "1/2",
+        "multipleDaughters": "2/3",
+        "withSons": "1 share (sons get 2)"
+      }
+    },
+    "grandparents": {
+      "paternalGrandmother": "1/6",
+      "maternalGrandmother": "1/6",
+      "paternalGrandfather": "1/6 + residue or full residue"
+    },
+    "siblings": {
+      "fullSister": {
+        "oneSister": "1/2",
+        "multipleSisters": "2/3",
+        "withBrothers": "1 share (brothers get 2)"
+      },
+      "halfSisterPaternal": {
+        "oneSister": "1/2",
+        "multipleSisters": "2/3"
+      },
+      "halfSisterMaternal": {
+        "oneSibling": "1/6",
+        "multipleSiblings": "1/3"
+      }
+    }
+  },
+  "asabahSystem": {
+    "description": "Residuary inheritance for agnatic heirs",
+    "categories": {
+      "asabahBiNafsihi": "By themselves (males)",
+      "asabahBiGhayrihi": "Through others (females with males)",
+      "asabahMaGhayrihi": "With others"
+    },
+    "priorityOrder": [
+      "sons",
+      "father", 
+      "paternalGrandfather",
+      "fullBrothers",
+      "halfBrothersPaternal",
+      "fullBrothersСons",
+      "uncles",
+      "cousins"
+    ]
+  },
+  "inheritanceBlocking": {
+    "description": "Rules for who blocks whom from inheritance",
+    "rules": {
+      "childrenBlockSiblings": true,
+      "parentsBlock": false,
+      "nearerRelativeBlocksFarther": true,
+      "maleBlocksFemaleInSameClass": false
+    }
+  },
+  "specialCases": {
+    "gharrawain": {
+      "description": "Special case with spouse and both parents only",
+      "motherShare": "1/3 of residue after spouse"
+    },
+    "musharaka": {
+      "description": "Sharing between paternal half-sisters and maternal siblings",
+      "condition": "When maternal siblings share with paternal half-sisters"
+    },
+    "munasafaha": {
+      "description": "Gender change affecting inheritance",
+      "modernRuling": "Requires scholarly consultation"
+    }
+  },
+  "modernImplementation": {
+    "smartContractCompatible": true,
+    "mathematicalFramework": true,
+    "jurisprudentialVariations": {
+      "hanafi": "Majority Sunni school",
+      "maliki": "West Africa, Maghreb",
+      "shafii": "Southeast Asia, East Africa",
+      "hanbali": "Saudi Arabia, strict interpretation",
+      "shia": "Different fixed share calculations"
+    }
+  },
+  "businessSuccession": {
+    "principles": {
+      "shuraConsultation": true,
+      "justiceAndFairness": true,
+      "familyUnity": true
+    },
+    "shariahCompliance": {
+      "halalAssets": true,
+      "ribaProhibition": true,
+      "gharar": "Avoid excessive uncertainty"
+    }
+  },
+  "internationalConsiderations": {
+    "crossBorderAssets": true,
+    "islamicFinanceCoordination": true,
+    "treatyCoordination": "OIC member countries",
+    "conventionalLawInterface": "Requires careful coordination"
+  },
+  "taxationFramework": {
+    "zakat": "2.5% charitable obligation",
+    "inheritanceTax": "Generally not applicable in Islamic law",
+    "modernStateTaxes": "Coordination with Islamic principles required"
+  },
+  "culturalVariations": {
+    "regional": {
+      "arab": "Classical interpretation",
+      "persian": "Shia variations",
+      "turkic": "Hanafi with customary elements", 
+      "african": "Integration with customary law",
+      "southeast_asian": "Shafii with local customs"
+    }
+  }
+}

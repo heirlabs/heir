@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "2Y8MR5FHTC.es.heir.app",
+        "paths": [
+          "NOT /login/verify*",
+          "NOT /auth/verify*",
+          "NOT /estate/*",
+          "NOT /dashboard/*",
+          "NOT /builder/*",
+          "/app/deeplink/*",
+          "/app/heir/*",
+          "/app/launch"
+        ]
+      }
+    ]
+  }
+}

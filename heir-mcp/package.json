@@ -1,0 +1,43 @@
+{
+  "name": "@morbidcorp/heir",
+  "version": "2.0.1",
+  "description": "HEIR Estate Planning MCP Server - AI-powered estate planning tools",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "heir-mcp": "index.js"
+  },
+  "scripts": {
+    "build": "node -c index.js && echo 'MCP service build completed successfully'",
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.3",
+    "js-sha3": "^0.9.3",
+    "bs58": "^5.0.0",
+    "@coral-xyz/anchor": "^0.29.0",
+    "@solana/web3.js": "^1.87.6",
+    "@solana/spl-token": "^0.3.11"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "chai": "^4.4.1"
+  },
+  "keywords": [
+    "mcp",
+    "estate-planning",
+    "inheritance",
+    "smart-contracts",
+    "blockchain",
+    "heir",
+    "legal-tech",
+    "fintech"
+  ],
+  "author": "HEIR Labs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

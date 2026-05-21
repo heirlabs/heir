@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Ładowanie...",
+    "error": "Wystąpił błąd",
+    "getStarted": "Rozpocznij",
+    "learnMore": "Dowiedz się więcej",
+    "features": "Funkcje",
+    "pricing": "Cennik",
+    "whyHeir": "Dlaczego Heir?",
+    "secureLegacy": "Zabezpiecz swoje dziedzictwo"
+  },
+  "landing": {
+    "heroTitle": "Bezpieczne Dziedzictwo Cyfrowe",
+    "heroSubtitle": "Chroń swoje cyfrowe dziedzictwo już dziś.",
+    "cta": "Utwórz testament",
+    "comparison": "Porównaj z innymi",
+    "setupTime": "Konfiguracja w 5 minut",
+    "priceLabel": "Cena",
+    "timeLabel": "Czas konfiguracji",
+    "cryptoLabel": "Natywny Crypto",
+    "fastSecure": "Szybki i Bezpieczny",
+    "fastSecureDesc": "Skonfiguruj cały plan dziedzictwa cyfrowego w kilka minut, nie dni. W pełni zgodny z przepisami dotyczącymi aktywów cyfrowych w {{country}}.",
+    "familyFirst": "Rodzina Przede Wszystkim",
+    "familyFirstDesc": "Narzędzia współpracy, aby zapewnić, że Twoja rodzina jest poinformowana i chroniona, gdziekolwiek się znajduje.",
+    "cryptoNative": "Natywny Crypto",
+    "cryptoNativeDesc": "Zbudowany dla ery cyfrowej. Rozumiemy portfele, klucze i tokeny.",
+    "inCountry": "w {{country}}",
+    "whyHeir": "Dlaczego Heir w {{country}}?",
+    "feature": "Funkcja",
+    "traditional": "Tradycyjny",
+    "readyLegacy": "Gotowy, aby zabezpieczyć swoje dziedzictwo?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Cyfrowe Dziedzictwo i Planowanie Majątkowe",
+    "defaultDescription": "Zabezpiecz swoje aktywa cyfrowe, kryptowaluty i dziedzictwo z Heir. Platforma dziedziczenia oparta na inteligentnych kontraktach."
+  }
+}
+

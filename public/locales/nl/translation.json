@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Laden...",
+    "error": "Er is een fout opgetreden",
+    "getStarted": "Aan de slag",
+    "learnMore": "Meer informatie",
+    "features": "Functies",
+    "pricing": "Prijzen",
+    "whyHeir": "Waarom Heir?",
+    "secureLegacy": "Beveilig uw nalatenschap"
+  },
+  "landing": {
+    "heroTitle": "Veilige Digitale Erfenis",
+    "heroSubtitle": "Bescherm uw digitale nalatenschap vandaag nog.",
+    "cta": "Maak uw testament",
+    "comparison": "Vergelijk met anderen",
+    "setupTime": "5 minuten setup",
+    "priceLabel": "Prijs",
+    "timeLabel": "Installatietijd",
+    "cryptoLabel": "Crypto Native",
+    "fastSecure": "Snel & Veilig",
+    "fastSecureDesc": "Stel uw volledige digitale nalatenschapsplan in minuten op, niet in dagen. Volledig conform de regelgeving voor digitale activa in {{country}}.",
+    "familyFirst": "Familie Eerst",
+    "familyFirstDesc": "Samenwerkingstools om ervoor te zorgen dat uw familie geïnformeerd en beschermd is, waar ze ook zijn.",
+    "cryptoNative": "Crypto Native",
+    "cryptoNativeDesc": "Gebouwd voor het digitale tijdperk. We begrijpen wallets, sleutels en tokens.",
+    "inCountry": "in {{country}}",
+    "whyHeir": "Waarom Heir in {{country}}?",
+    "feature": "Functie",
+    "traditional": "Traditioneel",
+    "readyLegacy": "Klaar om uw nalatenschap te beveiligen?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Digitale Erfenis & Nalatenschapsplanning",
+    "defaultDescription": "Beveilig uw digitale activa, crypto en nalatenschap met Heir. Het op smart contracts gebaseerde erfenisplatform."
+  }
+}
+

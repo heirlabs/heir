@@ -1,0 +1,449 @@
+/**
+ * InheritanceVault - Midnight Compact Contract
+ * 
+ * Stores encrypted vault data in shielded state for the HEIR platform.
+ * Provides ZK proof generation for beneficiary verification without
+ * revealing sensitive inheritance details.
+ * 
+ * @author HEIR Protocol
+ * @version 1.0.0
+ */
+
+// Type definitions
+type UserStableId = Bytes<32>;
+type VaultId = Bytes<32>;
+type BeneficiaryHash = Bytes<32>;
+type AddressHash = Bytes<32>;
+type EncryptedData = Bytes;
+type Timestamp = Field;
+type ShareBasisPoints = Field; // 0-10000 representing 0-100%
+
+// Beneficiary data structure
+struct BeneficiaryData {
+  addressHash: AddressHash;
+  shareBasisPoints: ShareBasisPoints;
+  relationship: Field; // Encoded relationship type
+  isActive: Boolean;
+}
+
+// Vault metadata (minimal public info)
+struct VaultMetadata {
+  createdAt: Timestamp;
+  lastUpdated: Timestamp;
+  beneficiaryCount: Field;
+  isActive: Boolean;
+}
+
+// Proof types
+struct BeneficiaryProof {
+  commitment: Bytes<32>;
+  nullifier: Bytes<32>;
+  isValid: Boolean;
+}
+
+struct ShareRangeProof {
+  commitment: Bytes<32>;
+  inRange: Boolean;
+  rangeHash: Bytes<32>;
+}
+
+/**
+ * Main InheritanceVault Contract
+ * 
+ * All vault data is stored in shielded state, accessible only through
+ * the bouncer service. ZK proofs allow verification without data exposure.
+ */
+export contract InheritanceVault {
+  
+  // ============================================
+  // SHIELDED STATE (Private - Never on-chain)
+  // ============================================
+  
+  // User vaults: userStableId -> vaultId -> encryptedData
+  private vaults: Map<UserStableId, Map<VaultId, EncryptedData>>;
+  
+  // Vault metadata: vaultId -> metadata
+  private vaultMetadata: Map<VaultId, VaultMetadata>;
+  
+  // Beneficiary registry: vaultId -> beneficiaryHash -> beneficiaryData
+  private beneficiaries: Map<VaultId, Map<BeneficiaryHash, BeneficiaryData>>;
+  
+  // Proof-of-life timestamps: vaultId -> lastProofOfLife
+  private proofOfLifeTimestamps: Map<VaultId, Timestamp>;
+  
+  // User vault index: userStableId -> list of vaultIds
+  private userVaultIndex: Map<UserStableId, Array<VaultId>>;
+  
+  // Nullifier set for preventing proof replay
+  private usedNullifiers: Set<Bytes<32>>;
+  
+  // ============================================
+  // PUBLIC STATE (Minimal on-chain metadata)
+  // ============================================
+  
+  // Total vault count (for analytics only)
+  public totalVaultCount: Field;
+  
+  // Contract version
+  public version: Field;
+  
+  // Bouncer address authorized for transitions
+  public bouncerAddress: Address;
+  
+  // ============================================
+  // CONSTRUCTOR
+  // ============================================
+  
+  constructor(bouncer: Address) {
+    this.bouncerAddress = bouncer;
+    this.totalVaultCount = 0;
+    this.version = 1;
+  }
+  
+  // ============================================
+  // ACCESS CONTROL
+  // ============================================
+  
+  /**
+   * Verify caller is the authorized bouncer
+   */
+  private assertBouncer(): void {
+    assert(
+      witness(caller()) == this.bouncerAddress,
+      "Only bouncer can call this function"
+    );
+  }
+  
+  // ============================================
+  // VAULT STORAGE TRANSITIONS
+  // ============================================
+  
+  /**
+   * Store or update vault data in shielded state
+   * 
+   * @param userStableId - User's stable identifier
+   * @param vaultId - Unique vault identifier
+   * @param encryptedData - AES-encrypted vault data
+   * @param beneficiaryHashes - Array of beneficiary address hashes
+   * @param beneficiaryShares - Array of shares in basis points
+   */
+  @auth(bouncer)
+  transition storeVault(
+    userStableId: UserStableId,
+    vaultId: VaultId,
+    encryptedData: EncryptedData,
+    beneficiaryHashes: Array<BeneficiaryHash>,
+    beneficiaryShares: Array<ShareBasisPoints>
+  ): Bytes<32> {
+    this.assertBouncer();
+    
+    // Validate input
+    assert(
+      beneficiaryHashes.length == beneficiaryShares.length,
+      "Beneficiary arrays must match"
+    );
+    
+    // Check if vault exists
+    let isNewVault = !this.vaults.get(userStableId)?.has(vaultId) ?? true;
+    
+    // Store encrypted vault data
+    if (!this.vaults.has(userStableId)) {
+      this.vaults.set(userStableId, new Map());
+      this.userVaultIndex.set(userStableId, []);
+    }
+    
+    this.vaults.get(userStableId).set(vaultId, encryptedData);
+    
+    // Update vault index if new
+    if (isNewVault) {
+      this.userVaultIndex.get(userStableId).push(vaultId);
+      this.totalVaultCount += 1;
+    }
+    
+    // Update metadata
+    let now = witness(currentTime());
+    let metadata: VaultMetadata = {
+      createdAt: isNewVault ? now : (this.vaultMetadata.get(vaultId)?.createdAt ?? now),
+      lastUpdated: now,
+      beneficiaryCount: beneficiaryHashes.length,
+      isActive: true
+    };
+    this.vaultMetadata.set(vaultId, metadata);
+    
+    // Store beneficiary data
+    if (!this.beneficiaries.has(vaultId)) {
+      this.beneficiaries.set(vaultId, new Map());
+    }
+    let beneficiaryMap = this.beneficiaries.get(vaultId);
+    
+    // Clear existing beneficiaries and add new ones
+    beneficiaryMap.clear();
+    for (let i = 0; i < beneficiaryHashes.length; i++) {
+      let beneficiaryData: BeneficiaryData = {
+        addressHash: beneficiaryHashes[i],
+        shareBasisPoints: beneficiaryShares[i],
+        relationship: 0, // Default, can be extended
+        isActive: true
+      };
+      beneficiaryMap.set(beneficiaryHashes[i], beneficiaryData);
+    }
+    
+    // Initialize proof-of-life
+    this.proofOfLifeTimestamps.set(vaultId, now);
+    
+    // Return commitment
+    return hash(vaultId, userStableId, now);
+  }
+  
+  /**
+   * Retrieve encrypted vault data
+   * 
+   * @param userStableId - User's stable identifier
+   * @param vaultId - Vault identifier
+   * @returns Encrypted vault data or null
+   */
+  @auth(bouncer)
+  transition retrieveVault(
+    userStableId: UserStableId,
+    vaultId: VaultId
+  ): EncryptedData? {
+    this.assertBouncer();
+    
+    let userVaults = this.vaults.get(userStableId);
+    if (userVaults == null) {
+      return null;
+    }
+    
+    return userVaults.get(vaultId);
+  }
+  
+  /**
+   * Check if vault exists for user
+   */
+  @auth(bouncer)
+  transition vaultExists(
+    userStableId: UserStableId,
+    vaultId: VaultId
+  ): Boolean {
+    this.assertBouncer();
+    
+    let userVaults = this.vaults.get(userStableId);
+    if (userVaults == null) {
+      return false;
+    }
+    
+    return userVaults.has(vaultId);
+  }
+  
+  /**
+   * Delete vault (soft delete - mark as inactive)
+   */
+  @auth(bouncer)
+  transition deleteVault(
+    userStableId: UserStableId,
+    vaultId: VaultId
+  ): Boolean {
+    this.assertBouncer();
+    
+    let metadata = this.vaultMetadata.get(vaultId);
+    if (metadata == null) {
+      return false;
+    }
+    
+    metadata.isActive = false;
+    this.vaultMetadata.set(vaultId, metadata);
+    
+    return true;
+  }
+  
+  // ============================================
+  // ZK PROOF CIRCUITS
+  // ============================================
+  
+  /**
+   * Generate ZK proof that an address is a beneficiary of a vault
+   * without revealing which beneficiary or their share.
+   * 
+   * @param vaultId - Vault to prove membership in
+   * @param claimantAddressHash - Hash of the claiming address
+   * @returns BeneficiaryProof with ZK proof data
+   */
+  circuit proveBeneficiaryEligibility(
+    vaultId: VaultId,
+    claimantAddressHash: AddressHash
+  ): BeneficiaryProof {
+    // Get beneficiary map for vault
+    let beneficiaryMap = this.beneficiaries.get(vaultId);
+    assert(beneficiaryMap != null, "Vault not found");
+    
+    // Check if claimant is a beneficiary
+    let beneficiary = beneficiaryMap.get(claimantAddressHash);
+    let isValid = beneficiary != null && beneficiary.isActive;
+    
+    // Generate nullifier to prevent proof reuse
+    let nullifier = hash(vaultId, claimantAddressHash, "beneficiary-proof");
+    
+    // Check nullifier hasn't been used
+    assert(!this.usedNullifiers.has(nullifier), "Proof already used");
+    
+    // Generate commitment
+    let commitment = hash(vaultId, isValid ? 1 : 0, witness(currentTime()));
+    
+    return BeneficiaryProof {
+      commitment: commitment,
+      nullifier: nullifier,
+      isValid: isValid
+    };
+  }
+  
+  /**
+   * Generate ZK proof that a beneficiary's share is within a specified range
+   * without revealing the exact share amount.
+   * 
+   * @param vaultId - Vault identifier
+   * @param claimantAddressHash - Hash of the claiming address
+   * @param minShareBasisPoints - Minimum share (inclusive)
+   * @param maxShareBasisPoints - Maximum share (inclusive)
+   * @returns ShareRangeProof
+   */
+  circuit proveShareInRange(
+    vaultId: VaultId,
+    claimantAddressHash: AddressHash,
+    minShareBasisPoints: ShareBasisPoints,
+    maxShareBasisPoints: ShareBasisPoints
+  ): ShareRangeProof {
+    // Validate range
+    assert(minShareBasisPoints >= 0, "Min share must be >= 0");
+    assert(maxShareBasisPoints <= 10000, "Max share must be <= 10000");
+    assert(minShareBasisPoints <= maxShareBasisPoints, "Min must be <= max");
+    
+    // Get beneficiary data
+    let beneficiaryMap = this.beneficiaries.get(vaultId);
+    assert(beneficiaryMap != null, "Vault not found");
+    
+    let beneficiary = beneficiaryMap.get(claimantAddressHash);
+    assert(beneficiary != null, "Not a beneficiary");
+    
+    // Check if share is in range
+    let share = beneficiary.shareBasisPoints;
+    let inRange = share >= minShareBasisPoints && share <= maxShareBasisPoints;
+    
+    // Generate range hash for verification
+    let rangeHash = hash(minShareBasisPoints, maxShareBasisPoints);
+    
+    // Generate commitment
+    let commitment = hash(vaultId, rangeHash, inRange ? 1 : 0);
+    
+    return ShareRangeProof {
+      commitment: commitment,
+      inRange: inRange,
+      rangeHash: rangeHash
+    };
+  }
+  
+  // ============================================
+  // PROOF-OF-LIFE OPERATIONS
+  // ============================================
+  
+  /**
+   * Record proof-of-life for a vault
+   * Stores timestamp in shielded state to hide activity patterns.
+   */
+  @auth(bouncer)
+  transition recordProofOfLife(
+    vaultId: VaultId,
+    userStableId: UserStableId
+  ): Bytes<32> {
+    this.assertBouncer();
+    
+    // Verify vault exists and belongs to user
+    let userVaults = this.vaults.get(userStableId);
+    assert(userVaults != null && userVaults.has(vaultId), "Vault not found");
+    
+    // Update POL timestamp
+    let now = witness(currentTime());
+    this.proofOfLifeTimestamps.set(vaultId, now);
+    
+    // Return commitment (doesn't reveal timestamp)
+    return hash(vaultId, "pol", now);
+  }
+  
+  /**
+   * Generate ZK proof of whether proof-of-life has expired
+   * without revealing exact timestamps.
+   * 
+   * @param vaultId - Vault identifier
+   * @param lockupPeriodSeconds - Lockup period in seconds
+   * @returns Proof of expiration status
+   */
+  circuit proveProofOfLifeExpired(
+    vaultId: VaultId,
+    lockupPeriodSeconds: Field
+  ): { expired: Boolean, proof: Bytes<32> } {
+    let lastPol = this.proofOfLifeTimestamps.get(vaultId);
+    assert(lastPol != null, "No POL recorded for vault");
+    
+    let now = witness(currentTime());
+    let expirationTime = lastPol + lockupPeriodSeconds;
+    let expired = now >= expirationTime;
+    
+    // Generate proof without revealing exact timestamps
+    let proof = hash(vaultId, expired ? 1 : 0, lockupPeriodSeconds);
+    
+    return {
+      expired: expired,
+      proof: proof
+    };
+  }
+  
+  // ============================================
+  // NULLIFIER MANAGEMENT
+  // ============================================
+  
+  /**
+   * Mark a nullifier as used (prevents proof replay)
+   */
+  @auth(bouncer)
+  transition consumeNullifier(nullifier: Bytes<32>): Boolean {
+    this.assertBouncer();
+    
+    if (this.usedNullifiers.has(nullifier)) {
+      return false;
+    }
+    
+    this.usedNullifiers.add(nullifier);
+    return true;
+  }
+  
+  /**
+   * Check if nullifier has been used
+   */
+  circuit isNullifierUsed(nullifier: Bytes<32>): Boolean {
+    return this.usedNullifiers.has(nullifier);
+  }
+  
+  // ============================================
+  // QUERY METHODS
+  // ============================================
+  
+  /**
+   * Get list of vault IDs for a user
+   */
+  @auth(bouncer)
+  transition getUserVaultIds(userStableId: UserStableId): Array<VaultId> {
+    this.assertBouncer();
+    
+    let vaultIds = this.userVaultIndex.get(userStableId);
+    return vaultIds ?? [];
+  }
+  
+  /**
+   * Get vault metadata (beneficiary count, timestamps, active status)
+   */
+  @auth(bouncer) 
+  transition getVaultMetadata(vaultId: VaultId): VaultMetadata? {
+    this.assertBouncer();
+    return this.vaultMetadata.get(vaultId);
+  }
+}
+

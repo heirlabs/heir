@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "uae",
+  "displayName": "United Arab Emirates",
+  "legalSystem": "Mixed (Sharia + Civil Law for Non-Muslims)",
+  "intestacyRules": {
+    "muslim": "Fara'id (Personal Status Law).",
+    "nonMuslim": "Civil Family Law (Abu Dhabi/Dubai): Spouse 50%, Children 50% (Gender Neutral)."
+  },
+  "legitime": {
+    "muslim": "1/3 Wasiyyah limit.",
+    "nonMuslim": "Testamentary Freedom allowed if Will is registered."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

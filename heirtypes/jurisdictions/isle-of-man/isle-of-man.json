@@ -1,0 +1,17 @@
+{
+  "jurisdiction": "isle-of-man",
+  "displayName": "Isle of Man",
+  "legalSystem": "Common Law (Manx Law)",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse gets chattels + £250,000 + 1/2 residue. Children 1/2.",
+    "spouseOnly": "100%."
+  },
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Generally free."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}
+

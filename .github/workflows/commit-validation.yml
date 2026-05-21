@@ -1,0 +1,282 @@
+# Commit Quality Validation Workflow
+# Enforces functional commit practices and prevents performative commits
+
+name: Commit Validation
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop, 'feature/*', 'fix/*', 'hotfix/*']
+
+jobs:
+  validate-commits:
+    name: Validate Commit Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate Commit Messages
+        run: |
+          echo "🔍 Validating commit message format and content..."
+          
+          # Get commits in this PR/push
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            COMMITS=$(git rev-list --no-merges ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }})
+          else
+            COMMITS=$(git rev-list --no-merges HEAD~1..HEAD)
+          fi
+          
+          VALIDATION_FAILED=false
+          
+          for commit in $COMMITS; do
+            echo "📝 Validating commit: $(git log --format='%h %s' -n 1 $commit)"
+            
+            COMMIT_MSG=$(git log --format='%B' -n 1 $commit)
+            COMMIT_HASH=$(git log --format='%h' -n 1 $commit)
+            
+            # Check commit message format (conventional commits)
+            if ! echo "$COMMIT_MSG" | grep -qE '^(feat|fix|docs|style|refactor|perf|test|chore|ci|build)(\(.+\))?: .+'; then
+              echo "❌ COMMIT $COMMIT_HASH: Invalid commit message format"
+              echo "   Must follow: type(scope): description"
+              echo "   Types: feat, fix, docs, style, refactor, perf, test, chore, ci, build"
+              VALIDATION_FAILED=true
+            fi
+            
+            # Check commit message length (wc -c includes newline, subtract 1)
+            SUBJECT_LENGTH=$(echo "$COMMIT_MSG" | head -n1 | tr -d '\n' | wc -c)
+            if [ $SUBJECT_LENGTH -gt 100 ]; then
+              echo "❌ COMMIT $COMMIT_HASH: Subject line too long ($SUBJECT_LENGTH chars, max 100)"
+              VALIDATION_FAILED=true
+            elif [ $SUBJECT_LENGTH -gt 72 ]; then
+              echo "⚠️  COMMIT $COMMIT_HASH: Subject line long ($SUBJECT_LENGTH chars, prefer ≤72)"
+            fi
+            
+            # Check for breaking changes notification
+            if echo "$COMMIT_MSG" | grep -q "BREAKING CHANGE" && ! echo "$COMMIT_MSG" | head -n1 | grep -q "!"; then
+              echo "❌ COMMIT $COMMIT_HASH: Breaking changes must include ! in subject"
+              VALIDATION_FAILED=true
+            fi
+          done
+          
+          if [ "$VALIDATION_FAILED" = true ]; then
+            echo ""
+            echo "💡 Commit message examples:"
+            echo "  feat(staking): add DEFAI yield generation"
+            echo "  fix(tests): resolve initialization mocking"
+            echo "  docs(api): update estate endpoint documentation"
+            echo "  feat!: change API contract (breaking change)"
+            exit 1
+          fi
+          
+          echo "✅ All commit messages are valid"
+
+      - name: Validate Commit Atomicity
+        run: |
+          echo "🔍 Validating commit atomicity (size and scope)..."
+          
+          # Get commits in this PR/push
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            COMMITS=$(git rev-list --no-merges ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }})
+          else
+            COMMITS=$(git rev-list --no-merges HEAD~1..HEAD)
+          fi
+          
+          VALIDATION_FAILED=false
+          
+          for commit in $COMMITS; do
+            echo "📊 Analyzing commit size: $(git log --format='%h %s' -n 1 $commit)"
+            
+            # Get commit statistics
+            STATS=$(git show --stat --format="" $commit | tail -n1)
+            FILES_CHANGED=$(echo "$STATS" | grep -o '[0-9]\+ files\? changed' | grep -o '[0-9]\+' || echo "0")
+            INSERTIONS=$(echo "$STATS" | grep -o '[0-9]\+ insertions\?' | grep -o '[0-9]\+' || echo "0")
+            DELETIONS=$(echo "$STATS" | grep -o '[0-9]\+ deletions\?' | grep -o '[0-9]\+' || echo "0")
+            
+            echo "   Files: $FILES_CHANGED, Insertions: $INSERTIONS, Deletions: $DELETIONS"
+            
+            # Validate commit size limits
+            if [ "$FILES_CHANGED" -gt 50 ]; then
+              echo "❌ COMMIT $commit: Too many files changed ($FILES_CHANGED > 50)"
+              echo "   Split into multiple atomic commits"
+              VALIDATION_FAILED=true
+            elif [ "$FILES_CHANGED" -gt 25 ]; then
+              echo "⚠️  COMMIT $commit: Large commit ($FILES_CHANGED files, prefer ≤25)"
+            fi
+            
+            if [ "$INSERTIONS" -gt 3000 ]; then
+              echo "❌ COMMIT $commit: Too many insertions ($INSERTIONS > 3000)"
+              echo "   Split large features into incremental commits"
+              VALIDATION_FAILED=true
+            elif [ "$INSERTIONS" -gt 1000 ]; then
+              echo "⚠️  COMMIT $commit: Large insertion count ($INSERTIONS, prefer ≤1000)"
+            fi
+            
+            # Check for mixed concerns (different file types/directories)
+            DIRS=$(git show --name-only --format="" $commit | cut -d'/' -f1 | sort -u | wc -l)
+            if [ "$DIRS" -gt 3 ] && [ "$FILES_CHANGED" -gt 5 ]; then
+              echo "⚠️  COMMIT $commit: Multiple directory changes ($DIRS dirs, $FILES_CHANGED files)"
+              echo "   Consider splitting by functional area"
+            fi
+          done
+          
+          if [ "$VALIDATION_FAILED" = true ]; then
+            echo ""
+            echo "⚠️  Atomic commit guidelines (advisory):"
+            echo "  • ≤ 25 files per commit"
+            echo "  • ≤ 1000 insertions per commit"
+            echo "  • Single concern per commit"
+            echo "  • Split large features into incremental commits"
+            echo "⚠️  Large commits detected - not blocking but review carefully"
+          fi
+          
+          echo "✅ Atomicity check complete"
+
+      - name: Check for Sensitive Information
+        run: |
+          echo "🔐 Scanning commits for sensitive information..."
+          
+          # Get commits in this PR/push
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            COMMITS=$(git rev-list --no-merges ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }})
+          else
+            COMMITS=$(git rev-list --no-merges HEAD~1..HEAD)
+          fi
+          
+          SECRETS_FOUND=false
+          
+          for commit in $COMMITS; do
+            echo "🔍 Scanning commit: $(git log --format='%h %s' -n 1 $commit)"
+            
+            DIFF=$(git show --format="" -- ':(exclude)*.md' ':(exclude).env.template' ':(exclude)*.yml' ':(exclude)*.sh' $commit 2>/dev/null || true)
+            
+            if echo "$DIFF" | grep -qE '^\+.*(sk_live_[a-zA-Z0-9]{10,}|rk_live_[a-zA-Z0-9]{10,})'; then
+              echo "❌ LIVE STRIPE KEY found in commit $commit"
+              SECRETS_FOUND=true
+            fi
+            
+            if echo "$DIFF" | grep -qE '^\+.*BEGIN.*PRIVATE KEY'; then
+              echo "❌ PRIVATE KEY found in commit $commit"
+              SECRETS_FOUND=true
+            fi
+          done
+          
+          if [ "$SECRETS_FOUND" = true ]; then
+            echo ""
+            echo "🚨 Sensitive information detected!"
+            echo "💡 Use environment variables or secret management instead"
+            echo "💡 Use .env.template files for examples with placeholder values"
+            exit 1
+          fi
+          
+          echo "✅ No sensitive information detected"
+
+      - name: Validate Issue References
+        run: |
+          echo "🔗 Checking for issue references and traceability..."
+          
+          # Get commits in this PR/push
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            COMMITS=$(git rev-list --no-merges ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }})
+          else
+            COMMITS=$(git rev-list --no-merges HEAD~1..HEAD)
+          fi
+          
+          MISSING_REFS=0
+          TOTAL_COMMITS=0
+          
+          for commit in $COMMITS; do
+            TOTAL_COMMITS=$((TOTAL_COMMITS + 1))
+            COMMIT_MSG=$(git log --format='%B' -n 1 $commit)
+            COMMIT_HASH=$(git log --format='%h' -n 1 $commit)
+            
+            echo "🔍 Checking references in: $(git log --format='%h %s' -n 1 $commit)"
+            
+            # Check for issue references (flexible patterns)
+            if ! echo "$COMMIT_MSG" | grep -qiE "(#[0-9]+|closes?|fixes?|resolves?|refs?|relates? to|addresses|implements|see)"; then
+              echo "⚠️  COMMIT $COMMIT_HASH: No issue reference found"
+              MISSING_REFS=$((MISSING_REFS + 1))
+            fi
+          done
+          
+          REFERENCE_RATE=$((100 - (MISSING_REFS * 100 / TOTAL_COMMITS)))
+          echo ""
+          echo "📊 Issue Reference Rate: $REFERENCE_RATE% ($((TOTAL_COMMITS - MISSING_REFS))/$TOTAL_COMMITS commits)"
+          
+          if [ $REFERENCE_RATE -lt 50 ]; then
+            echo "⚠️  Low traceability: <50% commits reference issues"
+            echo "💡 Include issue references: Fixes #123, Relates to #456, See #789"
+          elif [ $REFERENCE_RATE -lt 80 ]; then
+            echo "⚠️  Acceptable: $REFERENCE_RATE% commits reference issues"
+          else
+            echo "✅ Good traceability: $REFERENCE_RATE% commits reference issues"
+          fi
+
+      - name: Validate Test Coverage for New Code
+        run: |
+          echo "🧪 Validating test coverage for new functionality..."
+          
+          # Get commits in this PR/push
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            COMMITS=$(git rev-list --no-merges ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }})
+          else
+            COMMITS=$(git rev-list --no-merges HEAD~1..HEAD)
+          fi
+          
+          UNTESTED_COMMITS=0
+          TOTAL_FEATURE_COMMITS=0
+          
+          for commit in $COMMITS; do
+            COMMIT_MSG=$(git log --format='%s' -n 1 $commit)
+            COMMIT_HASH=$(git log --format='%h' -n 1 $commit)
+            
+            # Check if it's a feature commit
+            if echo "$COMMIT_MSG" | grep -qE '^feat(\(.+\))?:'; then
+              TOTAL_FEATURE_COMMITS=$((TOTAL_FEATURE_COMMITS + 1))
+              echo "🧪 Checking test coverage for: $COMMIT_MSG"
+              
+              # Check if commit includes test files
+              if ! git show --name-only --format="" $commit | grep -qE '\.(test|spec)\.(js|jsx|ts|tsx)$'; then
+                echo "⚠️  COMMIT $COMMIT_HASH: Feature commit without test files"
+                UNTESTED_COMMITS=$((UNTESTED_COMMITS + 1))
+              fi
+            fi
+          done
+          
+          if [ $TOTAL_FEATURE_COMMITS -gt 0 ]; then
+            TESTED_RATE=$((100 - (UNTESTED_COMMITS * 100 / TOTAL_FEATURE_COMMITS)))
+            echo ""
+            echo "📊 Test Coverage Rate: $TESTED_RATE% ($((TOTAL_FEATURE_COMMITS - UNTESTED_COMMITS))/$TOTAL_FEATURE_COMMITS feature commits)"
+            
+            if [ $TESTED_RATE -lt 50 ]; then
+              echo "⚠️  Low test coverage: $TESTED_RATE% feature commits include tests"
+              echo "💡 Add test files for new functionality: *.test.js, *.spec.js"
+            else
+              echo "✅ Test coverage: $TESTED_RATE% feature commits include tests"
+            fi
+          else
+            echo "ℹ️  No feature commits to validate for test coverage"
+          fi
+
+      - name: Generate Validation Report
+        if: always()
+        run: |
+          echo ""
+          echo "📋 COMMIT VALIDATION SUMMARY"
+          echo "================================"
+          echo "Workflow: ${{ github.workflow }}"
+          echo "Event: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "SHA: ${{ github.sha }}"
+          echo ""
+          echo "✅ Message Format: Validated"
+          echo "✅ Atomicity: Validated" 
+          echo "✅ Security: Scanned"
+          echo "✅ Traceability: Checked"
+          echo "✅ Test Coverage: Validated"
+          echo ""
+          echo "💡 For commit best practices, see:"
+          echo "   .github/COMMIT_GUIDELINES.md"

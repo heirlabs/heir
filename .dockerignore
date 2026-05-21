@@ -1,0 +1,83 @@
+# Mirrors .railwayignore for the docker build context. Keep this in sync.
+
+# Large directories that are not part of the production image.
+morbid_ai/
+accounting/
+legal-training/
+heir-seo-next/
+contracts/
+ios/
+android/
+chrome-extension/
+bugs/
+issues/
+agentic_lib/
+eliza-service/
+integrations-service/
+chain-compiler/
+credential-verifier/
+heir-mcp/
+heir-seo-mcp/
+heir-skill/
+test-suite/
+shroud-progress-gist/
+
+# business-docs/ contains markdown imported by src/pages/{Whitepaper,DataRoom}.jsx
+# via `?raw`, so the markdown files MUST be in the build context. Only exclude
+# the heavy binary artifacts that the bundle never references.
+business-docs/*.pdf
+business-docs/*.png
+business-docs/*.jpg
+business-docs/*.jpeg
+business-docs/SAFE2
+
+# Build artifacts and dependency caches — re-created inside the image.
+node_modules/
+server/node_modules/
+**/node_modules/
+dist/
+build/
+dev-dist/
+coverage/
+.audit/
+.mongodb-binaries/
+
+# VCS, editor, AI tooling state.
+.git/
+.gitignore
+.gitmodules
+.vscode/
+.idea/
+.cursor/
+.cursorrules
+.claude/
+.githooks/
+
+# Logs and dotfiles that don't belong in an image.
+*.log
+*.tsbuildinfo
+
+# Environment files — secrets must come from Railway at runtime, never from
+# the build context.
+.env
+.env.*
+!.env.example
+!.env.example.telegram
+!.env.production.template
+!.env.template
+secrets/
+*.pem
+*.key
+
+# Large ML artifacts.
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.h5
+*.gguf
+
+# OS noise.
+.DS_Store
+Thumbs.db

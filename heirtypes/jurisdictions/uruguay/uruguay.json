@@ -1,0 +1,14 @@
+{
+  "jurisdiction": "uruguay",
+  "displayName": "Uruguay",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Forced Heirship",
+    "rates": {
+      "children": "If 1 child: 50%. If 2 children: 2/3. If 3+ children: 3/4."
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Abolished (Impuesto a las Herencias repealed)."
+  }
+}

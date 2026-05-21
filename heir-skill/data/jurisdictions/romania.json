@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "romania",
+  "displayName": "Romania",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Reserve Successorală",
+    "rate": "1/2 of the statutory intestate share for reserved heirs (Descendants, Spouse, Ascendants)."
+  },
+  "taxation": {
+    "inheritanceTax": "0% if procedure completed within 2 years of death. 1% if later."
+  }
+}

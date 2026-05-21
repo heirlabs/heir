@@ -1,0 +1,17 @@
+{
+  "jurisdiction": "jersey",
+  "displayName": "Jersey",
+  "legalSystem": "Mixed (Norman Customary Law + English Law)",
+  "intestacyRules": {
+    "spouseAndChildren": "Spouse gets personal chattels + £30,000 + 1/2 of remainder. Children get 1/2.",
+    "spouseOnly": "100%."
+  },
+  "legitime": {
+    "description": "Légitime (Restricted)",
+    "rule": "Historically strict. Now, for movable estate, there is testamentary freedom, subject to spouse's right to claim 'dower' or 'viduity' (life interest in 1/3)."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}
+

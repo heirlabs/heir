@@ -1,0 +1,35 @@
+{
+  "jurisdiction": "argentina",
+  "displayName": "Argentina",
+  "legalSystem": "Civil Law (Civil and Commercial Code)",
+  "probateSystem": {
+    "court": "Civil Court",
+    "jurisdiction": "Last domicile",
+    "administration": "Succession process required (Sucesión)"
+  },
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "communityProperty": "Spouse takes their 50% share as owner. Children divide the deceased's 50%.",
+      "separateProperty": "Spouse inherits equal share as a child."
+    },
+    "spouseOnly": "Inherits 100% (if no parents)",
+    "childrenOnly": "Inherit 100%"
+  },
+  "legitime": {
+    "description": "Forced Heirship (Porción Legítima)",
+    "rates": {
+      "children": "2/3 of the estate",
+      "spouse": "1/2 of the estate (if no children)",
+      "parents": "1/2 of the estate (if no children)"
+    }
+  },
+  "willRequirements": {
+    "types": {
+      "holographic": "Handwritten, signed, dated",
+      "public": "Notarial deed with 2 witnesses"
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Generally None (except Province of Buenos Aires Gratuitous Transfer Tax ~4-22%)"
+  }
+}

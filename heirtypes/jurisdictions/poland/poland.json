@@ -1,0 +1,24 @@
+{
+  "jurisdiction": "poland",
+  "displayName": "Poland",
+  "legalSystem": "Civil Law (Civil Code)",
+  "intestacyRules": {
+    "spouseAndChildren": {
+      "shares": "Spouse and Children inherit in equal parts.",
+      "minSpouseShare": "Spouse's share cannot be less than 1/4."
+    },
+    "spouseAndParents": "Spouse 1/2, Parents 1/2 (split equally). If no children.",
+    "spouseOnly": "100% (if no other statutory heirs exist)"
+  },
+  "legitime": {
+    "description": "Reserved Share (Zachowek)",
+    "claim": "Monetary claim (not in-kind assets) against the heir.",
+    "rates": {
+      "standard": "1/2 of the statutory intestate share.",
+      "vulnerable": "2/3 of the statutory intestate share (if minor or permanently disabled)."
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Exempt for immediate family (Group I) if reported within 6 months. Otherwise progressive rates apply."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "sweden",
+  "displayName": "Sweden",
+  "legalSystem": "Civil Law",
+  "intestacyRules": {
+    "spouseOnly": "Spouse inherits everything. Children inherit only after spouse dies (Deferred Inheritance).",
+    "sarkullbarn": "Children from a prior relationship can claim their share immediately."
+  },
+  "legitime": {
+    "description": "Laglott",
+    "rate": "1/2 of the statutory share for children."
+  },
+  "taxation": {
+    "inheritanceTax": "Abolished in 2004."
+  }
+}

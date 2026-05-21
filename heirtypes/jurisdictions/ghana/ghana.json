@@ -1,0 +1,19 @@
+{
+  "jurisdiction": "ghana",
+  "displayName": "Ghana",
+  "legalSystem": "Mixed (PNDC Law 111 + Customary)",
+  "intestacyRules": {
+    "pndcLaw111": {
+      "spouseAndChildren": "3/16 to Spouse, 9/16 to Children (Total 75%).",
+      "parents": "1/8 (12.5%).",
+      "customaryFamily": "1/8 (12.5%)."
+    }
+  },
+  "legitime": {
+    "description": "Testamentary Freedom",
+    "rule": "Generally free to will assets."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

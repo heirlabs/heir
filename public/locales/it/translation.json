@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Caricamento...",
+    "error": "Si è verificato un errore",
+    "getStarted": "Inizia",
+    "learnMore": "Scopri di più",
+    "features": "Caratteristiche",
+    "pricing": "Prezzi",
+    "whyHeir": "Perché Heir?",
+    "secureLegacy": "Proteggi il tuo patrimonio"
+  },
+  "landing": {
+    "heroTitle": "Eredità Digitale Sicura",
+    "heroSubtitle": "Proteggi il tuo patrimonio digitale oggi.",
+    "cta": "Crea il tuo testamento",
+    "comparison": "Confronta con gli altri",
+    "setupTime": "Configurazione in 5 minuti",
+    "priceLabel": "Prezzo",
+    "timeLabel": "Tempo di configurazione",
+    "cryptoLabel": "Nativo Crypto",
+    "fastSecure": "Veloce e Sicuro",
+    "fastSecureDesc": "Configura l'intero piano di eredità digitale in pochi minuti, non giorni. Pienamente conforme alle normative sugli asset digitali in {{country}}.",
+    "familyFirst": "La Famiglia Prima",
+    "familyFirstDesc": "Strumenti di collaborazione per garantire che la tua famiglia sia informata e protetta, ovunque si trovi.",
+    "cryptoNative": "Nativo Crypto",
+    "cryptoNativeDesc": "Costruito per l'era digitale. Comprendiamo wallet, chiavi e token.",
+    "inCountry": "in {{country}}",
+    "whyHeir": "Perché Heir in {{country}}?",
+    "feature": "Funzionalità",
+    "traditional": "Tradizionale",
+    "readyLegacy": "Pronto a proteggere il tuo patrimonio?"
+  },
+  "seo": {
+    "defaultTitle": "Heir | Eredità Digitale e Pianificazione Patrimoniale",
+    "defaultDescription": "Proteggi i tuoi asset digitali, criptovalute e patrimonio con Heir. La piattaforma di eredità basata su smart contract."
+  }
+}
+

@@ -1,0 +1,89 @@
+# Morbi AI training data (separate repo)
+morbid_ai/
+accounting/
+legal-training/
+
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Build outputs
+dist/
+build/
+*.log
+
+# Local secrets
+secrets/
+*.pem
+*.key
+
+# Environment variables (only .env.example is committed)
+.env
+.env.*
+!.env.example
+!.env.*.example
+.env.local
+.env.*.local
+scripts/railway-watch.local.env
+.env.railway
+server/.env.railway
+railway-env/
+
+# Internal agent / worktree artifacts
+.claude/worktrees/
+heir-mcp/.cursor/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+.vercel
+
+# AI-generated documentation (not for public tree)
+ai-docs/
+*.ai.md
+*PROMPT*.md
+*fix_plan*.md
+*IMPLEMENTATION*.md
+*PERFORMANCE*.md
+SEOMaster.md
+my-requirements.md
+SPECIFICATION*.md
+
+# AI Model Weights and Training Artifacts
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.h5
+*.gguf
+training_args.bin
+adapter_model.bin
+adapter_config.json
+
+# Internal business (never commit)
+business-docs/
+investorletter.md
+
+# Proprietary bundles
+heir-skill.zip
+heir-skill-v2.zip
+heir-estate-planning.zip
+logto-ui.zip
+logto-ui-fixed.zip
+
+# Vendored agent runtime (use heirlabs/heir-eliza separately)
+eliza-service/

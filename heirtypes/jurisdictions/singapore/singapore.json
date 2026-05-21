@@ -1,0 +1,20 @@
+{
+  "jurisdiction": "singapore",
+  "displayName": "Singapore",
+  "legalSystem": "Common Law (with Muslim Law Act)",
+  "intestacyRules": {
+    "nonMuslim": {
+      "source": "Intestate Succession Act",
+      "spouseAndChildren": "Spouse 50%, Children 50%",
+      "spouseOnly": "100%"
+    },
+    "muslim": "Administration of Muslim Law Act (AMLA) - Fara'id"
+  },
+  "legitime": {
+    "nonMuslim": "Testamentary Freedom (subject to Inheritance Family Provision Act)",
+    "muslim": "Strict Fara'id"
+  },
+  "taxation": {
+    "estateDuty": "Abolished in 2008."
+  }
+}

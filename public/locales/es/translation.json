@@ -1,0 +1,33 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ocurrió un error",
+    "getStarted": "Comenzar",
+    "learnMore": "Aprender más",
+    "features": "Características",
+    "pricing": "Precios",
+    "whyHeir": "¿Por qué Heir?",
+    "secureLegacy": "Asegure su Legado"
+  },
+  "landing": {
+    "heroTitle": "Herencia Digital Segura",
+    "heroSubtitle": "Proteja su legado digital hoy.",
+    "cta": "Crear Testamento",
+    "comparison": "Comparar vs Otros",
+    "setupTime": "Configuración en 5 min",
+    "priceLabel": "Precio",
+    "timeLabel": "Tiempo de Configuración",
+    "cryptoLabel": "Nativo de Cripto",
+    "fastSecure": "Rápido y Seguro",
+    "fastSecureDesc": "Configure todo su plan de legado digital en minutos, no días.",
+    "familyFirst": "La Familia Primero",
+    "familyFirstDesc": "Herramientas de colaboración para asegurar que su familia esté informada y protegida.",
+    "cryptoNative": "Nativo de Cripto",
+    "cryptoNativeDesc": "Construido para la era digital. Entendemos monederos, claves y tokens."
+  },
+  "seo": {
+    "defaultTitle": "Heir | Herencia Digital y Planificación Patrimonial",
+    "defaultDescription": "Asegure sus activos digitales, criptomonedas y legado con Heir. La plataforma de herencia basada en contratos inteligentes."
+  }
+}
+

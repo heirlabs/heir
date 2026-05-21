@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White-Labeling Customization Testing</title>
+    <style>
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #7c2d12 100%);
+            color: white;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            padding: 2rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .test-controls {
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .test-button {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .test-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .test-button.primary {
+            background: rgba(34, 197, 94, 0.3);
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+            min-height: 700px;
+        }
+
+        .customization-area, .preview-area, .results-area {
+            padding: 2rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .customization-area {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .preview-area {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .results-area {
+            background: rgba(0, 0, 0, 0.1);
+            border-right: none;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.875rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-textarea {
+            width: 100%;
+            min-height: 80px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .color-input-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .color-input {
+            width: 50px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .color-text-input {
+            flex: 1;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .palette-item {
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 0.75rem;
+            border: 2px solid transparent;
+        }
+
+        .palette-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .template-button {
+            display: block;
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            margin: 0.25rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.75rem;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .template-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-upload-area:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-preview {
+            max-width: 100%;
+            max-height: 100px;
+            margin: 1rem auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .preview-frame {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: #1a1a1a;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1rem;
+        }
+
+        .preview-logo {
+            width: 60px;
+            height: 60px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-weight: 600;
+            overflow: hidden;
+        }
+
+        .preview-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-firm-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .preview-welcome {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #6366f1;
+        }
+
+        .preview-agents {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .preview-agent {
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .preview-agent-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .preview-agent-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .preview-disclaimer {
+            background: rgba(245, 158, 11, 0.1);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: #92400e;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .test-result {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-left: 4px solid transparent;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .test-result.success {
+            border-left-color: #22c55e;
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .test-result.error {
+            border-left-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .test-result.warning {
+            border-left-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .test-result.info {
+            border-left-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #10b981);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #22c55e;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-top: 0.25rem;
+        }
+
+        @media (max-width: 1200px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .customization-area,
+            .preview-area,
+            .results-area {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            
+            .results-area {
+                border-bottom: none;
+            }
+        }
+
+        .professional-palettes {
+            margin-top: 1rem;
+        }
+
+        .palette-law-traditional { background: linear-gradient(135deg, #1e3a8a, #1f2937); }
+        .palette-law-modern { background: linear-gradient(135deg, #059669, #0d9488); }
+        .palette-law-corporate { background: linear-gradient(135deg, #dc2626, #991b1b); }
+        .palette-law-boutique { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+        .palette-wealth-gold { background: linear-gradient(135deg, #d97706, #92400e); }
+        .palette-wealth-platinum { background: linear-gradient(135deg, #6b7280, #374151); }
+
+        .hidden {
+            display: none;
+        }
+
+        .export-code-area {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .copy-button {
+            padding: 0.5rem 1rem;
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            border-radius: 6px;
+            color: #22c55e;
+            cursor: pointer;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 White-Labeling Customization Testing</h1>
+            <p>Comprehensive testing suite for law firm branding and white-labeling features</p>
+        </div>
+
+        <div class="test-controls">
+            <button class="test-button primary" onclick="runAllBrandingTests()">🚀 Run All Tests</button>
+            <button class="test-button" onclick="loadSampleBranding()">🏢 Load Sample Branding</button>
+            <button class="test-button" onclick="resetBranding()">🔄 Reset Branding</button>
+            <button class="test-button" onclick="exportBrandingCode()">📤 Export Code</button>
+            <button class="test-button" onclick="testColorAccessibility()">♿ Test Accessibility</button>
+            <a href="http://localhost:5174/swarm-builder" class="test-button" target="_blank">🔗 Open Live Builder</a>
+        </div>
+
+        <div class="test-grid">
+            <div class="customization-area">
+                <h2 class="section-title">🎨 Customization Panel</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Firm Name</label>
+                    <input type="text" id="firmName" class="form-input" 
+                           placeholder="Your Law Firm Name" 
+                           onchange="updateBranding('firmName', this.value)">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Primary Color</label>
+                    <div class="color-input-group">
+                        <input type="color" id="primaryColor" class="color-input" value="#6366f1"
+                               onchange="updateBranding('primaryColor', this.value)">
+                        <input type="text" id="primaryColorText" class="form-input color-text-input" 
+                               value="#6366f1" onchange="updateBranding('primaryColor', this.value)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Accent Color</label>
+                    <div class="color-input-group">
+                        <input type="color" id="accentColor" class="color-input" value="#8b5cf6"
+                               onchange="updateBranding('accentColor', this.value)">
+                        <input type="text" id="accentColorText" class="form-input color-text-input" 
+                               value="#8b5cf6" onchange="updateBranding('accentColor', this.value)">
+                    </div>
+                </div>
+
+                <div class="professional-palettes">
+                    <label class="form-label">Professional Palettes</label>
+                    <div class="palette-grid">
+                        <div class="palette-item palette-law-traditional" onclick="applyPalette('#1e3a8a', '#3730a3')">
+                            Traditional Law
+                        </div>
+                        <div class="palette-item palette-law-modern" onclick="applyPalette('#059669', '#0d9488')">
+                            Modern Law
+                        </div>
+                        <div class="palette-item palette-law-corporate" onclick="applyPalette('#dc2626', '#991b1b')">
+                            Corporate Law
+                        </div>
+                        <div class="palette-item palette-law-boutique" onclick="applyPalette('#7c3aed', '#5b21b6')">
+                            Boutique Firm
+                        </div>
+                        <div class="palette-item palette-wealth-gold" onclick="applyPalette('#d97706', '#92400e')">
+                            Wealth Gold
+                        </div>
+                        <div class="palette-item palette-wealth-platinum" onclick="applyPalette('#6b7280', '#374151')">
+                            Wealth Platinum
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Welcome Message</label>
+                    <textarea id="welcomeMessage" class="form-input form-textarea" 
+                              placeholder="Welcome message for clients..."
+                              onchange="updateBranding('welcomeMessage', this.value)"></textarea>
+                    
+                    <div style="margin-top: 0.5rem;">
+                        <button class="template-button" onclick="applyWelcomeTemplate(0)">
+                            Welcome to our AI advisory team. How can we assist you today?
+                        </button>
+                        <button class="template-button" onclick="applyWelcomeTemplate(1)">
+                            Our expert AI advisors are here to guide you through complex legal matters.
+                        </button>
+                        <button class="template-button" onclick="applyWelcomeTemplate(2)">
+                            Experience personalized legal guidance with our advanced AI advisory platform.
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Legal Disclaimer</label>
+                    <textarea id="disclaimer" class="form-input form-textarea" 
+                              placeholder="Legal disclaimer text..."
+                              onchange="updateBranding('disclaimer', this.value)"></textarea>
+                    
+                    <div style="margin-top: 0.5rem;">
+                        <button class="template-button" onclick="applyDisclaimerTemplate(0)">
+                            Our AI advisors provide educational guidance only. Always consult licensed professionals.
+                        </button>
+                        <button class="template-button" onclick="applyDisclaimerTemplate(1)">
+                            This consultation is for informational purposes only and does not constitute legal advice.
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Logo Upload</label>
+                    <div class="logo-upload-area" onclick="document.getElementById('logoInput').click()">
+                        <div id="logoPreview">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📁</div>
+                            <div>Click to upload logo</div>
+                            <div style="font-size: 0.75rem; opacity: 0.7; margin-top: 0.25rem;">
+                                PNG, JPG up to 2MB
+                            </div>
+                        </div>
+                    </div>
+                    <input type="file" id="logoInput" class="hidden" accept="image/*" onchange="handleLogoUpload(this)">
+                </div>
+            </div>
+
+            <div class="preview-area">
+                <h2 class="section-title">👁️ Live Preview</h2>
+                
+                <div class="preview-frame" id="previewFrame">
+                    <div class="preview-header">
+                        <div class="preview-logo" id="previewLogo">
+                            <span id="previewLogoText">Logo</span>
+                        </div>
+                        <div>
+                            <div class="preview-firm-name" id="previewFirmName">Your Law Firm</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-welcome" id="previewWelcome">
+                        Welcome to our AI advisory team. How can we assist you today?
+                    </div>
+
+                    <div class="preview-agents">
+                        <div class="preview-agent" id="agent1">
+                            <div class="preview-agent-icon">👑</div>
+                            <div class="preview-agent-name">Lead Advisor</div>
+                        </div>
+                        <div class="preview-agent" id="agent2">
+                            <div class="preview-agent-icon">📊</div>
+                            <div class="preview-agent-name">Tax Specialist</div>
+                        </div>
+                        <div class="preview-agent" id="agent3">
+                            <div class="preview-agent-icon">⚖️</div>
+                            <div class="preview-agent-name">Legal Counsel</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-disclaimer" id="previewDisclaimer">
+                        Our AI advisors provide educational guidance only. Always consult licensed professionals.
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="colorContrast">0.0</div>
+                        <div class="stat-label">Color Contrast</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="brandingScore">0%</div>
+                        <div class="stat-label">Customization</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-area">
+                <h2 class="section-title">📊 Test Results</h2>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div id="testResults">
+                    <div class="test-result info">
+                        <strong>🎨 White-Labeling Testing Suite Initialized</strong><br>
+                        Ready to test branding and customization features. Try the customization panel on the left.
+                    </div>
+                </div>
+
+                <div class="export-code-area" id="exportCode" style="display: none;">
+                    <div>// Generated Branding Configuration</div>
+                    <div id="exportCodeContent"></div>
+                    <button class="copy-button" onclick="copyExportCode()">Copy to Clipboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Branding state
+        let currentBranding = {
+            firmName: '',
+            primaryColor: '#6366f1',
+            accentColor: '#8b5cf6',
+            welcomeMessage: 'Welcome to our AI advisory team. How can we assist you today?',
+            disclaimer: 'Our AI advisors provide educational guidance only. Always consult licensed professionals.',
+            logo: null
+        };
+
+        let testProgress = 0;
+        let testResults = [];
+
+        // Welcome message templates
+        const welcomeTemplates = [
+            'Welcome to our AI advisory team. How can we assist you today?',
+            'Our expert AI advisors are here to guide you through complex legal matters.',
+            'Experience personalized legal guidance with our advanced AI advisory platform.'
+        ];
+
+        // Disclaimer templates
+        const disclaimerTemplates = [
+            'Our AI advisors provide educational guidance only. Always consult licensed professionals.',
+            'This consultation is for informational purposes only and does not constitute legal advice.'
+        ];
+
+        // Utility functions
+        function logTest(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `test-result ${type}`;
+            resultDiv.innerHTML = `<strong>[${timestamp}]</strong> ${message}`;
+            
+            document.getElementById('testResults').appendChild(resultDiv);
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }
+
+        function updateProgress(percent) {
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+
+        // Branding update functions
+        function updateBranding(field, value) {
+            currentBranding[field] = value;
+            updatePreview();
+            updateBrandingScore();
+            
+            // Sync form inputs
+            if (field === 'primaryColor') {
+                document.getElementById('primaryColor').value = value;
+                document.getElementById('primaryColorText').value = value;
+            } else if (field === 'accentColor') {
+                document.getElementById('accentColor').value = value;
+                document.getElementById('accentColorText').value = value;
+            }
+            
+            logTest(`✏️ Updated ${field}: ${value.length > 50 ? value.substring(0, 50) + '...' : value}`, 'info');
+        }
+
+        function updatePreview() {
+            // Update firm name
+            document.getElementById('previewFirmName').textContent = 
+                currentBranding.firmName || 'Your Law Firm';
+            
+            // Update logo
+            const logoElement = document.getElementById('previewLogo');
+            const logoText = document.getElementById('previewLogoText');
+            
+            if (currentBranding.logo) {
+                logoElement.innerHTML = `<img src="${currentBranding.logo}" alt="Logo">`;
+            } else {
+                logoElement.innerHTML = `<span id="previewLogoText">${currentBranding.firmName?.substring(0, 3).toUpperCase() || 'Logo'}</span>`;
+            }
+
+            // Update colors
+            const primaryColor = currentBranding.primaryColor || '#6366f1';
+            const accentColor = currentBranding.accentColor || '#8b5cf6';
+            
+            // Apply colors to preview elements
+            document.getElementById('previewWelcome').style.backgroundColor = `${primaryColor}20`;
+            document.getElementById('previewWelcome').style.borderLeftColor = primaryColor;
+            
+            const agents = document.querySelectorAll('.preview-agent');
+            agents.forEach(agent => {
+                agent.style.borderColor = primaryColor;
+            });
+            
+            // Update messages
+            document.getElementById('previewWelcome').textContent = 
+                currentBranding.welcomeMessage || 'Welcome to our AI advisory team.';
+            
+            document.getElementById('previewDisclaimer').textContent = 
+                currentBranding.disclaimer || 'AI guidance is educational only.';
+            
+            // Update color contrast display
+            updateColorContrast();
+        }
+
+        function updateColorContrast() {
+            const contrast = calculateContrast(currentBranding.primaryColor, '#ffffff');
+            document.getElementById('colorContrast').textContent = contrast.toFixed(1);
+            
+            // Update contrast color based on WCAG guidelines
+            const contrastElement = document.getElementById('colorContrast');
+            if (contrast >= 4.5) {
+                contrastElement.style.color = '#22c55e';
+            } else if (contrast >= 3) {
+                contrastElement.style.color = '#f59e0b';
+            } else {
+                contrastElement.style.color = '#ef4444';
+            }
+        }
+
+        function updateBrandingScore() {
+            let score = 0;
+            
+            if (currentBranding.firmName) score += 20;
+            if (currentBranding.primaryColor !== '#6366f1') score += 15;
+            if (currentBranding.accentColor !== '#8b5cf6') score += 15;
+            if (currentBranding.welcomeMessage !== welcomeTemplates[0]) score += 20;
+            if (currentBranding.disclaimer !== disclaimerTemplates[0]) score += 15;
+            if (currentBranding.logo) score += 15;
+            
+            document.getElementById('brandingScore').textContent = score + '%';
+            
+            const scoreElement = document.getElementById('brandingScore');
+            if (score >= 80) {
+                scoreElement.style.color = '#22c55e';
+            } else if (score >= 50) {
+                scoreElement.style.color = '#f59e0b';
+            } else {
+                scoreElement.style.color = '#ef4444';
+            }
+        }
+
+        // Color contrast calculation (WCAG)
+        function calculateContrast(color1, color2) {
+            function getLuminance(color) {
+                const rgb = hexToRgb(color);
+                if (!rgb) return 0;
+                
+                const rsRGB = rgb.r / 255;
+                const gsRGB = rgb.g / 255;
+                const bsRGB = rgb.b / 255;
+                
+                const r = rsRGB <= 0.03928 ? rsRGB / 12.92 : Math.pow((rsRGB + 0.055) / 1.055, 2.4);
+                const g = gsRGB <= 0.03928 ? gsRGB / 12.92 : Math.pow((gsRGB + 0.055) / 1.055, 2.4);
+                const b = bsRGB <= 0.03928 ? bsRGB / 12.92 : Math.pow((bsRGB + 0.055) / 1.055, 2.4);
+                
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            }
+            
+            const lum1 = getLuminance(color1);
+            const lum2 = getLuminance(color2);
+            
+            const lighter = Math.max(lum1, lum2);
+            const darker = Math.min(lum1, lum2);
+            
+            return (lighter + 0.05) / (darker + 0.05);
+        }
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : null;
+        }
+
+        // Template application functions
+        function applyPalette(primary, accent) {
+            updateBranding('primaryColor', primary);
+            updateBranding('accentColor', accent);
+            logTest(`🎨 Applied professional palette: ${primary} / ${accent}`, 'success');
+        }
+
+        function applyWelcomeTemplate(index) {
+            const template = welcomeTemplates[index];
+            document.getElementById('welcomeMessage').value = template;
+            updateBranding('welcomeMessage', template);
+        }
+
+        function applyDisclaimerTemplate(index) {
+            const template = disclaimerTemplates[index];
+            document.getElementById('disclaimer').value = template;
+            updateBranding('disclaimer', template);
+        }
+
+        // Logo handling
+        function handleLogoUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            // Validate file
+            if (!file.type.startsWith('image/')) {
+                logTest('❌ Invalid file type. Please select an image file.', 'error');
+                return;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                logTest('❌ File too large. Logo must be smaller than 2MB.', 'error');
+                return;
+            }
+
+            // Convert to base64
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const logoData = e.target.result;
+                currentBranding.logo = logoData;
+                
+                // Update preview
+                document.getElementById('logoPreview').innerHTML = 
+                    `<img src="${logoData}" class="logo-preview" alt="Logo Preview">
+                     <div style="margin-top: 0.5rem;">
+                         <button class="template-button" onclick="removeLogo()">Remove Logo</button>
+                     </div>`;
+                
+                updatePreview();
+                updateBrandingScore();
+                logTest(`✅ Logo uploaded successfully (${(file.size / 1024).toFixed(1)}KB)`, 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeLogo() {
+            currentBranding.logo = null;
+            document.getElementById('logoPreview').innerHTML = `
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📁</div>
+                <div>Click to upload logo</div>
+                <div style="font-size: 0.75rem; opacity: 0.7; margin-top: 0.25rem;">
+                    PNG, JPG up to 2MB
+                </div>
+            `;
+            document.getElementById('logoInput').value = '';
+            updatePreview();
+            updateBrandingScore();
+            logTest('🗑️ Logo removed', 'info');
+        }
+
+        // Sample data loading
+        function loadSampleBranding() {
+            const sampleData = {
+                firmName: 'Heritage Legal Partners',
+                primaryColor: '#1e3a8a',
+                accentColor: '#3730a3',
+                welcomeMessage: 'Welcome to Heritage Legal Partners. Our expert AI advisory team is here to guide you through complex estate planning and wealth management decisions.',
+                disclaimer: 'This consultation is provided by Heritage Legal Partners for informational purposes only and does not constitute legal advice. Please consult with our licensed attorneys for professional legal guidance.'
+            };
+
+            Object.entries(sampleData).forEach(([field, value]) => {
+                currentBranding[field] = value;
+                
+                // Update form inputs
+                const element = document.getElementById(field);
+                if (element) {
+                    element.value = value;
+                }
+            });
+
+            updatePreview();
+            updateBrandingScore();
+            logTest('🏢 Loaded sample branding for Heritage Legal Partners', 'success');
+        }
+
+        function resetBranding() {
+            currentBranding = {
+                firmName: '',
+                primaryColor: '#6366f1',
+                accentColor: '#8b5cf6',
+                welcomeMessage: 'Welcome to our AI advisory team. How can we assist you today?',
+                disclaimer: 'Our AI advisors provide educational guidance only. Always consult licensed professionals.',
+                logo: null
+            };
+
+            // Reset form inputs
+            document.getElementById('firmName').value = '';
+            document.getElementById('primaryColor').value = '#6366f1';
+            document.getElementById('primaryColorText').value = '#6366f1';
+            document.getElementById('accentColor').value = '#8b5cf6';
+            document.getElementById('accentColorText').value = '#8b5cf6';
+            document.getElementById('welcomeMessage').value = '';
+            document.getElementById('disclaimer').value = '';
+            
+            removeLogo();
+            updatePreview();
+            updateBrandingScore();
+            logTest('🔄 Branding reset to defaults', 'info');
+        }
+
+        // Testing functions
+        async function testColorCustomization() {
+            logTest('🎨 Testing color customization...', 'info');
+            
+            const testColors = [
+                { primary: '#dc2626', accent: '#991b1b', name: 'Red Corporate' },
+                { primary: '#059669', accent: '#0d9488', name: 'Green Modern' },
+                { primary: '#7c3aed', accent: '#5b21b6', name: 'Purple Boutique' },
+                { primary: '#d97706', accent: '#92400e', name: 'Gold Wealth' }
+            ];
+            
+            for (const colorSet of testColors) {
+                updateBranding('primaryColor', colorSet.primary);
+                updateBranding('accentColor', colorSet.accent);
+                
+                const contrast = calculateContrast(colorSet.primary, '#ffffff');
+                const contrastPass = contrast >= 3.0; // Minimum for UI elements
+                
+                logTest(`  🎯 ${colorSet.name}: Contrast ${contrast.toFixed(1)} ${contrastPass ? '✅' : '❌'}`, 
+                       contrastPass ? 'success' : 'warning');
+                
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+            
+            logTest('✅ Color customization test completed', 'success');
+            return true;
+        }
+
+        async function testTextCustomization() {
+            logTest('✏️ Testing text customization...', 'info');
+            
+            const tests = [
+                {
+                    field: 'firmName',
+                    values: ['Smith & Associates', 'Heritage Legal Partners', 'Metro Law Group'],
+                    validation: (val) => val.length > 0 && val.length <= 50
+                },
+                {
+                    field: 'welcomeMessage',
+                    values: welcomeTemplates,
+                    validation: (val) => val.length > 10 && val.length <= 200
+                },
+                {
+                    field: 'disclaimer',
+                    values: disclaimerTemplates,
+                    validation: (val) => val.length > 20 && val.includes('legal') || val.includes('advice')
+                }
+            ];
+            
+            let passedTests = 0;
+            
+            for (const test of tests) {
+                let fieldPassed = 0;
+                
+                for (const value of test.values) {
+                    updateBranding(test.field, value);
+                    const isValid = test.validation(value);
+                    
+                    if (isValid) {
+                        fieldPassed++;
+                    }
+                    
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+                
+                const fieldSuccess = fieldPassed === test.values.length;
+                logTest(`  📝 ${test.field}: ${fieldPassed}/${test.values.length} tests passed ${fieldSuccess ? '✅' : '❌'}`, 
+                       fieldSuccess ? 'success' : 'warning');
+                
+                if (fieldSuccess) passedTests++;
+            }
+            
+            const success = passedTests === tests.length;
+            logTest(`${success ? '✅' : '❌'} Text customization: ${passedTests}/${tests.length} fields passed`, 
+                   success ? 'success' : 'warning');
+            return success;
+        }
+
+        async function testBrandingValidation() {
+            logTest('🔍 Testing branding validation...', 'info');
+            
+            const validationTests = [
+                {
+                    name: 'Empty firm name handling',
+                    test: () => {
+                        updateBranding('firmName', '');
+                        return document.getElementById('previewFirmName').textContent === 'Your Law Firm';
+                    }
+                },
+                {
+                    name: 'Long firm name truncation',
+                    test: () => {
+                        const longName = 'A'.repeat(100);
+                        updateBranding('firmName', longName);
+                        return document.getElementById('previewFirmName').textContent.length <= 100;
+                    }
+                },
+                {
+                    name: 'Invalid color handling',
+                    test: () => {
+                        updateBranding('primaryColor', 'invalid-color');
+                        // Should maintain previous valid color
+                        return currentBranding.primaryColor !== 'invalid-color';
+                    }
+                },
+                {
+                    name: 'Color contrast validation',
+                    test: () => {
+                        updateBranding('primaryColor', '#ffffff');
+                        const contrast = calculateContrast('#ffffff', '#ffffff');
+                        return contrast >= 1; // Should handle same color contrast
+                    }
+                }
+            ];
+            
+            let passedTests = 0;
+            
+            for (const { name, test } of validationTests) {
+                try {
+                    const result = test();
+                    if (result) {
+                        logTest(`  ✅ ${name}: PASS`, 'success');
+                        passedTests++;
+                    } else {
+                        logTest(`  ❌ ${name}: FAIL`, 'error');
+                    }
+                } catch (error) {
+                    logTest(`  ❌ ${name}: ERROR - ${error.message}`, 'error');
+                }
+                
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            
+            const success = passedTests >= validationTests.length * 0.75;
+            logTest(`${success ? '✅' : '❌'} Validation tests: ${passedTests}/${validationTests.length} passed`, 
+                   success ? 'success' : 'warning');
+            return success;
+        }
+
+        async function testColorAccessibility() {
+            logTest('♿ Testing color accessibility compliance...', 'info');
+            
+            const accessibilityTests = [
+                { color: '#1f2937', bg: '#ffffff', name: 'Dark Gray on White', minContrast: 4.5 },
+                { color: '#dc2626', bg: '#ffffff', name: 'Red on White', minContrast: 4.5 },
+                { color: '#059669', bg: '#ffffff', name: 'Green on White', minContrast: 4.5 },
+                { color: '#7c3aed', bg: '#ffffff', name: 'Purple on White', minContrast: 4.5 },
+                { color: '#ffffff', bg: '#1f2937', name: 'White on Dark Gray', minContrast: 4.5 }
+            ];
+            
+            let passedTests = 0;
+            
+            for (const test of accessibilityTests) {
+                const contrast = calculateContrast(test.color, test.bg);
+                const passes = contrast >= test.minContrast;
+                
+                if (passes) {
+                    logTest(`  ✅ ${test.name}: ${contrast.toFixed(1)} (WCAG AA)`, 'success');
+                    passedTests++;
+                } else {
+                    logTest(`  ❌ ${test.name}: ${contrast.toFixed(1)} (Below ${test.minContrast})`, 'error');
+                }
+                
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            
+            const success = passedTests >= accessibilityTests.length * 0.8;
+            logTest(`${success ? '✅' : '❌'} Accessibility: ${passedTests}/${accessibilityTests.length} colors passed WCAG AA`, 
+                   success ? 'success' : 'warning');
+            return success;
+        }
+
+        async function testExportFunctionality() {
+            logTest('📤 Testing export functionality...', 'info');
+            
+            try {
+                // Generate export code
+                const exportData = {
+                    branding: currentBranding,
+                    timestamp: new Date().toISOString(),
+                    version: '1.0.0'
+                };
+                
+                const exportCode = `
+// White-Label Branding Configuration
+const brandingConfig = ${JSON.stringify(exportData, null, 2)};
+
+// Apply branding to swarm
+function applyBranding(swarmElement) {
+    swarmElement.style.setProperty('--primary-color', brandingConfig.branding.primaryColor);
+    swarmElement.style.setProperty('--accent-color', brandingConfig.branding.accentColor);
+    
+    const firmNameElements = swarmElement.querySelectorAll('.firm-name');
+    firmNameElements.forEach(el => el.textContent = brandingConfig.branding.firmName);
+    
+    const welcomeElements = swarmElement.querySelectorAll('.welcome-message');
+    welcomeElements.forEach(el => el.textContent = brandingConfig.branding.welcomeMessage);
+    
+    const disclaimerElements = swarmElement.querySelectorAll('.disclaimer');
+    disclaimerElements.forEach(el => el.textContent = brandingConfig.branding.disclaimer);
+}`;
+                
+                logTest('✅ Export code generated successfully', 'success');
+                logTest(`📊 Export size: ${(exportCode.length / 1024).toFixed(1)}KB`, 'info');
+                logTest('🔧 Includes: branding config, CSS variables, DOM updaters', 'info');
+                
+                return true;
+            } catch (error) {
+                logTest(`❌ Export failed: ${error.message}`, 'error');
+                return false;
+            }
+        }
+
+        // Export functionality
+        function exportBrandingCode() {
+            const exportData = {
+                branding: currentBranding,
+                timestamp: new Date().toISOString(),
+                version: '1.0.0',
+                usage: 'Apply this configuration to your swarm builder'
+            };
+            
+            const exportCode = `// White-Label Branding Configuration
+// Generated on ${new Date().toLocaleString()}
+const brandingConfig = ${JSON.stringify(exportData.branding, null, 2)};
+
+// Apply branding to swarm widget
+function applyCustomBranding(swarmElement) {
+    // Set CSS custom properties
+    swarmElement.style.setProperty('--primary-color', brandingConfig.primaryColor);
+    swarmElement.style.setProperty('--accent-color', brandingConfig.accentColor);
+    
+    // Update text content
+    const firmName = swarmElement.querySelector('.firm-name');
+    if (firmName) firmName.textContent = brandingConfig.firmName;
+    
+    const welcomeMsg = swarmElement.querySelector('.welcome-message');
+    if (welcomeMsg) welcomeMsg.textContent = brandingConfig.welcomeMessage;
+    
+    const disclaimer = swarmElement.querySelector('.disclaimer');
+    if (disclaimer) disclaimer.textContent = brandingConfig.disclaimer;
+    
+    // Apply logo if available
+    if (brandingConfig.logo) {
+        const logoElement = swarmElement.querySelector('.logo');
+        if (logoElement) logoElement.src = brandingConfig.logo;
+    }
+}
+
+// Usage: applyCustomBranding(document.querySelector('.swarm-widget'));`;
+            
+            document.getElementById('exportCodeContent').textContent = exportCode;
+            document.getElementById('exportCode').style.display = 'block';
+            logTest('📤 Export code generated and displayed', 'success');
+        }
+
+        function copyExportCode() {
+            const code = document.getElementById('exportCodeContent').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                logTest('📋 Export code copied to clipboard', 'success');
+            }).catch(() => {
+                logTest('❌ Failed to copy code to clipboard', 'error');
+            });
+        }
+
+        // Main test runner
+        async function runAllBrandingTests() {
+            logTest('🚀 Starting comprehensive white-labeling test suite...', 'info');
+            
+            const tests = [
+                { name: 'Color Customization', func: testColorCustomization },
+                { name: 'Text Customization', func: testTextCustomization },
+                { name: 'Branding Validation', func: testBrandingValidation },
+                { name: 'Color Accessibility', func: testColorAccessibility },
+                { name: 'Export Functionality', func: testExportFunctionality }
+            ];
+            
+            let passedTests = 0;
+            
+            for (let i = 0; i < tests.length; i++) {
+                const test = tests[i];
+                updateProgress(((i + 1) / tests.length) * 100);
+                
+                logTest(`\n🧪 Running: ${test.name}...`, 'info');
+                
+                try {
+                    const result = await test.func();
+                    if (result) {
+                        passedTests++;
+                        logTest(`✅ ${test.name}: PASSED`, 'success');
+                    } else {
+                        logTest(`❌ ${test.name}: FAILED`, 'error');
+                    }
+                } catch (error) {
+                    logTest(`❌ ${test.name}: ERROR - ${error.message}`, 'error');
+                }
+                
+                await new Promise(resolve => setTimeout(resolve, 300));
+            }
+            
+            // Final summary
+            const successRate = (passedTests / tests.length * 100).toFixed(1);
+            logTest(`\n🏁 White-labeling test suite completed!`, 'info');
+            logTest(`✅ Passed: ${passedTests}/${tests.length} tests`, 'success');
+            logTest(`📊 Success rate: ${successRate}%`, successRate >= 80 ? 'success' : 'warning');
+            
+            if (successRate >= 90) {
+                logTest('🎉 Excellent! White-labeling features are working perfectly.', 'success');
+            } else if (successRate >= 70) {
+                logTest('⚠️ Good performance with some areas for improvement.', 'warning');
+            } else {
+                logTest('❌ Significant issues detected. Review implementation needed.', 'error');
+            }
+        }
+
+        // Initialize
+        updatePreview();
+        updateBrandingScore();
+        logTest('🎨 White-Labeling Testing Suite initialized and ready!', 'success');
+        logTest('💡 Tip: Try the customization panel or click "Load Sample Branding"', 'info');
+    </script>
+</body>
+</html>

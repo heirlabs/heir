@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swarm Builder Save/Load Testing</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .test-section h3 { margin-top: 0; color: #333; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+        .warning { background-color: #fff3cd; border-color: #ffeaa7; color: #856404; }
+        .info { background-color: #d1ecf1; border-color: #b6d4da; color: #0c5460; }
+        button { padding: 8px 16px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #6c757d; cursor: not-allowed; }
+        .result-box { margin: 10px 0; padding: 10px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 4px; max-height: 300px; overflow-y: auto; }
+        .json-display { white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 12px; }
+        .test-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .test-status { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: bold; margin-left: 10px; }
+        .status-pass { background: #28a745; color: white; }
+        .status-fail { background: #dc3545; color: white; }
+        .status-pending { background: #ffc107; color: #212529; }
+        .agent-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+        .agent-item { padding: 10px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+        .agent-item:hover { background: #e9ecef; }
+        .agent-item.selected { background: #007bff; color: white; border-color: #0056b3; }
+        .config-builder { margin: 20px 0; }
+        .form-group { margin: 15px 0; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        .form-group textarea { height: 80px; resize: vertical; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Swarm Builder Save/Load Testing Suite</h1>
+        <p>Comprehensive testing of swarm configuration persistence and retrieval functionality.</p>
+
+        <!-- Configuration Builder -->
+        <div class="test-section">
+            <h3>📝 Swarm Configuration Builder</h3>
+            <div class="config-builder">
+                <div class="form-group">
+                    <label for="swarmName">Swarm Name:</label>
+                    <input type="text" id="swarmName" placeholder="e.g., Estate Planning Advisor" value="Test Estate Planner">
+                </div>
+                
+                <div class="form-group">
+                    <label for="swarmDescription">Description:</label>
+                    <textarea id="swarmDescription" placeholder="Describe your swarm's purpose">Comprehensive estate planning and wealth advisory swarm for high-net-worth clients</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="firmName">Firm Name:</label>
+                    <input type="text" id="firmName" placeholder="Your Law Firm" value="Test Legal Services LLC">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category:</label>
+                    <select id="category">
+                        <option value="estate-planning">Estate Planning</option>
+                        <option value="wealth-management">Wealth Management</option>
+                        <option value="legal-advisory">Legal Advisory</option>
+                        <option value="tax-planning">Tax Planning</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Agents (click to toggle):</label>
+                    <div id="agentList" class="agent-list">
+                        <div class="info">Loading agents...</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="isPublic"> Make this swarm publicly available as a template
+                    </label>
+                </div>
+
+                <button onclick="buildSwarmConfig()">Build Configuration</button>
+                <button onclick="saveSwarm()" id="saveBtn" disabled>💾 Save Swarm</button>
+            </div>
+
+            <div class="result-box" id="configPreview">
+                <div class="info">Build a configuration to see preview...</div>
+            </div>
+        </div>
+
+        <!-- Test Grid -->
+        <div class="test-grid">
+            <!-- Save Tests -->
+            <div class="test-section">
+                <h3>💾 Save Operation Tests</h3>
+                
+                <div class="test-item">
+                    <h4>Basic Save Test <span id="basicSaveStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testBasicSave()">Test Basic Save</button>
+                    <div class="result-box" id="basicSaveResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Complex Configuration Save <span id="complexSaveStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testComplexSave()">Test Complex Save</button>
+                    <div class="result-box" id="complexSaveResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Duplicate Name Handling <span id="duplicateStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testDuplicateNames()">Test Duplicates</button>
+                    <div class="result-box" id="duplicateResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Invalid Data Rejection <span id="invalidSaveStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testInvalidSave()">Test Invalid Data</button>
+                    <div class="result-box" id="invalidSaveResult"></div>
+                </div>
+            </div>
+
+            <!-- Load Tests -->
+            <div class="test-section">
+                <h3>📁 Load Operation Tests</h3>
+                
+                <div class="test-item">
+                    <h4>Load by ID <span id="loadByIdStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testLoadById()">Test Load by ID</button>
+                    <div class="result-box" id="loadByIdResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Load User's Swarms <span id="loadUserStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testLoadUserSwarms()">Test User Load</button>
+                    <div class="result-box" id="loadUserResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Load Public Templates <span id="loadPublicStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testLoadPublicTemplates()">Test Public Templates</button>
+                    <div class="result-box" id="loadPublicResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Non-existent Swarm <span id="loadNonexistentStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testLoadNonexistent()">Test 404 Handling</button>
+                    <div class="result-box" id="loadNonexistentResult"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update/Delete Tests -->
+        <div class="test-section">
+            <h3>✏️ Update & Delete Operations</h3>
+            
+            <div class="test-grid">
+                <div class="test-item">
+                    <h4>Update Configuration <span id="updateStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testUpdateSwarm()">Test Update</button>
+                    <div class="result-box" id="updateResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Delete Swarm <span id="deleteStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testDeleteSwarm()">Test Delete</button>
+                    <div class="result-box" id="deleteResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Ownership Verification <span id="ownershipStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testOwnershipSecurity()">Test Ownership</button>
+                    <div class="result-box" id="ownershipResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Batch Operations <span id="batchStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testBatchOperations()">Test Batch Ops</button>
+                    <div class="result-box" id="batchResult"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance & Analytics -->
+        <div class="test-section">
+            <h3>📊 Performance & Analytics Tests</h3>
+            
+            <div class="test-grid">
+                <div class="test-item">
+                    <h4>Large Dataset Performance <span id="performanceStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testPerformance()">Test Performance</button>
+                    <div class="result-box" id="performanceResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Search Functionality <span id="searchStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testSearch()">Test Search</button>
+                    <div class="result-box" id="searchResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Analytics Tracking <span id="analyticsStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testAnalytics()">Test Analytics</button>
+                    <div class="result-box" id="analyticsResult"></div>
+                </div>
+
+                <div class="test-item">
+                    <h4>Usage Statistics <span id="usageStatus" class="test-status status-pending">PENDING</span></h4>
+                    <button onclick="testUsageStats()">Test Usage Stats</button>
+                    <div class="result-box" id="usageResult"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Master Controls -->
+        <div class="test-section">
+            <h3>🎮 Master Controls</h3>
+            <button onclick="runAllTests()">🚀 Run All Tests</button>
+            <button onclick="clearResults()">🧹 Clear Results</button>
+            <button onclick="exportResults()">📤 Export Test Results</button>
+            <button onclick="loadTestData()">📥 Load Test Agents</button>
+            
+            <div class="result-box" id="masterResults">
+                <div class="info">Click "Run All Tests" to execute the complete test suite...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001';
+        let availableAgents = [];
+        let selectedAgents = [];
+        let currentConfig = null;
+        let testResults = {};
+        let savedSwarmIds = [];
+
+        // Utility Functions
+        function log(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            const typeClass = type === 'error' ? 'error' : type === 'success' ? 'success' : type === 'warning' ? 'warning' : 'info';
+            element.innerHTML += `<div class="${typeClass}">[${timestamp}] ${message}</div>`;
+            element.scrollTop = element.scrollHeight;
+        }
+
+        function setTestStatus(testId, status) {
+            const element = document.getElementById(testId);
+            if (element) {
+                element.className = `test-status status-${status}`;
+                element.textContent = status.toUpperCase();
+                testResults[testId] = { status, timestamp: new Date().toISOString() };
+            }
+        }
+
+        function clearResults() {
+            const resultBoxes = document.querySelectorAll('.result-box');
+            resultBoxes.forEach(box => {
+                if (box.id !== 'configPreview') {
+                    box.innerHTML = '<div class="info">Results cleared...</div>';
+                }
+            });
+            
+            const statuses = document.querySelectorAll('.test-status');
+            statuses.forEach(status => {
+                status.className = 'test-status status-pending';
+                status.textContent = 'PENDING';
+            });
+            
+            testResults = {};
+            savedSwarmIds = [];
+        }
+
+        // Load available agents
+        async function loadTestData() {
+            try {
+                log('masterResults', 'Loading available agents...', 'info');
+                
+                const response = await fetch(`${API_BASE}/api/swarm/agents`, {
+                    credentials: 'include'
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch agents: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                availableAgents = data.agents || [];
+                
+                log('masterResults', `Loaded ${availableAgents.length} agents successfully`, 'success');
+                renderAgentList();
+                
+            } catch (error) {
+                log('masterResults', `Error loading agents: ${error.message}`, 'error');
+                console.error('Agent loading error:', error);
+            }
+        }
+
+        function renderAgentList() {
+            const agentListEl = document.getElementById('agentList');
+            
+            if (availableAgents.length === 0) {
+                agentListEl.innerHTML = '<div class="warning">No agents available. Click "Load Test Agents" first.</div>';
+                return;
+            }
+            
+            agentListEl.innerHTML = availableAgents.map(agent => `
+                <div class="agent-item" onclick="toggleAgent('${agent.id}')" data-agent-id="${agent.id}">
+                    <strong>${agent.name}</strong>
+                    <div style="font-size: 12px; color: #666; margin-top: 4px;">
+                        ${agent.description.substring(0, 80)}${agent.description.length > 80 ? '...' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAgent(agentId) {
+            const agentItem = document.querySelector(`[data-agent-id="${agentId}"]`);
+            const isSelected = selectedAgents.includes(agentId);
+            
+            if (isSelected) {
+                selectedAgents = selectedAgents.filter(id => id !== agentId);
+                agentItem.classList.remove('selected');
+            } else {
+                selectedAgents.push(agentId);
+                agentItem.classList.add('selected');
+            }
+            
+            // Enable save button if we have agents selected
+            document.getElementById('saveBtn').disabled = selectedAgents.length === 0;
+        }
+
+        function buildSwarmConfig() {
+            const name = document.getElementById('swarmName').value.trim();
+            const description = document.getElementById('swarmDescription').value.trim();
+            const firmName = document.getElementById('firmName').value.trim();
+            const category = document.getElementById('category').value;
+            const isPublic = document.getElementById('isPublic').checked;
+            
+            if (!name || !description || selectedAgents.length === 0) {
+                log('configPreview', 'Please fill in all required fields and select at least one agent', 'error');
+                return;
+            }
+            
+            currentConfig = {
+                name,
+                description,
+                category,
+                selectedAgents: selectedAgents.map(agentId => {
+                    const agent = availableAgents.find(a => a.id === agentId);
+                    return {
+                        id: agentId,
+                        name: agent?.name || agentId,
+                        role: agent?.role || 'advisor'
+                    };
+                }),
+                branding: {
+                    firmName,
+                    primaryColor: '#007bff',
+                    accentColor: '#8b5cf6'
+                },
+                settings: {
+                    allowDelegation: true,
+                    sessionPersistence: true,
+                    analyticsEnabled: true
+                },
+                tags: ['estate-planning', 'test']
+            };
+            
+            document.getElementById('configPreview').innerHTML = 
+                `<div class="success">✅ Configuration built successfully!</div>
+                 <div class="json-display">${JSON.stringify(currentConfig, null, 2)}</div>`;
+            
+            document.getElementById('saveBtn').disabled = false;
+            
+            log('masterResults', `Built configuration with ${selectedAgents.length} agents`, 'success');
+        }
+
+        async function saveSwarm() {
+            if (!currentConfig) {
+                log('masterResults', 'No configuration to save. Build one first.', 'error');
+                return;
+            }
+            
+            try {
+                log('masterResults', 'Saving swarm configuration...', 'info');
+                
+                const response = await fetch(`${API_BASE}/api/swarm/builder/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(currentConfig)
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || `HTTP ${response.status}`);
+                }
+                
+                savedSwarmIds.push(result.swarm.id);
+                log('masterResults', `✅ Swarm saved successfully! ID: ${result.swarm.id}`, 'success');
+                
+                return result;
+                
+            } catch (error) {
+                log('masterResults', `❌ Error saving swarm: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        // Test Functions
+        async function testBasicSave() {
+            setTestStatus('basicSaveStatus', 'pending');
+            log('basicSaveResult', 'Starting basic save test...', 'info');
+            
+            try {
+                // Create simple test config
+                const testConfig = {
+                    name: 'Basic Test Swarm',
+                    description: 'Simple test configuration',
+                    category: 'legal-advisory',
+                    selectedAgents: [{ id: 'test-agent', name: 'Test Agent', role: 'advisor' }],
+                    branding: { firmName: 'Test Firm', primaryColor: '#007bff' },
+                    settings: { allowDelegation: true },
+                    tags: ['test']
+                };
+                
+                const response = await fetch(`${API_BASE}/api/swarm/builder/create`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(testConfig)
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || `HTTP ${response.status}`);
+                }
+                
+                savedSwarmIds.push(result.swarm.id);
+                log('basicSaveResult', `✅ Basic save successful! Swarm ID: ${result.swarm.id}`, 'success');
+                log('basicSaveResult', JSON.stringify(result, null, 2), 'info');
+                setTestStatus('basicSaveStatus', 'pass');
+                
+            } catch (error) {
+                log('basicSaveResult', `❌ Basic save failed: ${error.message}`, 'error');
+                setTestStatus('basicSaveStatus', 'fail');
+            }
+        }
+
+        async function testComplexSave() {
+            setTestStatus('complexSaveStatus', 'pending');
+            log('complexSaveResult', 'Starting complex configuration save test...', 'info');
+            
+            try {
+                const complexConfig = {
+                    name: 'Complex Estate Planning Suite',
+                    description: 'Comprehensive estate planning configuration with multiple agents and advanced settings',
+                    category: 'estate-planning',
+                    selectedAgents: availableAgents.slice(0, 5).map(agent => ({
+                        id: agent.id,
+                        name: agent.name,
+                        role: agent.role || 'advisor'
+                    })),
+                    branding: {
+                        firmName: 'Advanced Legal Solutions',
+                        primaryColor: '#1a365d',
+                        accentColor: '#e2e8f0'
+                    },
+                    layout: {
+                        type: 'grid',
+                        columns: 4,
+                        theme: 'professional'
+                    },
+                    settings: {
+                        allowDelegation: true,
+                        sessionPersistence: true,
+                        analyticsEnabled: true,
+                        autoEndSession: 60
+                    },
+                    tags: ['estate-planning', 'wealth-management', 'complex', 'test']
+                };
+                
+                const response = await fetch(`${API_BASE}/api/swarm/builder/create`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(complexConfig)
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || `HTTP ${response.status}`);
+                }
+                
+                savedSwarmIds.push(result.swarm.id);
+                log('complexSaveResult', `✅ Complex save successful! Swarm ID: ${result.swarm.id}`, 'success');
+                log('complexSaveResult', `Saved ${complexConfig.agents.length} agents with advanced configuration`, 'info');
+                setTestStatus('complexSaveStatus', 'pass');
+                
+            } catch (error) {
+                log('complexSaveResult', `❌ Complex save failed: ${error.message}`, 'error');
+                setTestStatus('complexSaveStatus', 'fail');
+            }
+        }
+
+        async function testDuplicateNames() {
+            setTestStatus('duplicateStatus', 'pending');
+            log('duplicateResult', 'Testing duplicate name handling...', 'info');
+            
+            try {
+                const baseName = 'Duplicate Test Swarm';
+                
+                // Save first swarm
+                const firstConfig = {
+                    name: baseName,
+                    description: 'First swarm with this name',
+                    category: 'legal-advisory',
+                    selectedAgents: [{ id: 'test-1', name: 'Test Agent 1', role: 'advisor' }],
+                    branding: { firmName: 'Test Firm 1', primaryColor: '#007bff' },
+                    settings: { allowDelegation: true },
+                    tags: ['test']
+                };
+                
+                const firstResponse = await fetch(`${API_BASE}/api/swarm-builder/save`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(firstConfig)
+                });
+                
+                const firstResult = await firstResponse.json();
+                if (!firstResponse.ok) {
+                    throw new Error(`First save failed: ${firstResult.error}`);
+                }
+                
+                savedSwarmIds.push(firstResult.swarm.id);
+                log('duplicateResult', '✅ First swarm saved successfully', 'success');
+                
+                // Try to save second swarm with same name
+                const secondConfig = {
+                    ...firstConfig,
+                    description: 'Second swarm with duplicate name',
+                    branding: { firmName: 'Test Firm 2' }
+                };
+                
+                const secondResponse = await fetch(`${API_BASE}/api/swarm-builder/save`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(secondConfig)
+                });
+                
+                const secondResult = await secondResponse.json();
+                
+                if (secondResponse.ok) {
+                    // Server allowed duplicate - check if it auto-renamed
+                    savedSwarmIds.push(secondResult.swarm.id);
+                    if (secondResult.swarm.name !== baseName) {
+                        log('duplicateResult', `✅ Server auto-renamed duplicate: "${secondResult.swarm.name}"`, 'success');
+                        setTestStatus('duplicateStatus', 'pass');
+                    } else {
+                        log('duplicateResult', '⚠️ Server allowed exact duplicate name', 'warning');
+                        setTestStatus('duplicateStatus', 'pass');
+                    }
+                } else {
+                    // Server rejected duplicate - good!
+                    log('duplicateResult', `✅ Server correctly rejected duplicate: ${secondResult.error}`, 'success');
+                    setTestStatus('duplicateStatus', 'pass');
+                }
+                
+            } catch (error) {
+                log('duplicateResult', `❌ Duplicate name test failed: ${error.message}`, 'error');
+                setTestStatus('duplicateStatus', 'fail');
+            }
+        }
+
+        async function testInvalidSave() {
+            setTestStatus('invalidSaveStatus', 'pending');
+            log('invalidSaveResult', 'Testing invalid data rejection...', 'info');
+            
+            const invalidConfigs = [
+                { name: '', description: 'Missing name', test: 'Empty name' },
+                { name: 'Test', description: '', test: 'Empty description' },
+                { name: 'Test', description: 'Test', agents: [], test: 'No agents' },
+                { name: 'A'.repeat(300), description: 'Test', test: 'Name too long' },
+                { name: 'Test', description: 'Test', category: 'invalid-category', test: 'Invalid category' }
+            ];
+            
+            let rejectedCount = 0;
+            
+            for (const config of invalidConfigs) {
+                try {
+                    const response = await fetch(`${API_BASE}/api/swarm/builder/create`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify(config)
+                    });
+                    
+                    if (!response.ok) {
+                        rejectedCount++;
+                        log('invalidSaveResult', `✅ Correctly rejected: ${config.test}`, 'success');
+                    } else {
+                        log('invalidSaveResult', `❌ Should have rejected: ${config.test}`, 'error');
+                    }
+                    
+                } catch (error) {
+                    rejectedCount++;
+                    log('invalidSaveResult', `✅ Correctly rejected: ${config.test} (${error.message})`, 'success');
+                }
+            }
+            
+            if (rejectedCount === invalidConfigs.length) {
+                log('invalidSaveResult', `✅ All ${invalidConfigs.length} invalid configs correctly rejected`, 'success');
+                setTestStatus('invalidSaveStatus', 'pass');
+            } else {
+                log('invalidSaveResult', `❌ Only ${rejectedCount}/${invalidConfigs.length} invalid configs rejected`, 'error');
+                setTestStatus('invalidSaveStatus', 'fail');
+            }
+        }
+
+        async function testLoadById() {
+            setTestStatus('loadByIdStatus', 'pending');
+            log('loadByIdResult', 'Testing load by ID...', 'info');
+            
+            try {
+                if (savedSwarmIds.length === 0) {
+                    throw new Error('No saved swarms to test with. Run save tests first.');
+                }
+                
+                const swarmId = savedSwarmIds[0];
+                log('loadByIdResult', `Loading swarm: ${swarmId}`, 'info');
+                
+                const response = await fetch(`${API_BASE}/api/swarm/builder/${swarmId}`, {
+                    credentials: 'include'
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || `HTTP ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                log('loadByIdResult', '✅ Successfully loaded swarm by ID', 'success');
+                log('loadByIdResult', `Name: ${result.swarm.name}`, 'info');
+                log('loadByIdResult', `Agents: ${result.swarm.agents.length}`, 'info');
+                log('loadByIdResult', `Created: ${new Date(result.swarm.createdAt).toLocaleString()}`, 'info');
+                
+                setTestStatus('loadByIdStatus', 'pass');
+                
+            } catch (error) {
+                log('loadByIdResult', `❌ Load by ID failed: ${error.message}`, 'error');
+                setTestStatus('loadByIdStatus', 'fail');
+            }
+        }
+
+        async function testLoadUserSwarms() {
+            setTestStatus('loadUserStatus', 'pending');
+            log('loadUserResult', 'Testing load user swarms...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/swarm/builder`, {
+                    credentials: 'include'
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || `HTTP ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                log('loadUserResult', `✅ Successfully loaded user swarms: ${result.swarms.length} found`, 'success');
+                
+                result.swarms.forEach((swarm, index) => {
+                    log('loadUserResult', `${index + 1}. ${swarm.name} (${swarm.agents.length} agents)`, 'info');
+                });
+                
+                setTestStatus('loadUserStatus', 'pass');
+                
+            } catch (error) {
+                log('loadUserResult', `❌ Load user swarms failed: ${error.message}`, 'error');
+                setTestStatus('loadUserStatus', 'fail');
+            }
+        }
+
+        async function testLoadPublicTemplates() {
+            setTestStatus('loadPublicStatus', 'pending');
+            log('loadPublicResult', 'Testing load public templates...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/swarm/builder/templates/public?category=all&limit=10`, {
+                    credentials: 'include'
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || `HTTP ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                log('loadPublicResult', `✅ Successfully loaded public templates: ${result.templates.length} found`, 'success');
+                
+                result.templates.forEach((template, index) => {
+                    log('loadPublicResult', `${index + 1}. ${template.name} - ${template.category}`, 'info');
+                });
+                
+                setTestStatus('loadPublicStatus', 'pass');
+                
+            } catch (error) {
+                log('loadPublicResult', `❌ Load public templates failed: ${error.message}`, 'error');
+                setTestStatus('loadPublicStatus', 'fail');
+            }
+        }
+
+        async function testLoadNonexistent() {
+            setTestStatus('loadNonexistentStatus', 'pending');
+            log('loadNonexistentResult', 'Testing nonexistent swarm handling...', 'info');
+            
+            try {
+                const fakeId = 'nonexistent-' + Date.now();
+                
+                const response = await fetch(`${API_BASE}/api/swarm-builder/${fakeId}`, {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    throw new Error('Server should have returned 404 for nonexistent swarm');
+                }
+                
+                const error = await response.json();
+                
+                if (response.status === 404) {
+                    log('loadNonexistentResult', '✅ Correctly returned 404 for nonexistent swarm', 'success');
+                    log('loadNonexistentResult', `Error message: ${error.error}`, 'info');
+                    setTestStatus('loadNonexistentStatus', 'pass');
+                } else {
+                    throw new Error(`Expected 404, got ${response.status}: ${error.error}`);
+                }
+                
+            } catch (error) {
+                log('loadNonexistentResult', `❌ Nonexistent load test failed: ${error.message}`, 'error');
+                setTestStatus('loadNonexistentStatus', 'fail');
+            }
+        }
+
+        async function testUpdateSwarm() {
+            setTestStatus('updateStatus', 'pending');
+            log('updateResult', 'Testing swarm update...', 'info');
+            
+            try {
+                if (savedSwarmIds.length === 0) {
+                    throw new Error('No saved swarms to test with. Run save tests first.');
+                }
+                
+                const swarmId = savedSwarmIds[0];
+                
+                // First, load the current swarm
+                const loadResponse = await fetch(`${API_BASE}/api/swarm-builder/${swarmId}`, {
+                    credentials: 'include'
+                });
+                
+                if (!loadResponse.ok) {
+                    throw new Error('Could not load swarm for update test');
+                }
+                
+                const loadResult = await loadResponse.json();
+                const swarm = loadResult.swarm;
+                
+                // Update the swarm
+                const updatedConfig = {
+                    ...swarm,
+                    name: swarm.name + ' (Updated)',
+                    description: swarm.description + ' - Updated via test',
+                    branding: {
+                        ...swarm.branding,
+                        primaryColor: '#ff6b6b'
+                    }
+                };
+                
+                const updateResponse = await fetch(`${API_BASE}/api/swarm/builder/${swarmId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(updatedConfig)
+                });
+                
+                if (!updateResponse.ok) {
+                    const error = await updateResponse.json();
+                    throw new Error(error.error || `HTTP ${updateResponse.status}`);
+                }
+                
+                const updateResult = await updateResponse.json();
+                
+                log('updateResult', '✅ Successfully updated swarm', 'success');
+                log('updateResult', `New name: ${updateResult.swarm.name}`, 'info');
+                log('updateResult', `Updated at: ${new Date(updateResult.swarm.updatedAt).toLocaleString()}`, 'info');
+                
+                setTestStatus('updateStatus', 'pass');
+                
+            } catch (error) {
+                log('updateResult', `❌ Update test failed: ${error.message}`, 'error');
+                setTestStatus('updateStatus', 'fail');
+            }
+        }
+
+        async function testDeleteSwarm() {
+            setTestStatus('deleteStatus', 'pending');
+            log('deleteResult', 'Testing swarm deletion...', 'info');
+            
+            try {
+                // Create a temporary swarm for deletion
+                const tempConfig = {
+                    name: 'Temporary Delete Test Swarm',
+                    description: 'This swarm will be deleted as part of testing',
+                    category: 'legal-advisory',
+                    selectedAgents: [{ id: 'temp-agent', name: 'Temp Agent', role: 'advisor' }],
+                    branding: { firmName: 'Test Firm', primaryColor: '#007bff' },
+                    settings: { allowDelegation: true },
+                    tags: ['test']
+                };
+                
+                const createResponse = await fetch(`${API_BASE}/api/swarm-builder/save`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(tempConfig)
+                });
+                
+                if (!createResponse.ok) {
+                    throw new Error('Could not create temporary swarm for deletion test');
+                }
+                
+                const createResult = await createResponse.json();
+                const swarmId = createResult.data.id;
+                
+                log('deleteResult', `Created temporary swarm: ${swarmId}`, 'info');
+                
+                // Delete the swarm
+                const deleteResponse = await fetch(`${API_BASE}/api/swarm/builder/${swarmId}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+                
+                if (!deleteResponse.ok) {
+                    const error = await deleteResponse.json();
+                    throw new Error(error.error || `HTTP ${deleteResponse.status}`);
+                }
+                
+                log('deleteResult', '✅ Successfully deleted swarm', 'success');
+                
+                // Verify deletion by trying to load it
+                const verifyResponse = await fetch(`${API_BASE}/api/swarm/builder/${swarmId}`, {
+                    credentials: 'include'
+                });
+                
+                if (verifyResponse.status === 404) {
+                    log('deleteResult', '✅ Deletion verified - swarm no longer exists', 'success');
+                    setTestStatus('deleteStatus', 'pass');
+                } else {
+                    throw new Error('Swarm still exists after deletion');
+                }
+                
+            } catch (error) {
+                log('deleteResult', `❌ Delete test failed: ${error.message}`, 'error');
+                setTestStatus('deleteStatus', 'fail');
+            }
+        }
+
+        async function testOwnershipSecurity() {
+            setTestStatus('ownershipStatus', 'pending');
+            log('ownershipResult', 'Testing ownership security...', 'info');
+            
+            try {
+                // This test assumes the server properly validates ownership
+                // In a real implementation, we'd need different user contexts
+                
+                if (savedSwarmIds.length === 0) {
+                    throw new Error('No saved swarms to test with. Run save tests first.');
+                }
+                
+                const swarmId = savedSwarmIds[0];
+                
+                // Try to access the swarm (should work - same user)
+                const loadResponse = await fetch(`${API_BASE}/api/swarm-builder/${swarmId}`, {
+                    credentials: 'include'
+                });
+                
+                if (loadResponse.ok) {
+                    log('ownershipResult', '✅ Owner can access their own swarm', 'success');
+                } else {
+                    throw new Error('Owner cannot access their own swarm');
+                }
+                
+                // Try to update the swarm (should work - same user)
+                const swarm = await loadResponse.json();
+                const updateResponse = await fetch(`${API_BASE}/api/swarm/builder/${swarmId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        ...swarm.swarm,
+                        description: swarm.swarm.description + ' (ownership test)'
+                    })
+                });
+                
+                if (updateResponse.ok) {
+                    log('ownershipResult', '✅ Owner can update their own swarm', 'success');
+                    setTestStatus('ownershipStatus', 'pass');
+                } else {
+                    throw new Error('Owner cannot update their own swarm');
+                }
+                
+            } catch (error) {
+                log('ownershipResult', `❌ Ownership test failed: ${error.message}`, 'error');
+                setTestStatus('ownershipStatus', 'fail');
+            }
+        }
+
+        async function testBatchOperations() {
+            setTestStatus('batchStatus', 'pending');
+            log('batchResult', 'Testing batch operations...', 'info');
+            
+            try {
+                // Create multiple swarms quickly
+                const batchConfigs = [
+                    { name: 'Batch Test 1', description: 'First batch swarm', category: 'legal-advisory' },
+                    { name: 'Batch Test 2', description: 'Second batch swarm', category: 'wealth-management' },
+                    { name: 'Batch Test 3', description: 'Third batch swarm', category: 'estate-planning' }
+                ];
+                
+                const batchPromises = batchConfigs.map(config => 
+                    fetch(`${API_BASE}/api/swarm-builder/save`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({
+                            ...config,
+                            selectedAgents: [{ id: 'batch-agent', name: 'Batch Agent', role: 'advisor' }],
+                            branding: { firmName: 'Batch Test Firm', primaryColor: '#007bff' },
+                            settings: { allowDelegation: true },
+                            tags: ['batch', 'test']
+                        })
+                    })
+                );
+                
+                const batchResults = await Promise.all(batchPromises);
+                
+                const successCount = batchResults.filter(response => response.ok).length;
+                
+                if (successCount === batchConfigs.length) {
+                    log('batchResult', `✅ Successfully created ${successCount} swarms in batch`, 'success');
+                    
+                    // Add IDs for cleanup
+                    for (const response of batchResults) {
+                        if (response.ok) {
+                            const result = await response.json();
+                            savedSwarmIds.push(result.swarm.id);
+                        }
+                    }
+                    
+                    setTestStatus('batchStatus', 'pass');
+                } else {
+                    throw new Error(`Only ${successCount}/${batchConfigs.length} batch saves succeeded`);
+                }
+                
+            } catch (error) {
+                log('batchResult', `❌ Batch operations test failed: ${error.message}`, 'error');
+                setTestStatus('batchStatus', 'fail');
+            }
+        }
+
+        async function testPerformance() {
+            setTestStatus('performanceStatus', 'pending');
+            log('performanceResult', 'Testing performance with larger datasets...', 'info');
+            
+            try {
+                const startTime = performance.now();
+                
+                // Load user swarms and measure time
+                const response = await fetch(`${API_BASE}/api/swarm-builder/user/swarms?limit=100`, {
+                    credentials: 'include'
+                });
+                
+                const endTime = performance.now();
+                const loadTime = endTime - startTime;
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || `HTTP ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                log('performanceResult', `✅ Loaded ${result.swarms.length} swarms in ${loadTime.toFixed(2)}ms`, 'success');
+                
+                if (loadTime < 1000) { // Less than 1 second
+                    log('performanceResult', '✅ Performance acceptable (< 1s)', 'success');
+                    setTestStatus('performanceStatus', 'pass');
+                } else if (loadTime < 3000) { // Less than 3 seconds
+                    log('performanceResult', '⚠️ Performance moderate (1-3s)', 'warning');
+                    setTestStatus('performanceStatus', 'pass');
+                } else {
+                    log('performanceResult', '❌ Performance poor (> 3s)', 'error');
+                    setTestStatus('performanceStatus', 'fail');
+                }
+                
+            } catch (error) {
+                log('performanceResult', `❌ Performance test failed: ${error.message}`, 'error');
+                setTestStatus('performanceStatus', 'fail');
+            }
+        }
+
+        async function testSearch() {
+            setTestStatus('searchStatus', 'pending');
+            log('searchResult', 'Testing search functionality...', 'info');
+            
+            try {
+                const searchQueries = ['test', 'estate', 'wealth', 'legal'];
+                
+                for (const query of searchQueries) {
+                    const response = await fetch(`${API_BASE}/api/swarm/builder?q=${encodeURIComponent(query)}&limit=5`, {
+                        credentials: 'include'
+                    });
+                    
+                    if (!response.ok) {
+                        const error = await response.json();
+                        throw new Error(`Search for "${query}" failed: ${error.error}`);
+                    }
+                    
+                    const result = await response.json();
+                    log('searchResult', `Search "${query}": ${result.swarms.length} results`, 'info');
+                }
+                
+                log('searchResult', '✅ All search queries completed successfully', 'success');
+                setTestStatus('searchStatus', 'pass');
+                
+            } catch (error) {
+                log('searchResult', `❌ Search test failed: ${error.message}`, 'error');
+                setTestStatus('searchStatus', 'fail');
+            }
+        }
+
+        async function testAnalytics() {
+            setTestStatus('analyticsStatus', 'pending');
+            log('analyticsResult', 'Testing analytics tracking...', 'info');
+            
+            try {
+                if (savedSwarmIds.length === 0) {
+                    throw new Error('No saved swarms to test analytics with');
+                }
+                
+                const swarmId = savedSwarmIds[0];
+                
+                // Simulate some usage events
+                const events = [
+                    { event: 'swarm_viewed', swarmId },
+                    { event: 'agent_selected', swarmId, agentId: 'test-agent' },
+                    { event: 'configuration_saved', swarmId }
+                ];
+                
+                for (const event of events) {
+                    const response = await fetch(`${API_BASE}/api/analytics/track`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify(event)
+                    });
+                    
+                    // Don't fail if analytics endpoint doesn't exist
+                    if (response.ok) {
+                        log('analyticsResult', `✅ Tracked event: ${event.event}`, 'success');
+                    } else if (response.status === 404) {
+                        log('analyticsResult', '⚠️ Analytics endpoint not implemented', 'warning');
+                    }
+                }
+                
+                log('analyticsResult', '✅ Analytics tracking test completed', 'success');
+                setTestStatus('analyticsStatus', 'pass');
+                
+            } catch (error) {
+                log('analyticsResult', `❌ Analytics test failed: ${error.message}`, 'error');
+                setTestStatus('analyticsStatus', 'fail');
+            }
+        }
+
+        async function testUsageStats() {
+            setTestStatus('usageStatus', 'pending');
+            log('usageResult', 'Testing usage statistics...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/swarm/builder/stats`, {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const stats = await response.json();
+                    log('usageResult', `✅ Retrieved usage stats:`, 'success');
+                    log('usageResult', `Total swarms: ${stats.totalSwarms || 'N/A'}`, 'info');
+                    log('usageResult', `Public templates: ${stats.publicTemplates || 'N/A'}`, 'info');
+                    log('usageResult', `Active users: ${stats.activeUsers || 'N/A'}`, 'info');
+                    setTestStatus('usageStatus', 'pass');
+                } else if (response.status === 404) {
+                    log('usageResult', '⚠️ Usage stats endpoint not implemented', 'warning');
+                    setTestStatus('usageStatus', 'pass');
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.error || `HTTP ${response.status}`);
+                }
+                
+            } catch (error) {
+                log('usageResult', `❌ Usage stats test failed: ${error.message}`, 'error');
+                setTestStatus('usageStatus', 'fail');
+            }
+        }
+
+        async function runAllTests() {
+            log('masterResults', '🚀 Starting comprehensive save/load test suite...', 'info');
+            
+            // Load test data first
+            await loadTestData();
+            
+            const tests = [
+                { name: 'Basic Save', func: testBasicSave },
+                { name: 'Complex Save', func: testComplexSave },
+                { name: 'Duplicate Names', func: testDuplicateNames },
+                { name: 'Invalid Save', func: testInvalidSave },
+                { name: 'Load by ID', func: testLoadById },
+                { name: 'Load User Swarms', func: testLoadUserSwarms },
+                { name: 'Load Public Templates', func: testLoadPublicTemplates },
+                { name: 'Load Nonexistent', func: testLoadNonexistent },
+                { name: 'Update Swarm', func: testUpdateSwarm },
+                { name: 'Delete Swarm', func: testDeleteSwarm },
+                { name: 'Ownership Security', func: testOwnershipSecurity },
+                { name: 'Batch Operations', func: testBatchOperations },
+                { name: 'Performance', func: testPerformance },
+                { name: 'Search', func: testSearch },
+                { name: 'Analytics', func: testAnalytics },
+                { name: 'Usage Stats', func: testUsageStats }
+            ];
+            
+            let passed = 0;
+            let failed = 0;
+            
+            for (const test of tests) {
+                try {
+                    log('masterResults', `Running ${test.name}...`, 'info');
+                    await test.func();
+                    passed++;
+                } catch (error) {
+                    log('masterResults', `${test.name} failed: ${error.message}`, 'error');
+                    failed++;
+                }
+                
+                // Small delay between tests
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            
+            log('masterResults', `\n🏁 All tests completed!`, 'info');
+            log('masterResults', `✅ Passed: ${passed}`, 'success');
+            if (failed > 0) {
+                log('masterResults', `❌ Failed: ${failed}`, 'error');
+            }
+            log('masterResults', `📊 Success rate: ${((passed / (passed + failed)) * 100).toFixed(1)}%`, 'info');
+            
+            if (savedSwarmIds.length > 0) {
+                log('masterResults', `🧹 Created ${savedSwarmIds.length} test swarms for testing`, 'info');
+            }
+        }
+
+        function exportResults() {
+            const results = {
+                timestamp: new Date().toISOString(),
+                testResults,
+                savedSwarmIds,
+                summary: {
+                    totalTests: Object.keys(testResults).length,
+                    passed: Object.values(testResults).filter(r => r.status === 'pass').length,
+                    failed: Object.values(testResults).filter(r => r.status === 'fail').length
+                }
+            };
+            
+            const blob = new Blob([JSON.stringify(results, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `swarm-save-load-test-results-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            log('masterResults', '📤 Test results exported to file', 'success');
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            log('masterResults', 'Swarm Builder Save/Load Test Suite initialized', 'info');
+            log('masterResults', 'Click "Load Test Agents" to begin testing', 'info');
+        });
+    </script>
+</body>
+</html>

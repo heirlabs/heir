@@ -1,0 +1,38 @@
+{
+  "jurisdiction": "saudi-arabia",
+  "displayName": "Saudi Arabia",
+  "legalSystem": "Islamic Law (Sharia - Hanbali School)",
+  "probateSystem": {
+    "court": "Personal Status Court (Mahkamat Al-Ahwal Al-Shakhsiya)",
+    "jurisdiction": "Sharia rules apply to Muslims. Non-Muslims may be subject to home country law if specified, but default is Sharia.",
+    "administration": "Courts issue Deed of Determination of Heirs (Suk Hasr Waratha)"
+  },
+  "intestacyRules": {
+    "description": "Fixed Quranic Shares (Fara'id)",
+    "spouse": "Husband 1/2 (no kids) or 1/4 (kids). Wife 1/4 (no kids) or 1/8 (kids).",
+    "children": "Sons get 2x the share of Daughters. Sons take residue.",
+    "parents": "Father 1/6 + Residue. Mother 1/6 (if kids)."
+  },
+  "legitime": {
+    "description": "No testamentary freedom over the 2/3 of estate. It MUST go to Quranic heirs.",
+    "rule": "La Wasiyyah Li Warith (No bequest to an heir)."
+  },
+  "willRequirements": {
+    "limit": "Maximum 1/3 of estate.",
+    "beneficiaries": "Can ONLY be to non-heirs (e.g. charity, distant relative not inheriting).",
+    "form": "Written or Oral (with witnesses), usually authenticated by Court."
+  },
+  "businessSuccession": {
+    "keyIndustries": "Family Offices, Real Estate",
+    "considerations": "Waqf (Endowment) is a popular tool to keep family assets together."
+  },
+  "taxation": {
+    "estateTax": "NONE",
+    "inheritanceTax": "NONE",
+    "incomeTax": "No tax. Zakat may apply to liquid assets held for a year."
+  },
+  "culturalFactors": {
+    "religious": "Absolute adherence to Sharia.",
+    "traditional": "Men often manage female relatives' shares, though legal title is distinct."
+  }
+}

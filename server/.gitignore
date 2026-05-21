@@ -1,0 +1,7 @@
+node_modules/
+.mongodb-binaries/
+*.log
+.env
+.DS_Store
+
+.vercel

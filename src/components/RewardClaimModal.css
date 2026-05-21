@@ -1,0 +1,390 @@
+.reward-claim-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.reward-claim-modal {
+  background: var(--color-bg-secondary);
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  gap: 1rem;
+}
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-icon .gift-icon {
+  color: var(--color-accent);
+  background: rgba(207, 181, 59, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.header-icon .success-icon {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.header-icon .error-icon {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.modal-title {
+  flex: 1;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.close-button:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Content */
+.modal-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+/* Confirmation Step */
+.confirmation-info {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(207, 181, 59, 0.1);
+  border: 1px solid rgba(207, 181, 59, 0.3);
+  border-radius: 12px;
+}
+
+.points-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.points-label {
+  font-weight: 600;
+  color: var(--color-accent);
+  font-size: 1.1rem;
+}
+
+.points-remaining {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.duration-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* Benefits Section */
+.benefits-section {
+  margin-bottom: 1.5rem;
+}
+
+.benefits-section h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.benefits-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.benefit-item svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.benefit-title {
+  font-weight: 500;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.benefit-description {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+/* Modal Actions */
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  justify-content: flex-end;
+}
+
+.modal-actions button {
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cancel-button {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.cancel-button:hover {
+  background: var(--color-surface-strong);
+}
+
+.claim-button {
+  background: linear-gradient(135deg, var(--color-accent) 0%, #b8a02e 100%);
+  color: var(--color-text-on-accent);
+  box-shadow: 0 2px 8px rgba(207, 181, 59, 0.3);
+}
+
+.claim-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #d4c043 0%, #c4b034 100%);
+  box-shadow: 0 4px 12px rgba(207, 181, 59, 0.4);
+}
+
+.claim-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.continue-button,
+.retry-button {
+  background: linear-gradient(135deg, var(--color-accent) 0%, #b8a02e 100%);
+  color: var(--color-text-on-accent);
+}
+
+.close-button-action {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+/* Claiming Step */
+.claiming-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.claiming-spinner {
+  color: var(--color-accent);
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+.claiming-message {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 0.5rem 0;
+}
+
+.claiming-submessage {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* Success Step */
+.success-content {
+  text-align: center;
+}
+
+.success-message {
+  margin-bottom: 1.5rem;
+}
+
+.success-icon-large {
+  color: #22c55e;
+  margin-bottom: 1rem;
+}
+
+.success-message h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  color: var(--color-text);
+}
+
+.success-message p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.subscription-details {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.detail-row:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.detail-row span:first-child {
+  color: var(--color-text-muted);
+}
+
+.detail-row span:last-child {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.premium-badge {
+  background: linear-gradient(135deg, var(--color-accent) 0%, #b8a02e 100%);
+  color: var(--color-text-on-accent);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Error Step */
+.error-content {
+  text-align: center;
+}
+
+.error-icon-large {
+  color: #ef4444;
+  margin-bottom: 1rem;
+}
+
+.error-content h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  color: var(--color-text);
+}
+
+.error-content .error-message {
+  color: #ef4444;
+  margin-bottom: 1.5rem;
+}
+
+/* Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .reward-claim-modal {
+    margin: 0.5rem;
+    border-radius: 16px;
+  }
+
+  .modal-header {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .modal-title {
+    font-size: 1.1rem;
+  }
+
+  .modal-content {
+    padding: 1rem;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .claiming-spinner {
+    animation: none;
+  }
+}

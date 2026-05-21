@@ -1,0 +1,126 @@
+name: Branch Protection Enforcement
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+jobs:
+  enforce-protection:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check if direct push to main
+        if: github.event_name == 'push'
+        run: |
+          echo "🚨 Direct pushes to main branch are not allowed!"
+          echo "Please use feature branches and pull requests."
+          echo "To fix this:"
+          echo "1. Create a feature branch: git checkout -b feature/your-change"
+          echo "2. Cherry-pick your commit: git cherry-pick ${{ github.sha }}"
+          echo "3. Push feature branch: git push origin feature/your-change"
+          echo "4. Create a pull request"
+          exit 1
+
+      - name: Check PR has issue reference
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # Check for issue references in title or body
+          if echo "$PR_BODY $PR_TITLE" | grep -qE "(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+|refs? #[0-9]+|#[0-9]+"; then
+            echo "✅ Issue reference found"
+          else
+            echo "❌ No issue reference found in PR title or body"
+            echo "Please reference the related issue using:"
+            echo "  - Closes #123 (if this fixes the issue)"
+            echo "  - Refs #123 (if this is related to the issue)"
+            echo "  - Or include #123 in the title"
+            exit 1
+          fi
+
+      - name: Check PR checklist completion
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          # Count total checkboxes
+          TOTAL_CHECKBOXES=$(echo "$PR_BODY" | grep -c "\- \[ \]" || echo 0)
+          CHECKED_BOXES=$(echo "$PR_BODY" | grep -c "\- \[x\]" || echo 0)
+          
+          echo "Checklist completion: $CHECKED_BOXES/$TOTAL_CHECKBOXES"
+          
+          if [ $TOTAL_CHECKBOXES -eq 0 ]; then
+            echo "⚠️ No checklist found in PR template"
+          elif [ $CHECKED_BOXES -lt 5 ]; then
+            echo "❌ Please complete the PR checklist before requesting review"
+            echo "At least 5 critical items must be checked"
+            exit 1
+          else
+            echo "✅ Sufficient checklist items completed"
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run comprehensive quality checks
+        run: |
+          echo "🔍 Running quality gates..."
+          
+          # 1. Lint check
+          echo "Running lint..."
+          npm run lint
+          
+          # 2. Build check  
+          echo "Running build..."
+          npm run build
+          
+          # 3. Test check
+          echo "Running tests..."
+          npm test
+          
+          echo "✅ All quality gates passed"
+
+      - name: Check for large commits
+        if: github.event_name == 'pull_request'
+        run: |
+          # Get list of commits in this PR
+          git log --format="%H" origin/main..HEAD | while read commit; do
+            files_changed=$(git show --name-only $commit | tail -n +2 | wc -l)
+            
+            if [ $files_changed -gt 10 ]; then
+              echo "❌ Large commit detected: $commit ($files_changed files)"
+              echo "Commit should be broken down into smaller atomic units (≤7 files recommended)"
+              echo "Use 'git add -p' to stage partial changes"
+              exit 1
+            fi
+          done
+          
+          echo "✅ All commits are appropriately sized"
+
+      - name: Check for conventional commit format
+        if: github.event_name == 'pull_request'  
+        run: |
+          # Check each commit message in the PR
+          git log --format="%H %s" origin/main..HEAD | while read commit message; do
+            if ! echo "$message" | grep -qE "^(feat|fix|docs|style|refactor|perf|test|chore|ci|build)(\(.+\))?: .+"; then
+              echo "❌ Non-conventional commit format: $commit"
+              echo "Message: $message"
+              echo "Required format: type(scope): description"
+              exit 1
+            fi
+          done
+          
+          echo "✅ All commits follow conventional format"

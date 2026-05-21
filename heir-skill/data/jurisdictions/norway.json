@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "norway",
+  "displayName": "Norway",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Pliktdelsarv",
+    "rates": {
+      "children": "2/3 of the estate (Capped at 15G - approx 1.5M NOK per child).",
+      "spouse": "1/4 of the estate (Minimum 4G)."
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Abolished in 2014."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "ecuador",
+  "displayName": "Ecuador",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Half Legitime, Quarter Improvement, Quarter Free (Like Chile)",
+    "rates": {
+      "legitima": "50%",
+      "mejora": "25%",
+      "libre": "25%"
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Progressive tax (up to 35%)."
+  }
+}

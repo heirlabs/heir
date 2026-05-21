@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "barbados",
+  "displayName": "Barbados",
+  "legalSystem": "Common Law (Succession Act)",
+  "legitime": {
+    "description": "Spouse's Legal Right",
+    "rule": "Spouse entitled to 1/2 (if no kids) or 1/4 (if kids) of estate despite the Will."
+  },
+  "taxation": {
+    "inheritanceTax": "Abolished."
+  }
+}

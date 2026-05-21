@@ -1,0 +1,10 @@
+{
+  "resource": "https://api.heir.es/",
+  "authorization_servers": ["https://auth.heir.es/oidc"],
+  "scopes_supported": ["openid", "profile", "email", "offline_access"],
+  "bearer_methods_supported": ["header"],
+  "resource_documentation": "https://api.heir.es/api/docs",
+  "jwks_uri": "https://auth.heir.es/oidc/jwks",
+  "resource_signing_alg_values_supported": ["ES384", "RS256", "PS256", "ES256", "EdDSA"],
+  "dpop_bound_access_tokens_required": false
+}

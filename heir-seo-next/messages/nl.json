@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "title": "Heir - Veilige Digitale Erfenis & Crypto Nalatenschapsplanning",
+    "description": "Bescherm uw digitale activa, cryptocurrency en online accounts voor uw familie. Veilig, GDPR-compliant digitaal erfenisplatform vanaf €49.",
+    "keywords": "digitale erfenis, crypto nalatenschapsplanning, digitaal testament, cryptocurrency erfenis, digitale activa bescherming, bitcoin erfenis, ethereum nalatenschapsplanning"
+  },
+  "navigation": {
+    "home": "Home",
+    "features": "Functies",
+    "pricing": "Prijzen",
+    "about": "Over ons",
+    "contact": "Contact",
+    "blog": "Blog",
+    "docs": "Documentatie",
+    "login": "Inloggen",
+    "signup": "Aan de slag"
+  },
+  "common": {
+    "loading": "Laden...",
+    "error": "Er is een fout opgetreden",
+    "success": "Succes",
+    "cancel": "Annuleren",
+    "submit": "Verzenden",
+    "continue": "Doorgaan",
+    "back": "Terug",
+    "next": "Volgende",
+    "finish": "Voltooien",
+    "save": "Opslaan",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "confirm": "Bevestigen",
+    "learnMore": "Meer informatie",
+    "getStarted": "Aan de slag",
+    "freeTrial": "Gratis proefperiode",
+    "contactSupport": "Contact opnemen met ondersteuning"
+  },
+  "hero": {
+    "headline": "Beveilig Uw Digitale Erfenis",
+    "subheadline": "Bescherm uw cryptocurrency, digitale activa en online accounts voor uw familie met ons GDPR-compliant erfenisplatform.",
+    "ctaPrimary": "Mijn Activa Beschermen",
+    "ctaSecondary": "Demo Bekijken",
+    "trustBadge": "Vertrouwd door meer dan 10.000 families wereldwijd",
+    "videoAlt": "Heir digitaal erfenisplatform demo"
+  },
+  "footer": {
+    "copyright": "© 2024 Heir. Alle rechten voorbehouden."
+  },
+  "seo": {
+    "alternateUrls": {
+      "en": "https://heir.es/en",
+      "es": "https://heir.es/es",
+      "de": "https://heir.es/de",
+      "fr": "https://heir.es/fr",
+      "it": "https://heir.es/it",
+      "nl": "https://heir.es/nl",
+      "pt": "https://heir.es/pt",
+      "ja": "https://heir.es/ja",
+      "ko": "https://heir.es/ko",
+      "ar": "https://heir.es/ar"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Heir Android Fastlane App Configuration
+
+# App package name
+package_name("es.heir.app")
+
+# Path to service account JSON key file (for Play Store API access)
+# Get this from Google Play Console: Setup > API Access > Service Accounts
+json_key_file("fastlane/play-store-key.json")
+

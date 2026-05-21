@@ -1,0 +1,14 @@
+{
+  "jurisdiction": "morocco",
+  "displayName": "Morocco",
+  "legalSystem": "Islamic Law (Mudawana - Maliki)",
+  "intestacyRules": {
+    "rule": "Strict Fara'id."
+  },
+  "legitime": {
+    "rule": "Max 1/3 bequest to non-heirs."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

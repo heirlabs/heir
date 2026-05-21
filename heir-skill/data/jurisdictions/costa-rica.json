@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "costa-rica",
+  "displayName": "Costa Rica",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "High Testamentary Freedom",
+    "rule": "Unlike most Civil Law countries, Costa Rica allows you to disinherit children, provided you leave enough for maintenance of minors/disabled dependents (Alimentos)."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}

@@ -1,0 +1,394 @@
+/**
+ * ProofOfLife - Midnight Compact Contract
+ * 
+ * Handles proof-of-life attestations with privacy for the HEIR platform.
+ * Timestamps are stored in shielded state to prevent activity pattern analysis.
+ * 
+ * @author HEIR Protocol
+ * @version 1.0.0
+ */
+
+// Type definitions
+type VaultId = Bytes<32>;
+type UserStableId = Bytes<32>;
+type Timestamp = Field;
+
+// POL record structure
+struct PolRecord {
+  lastCheckin: Timestamp;
+  checkinCount: Field;
+  isActive: Boolean;
+  lockupPeriod: Field; // seconds
+}
+
+// POL expiration proof
+struct ExpirationProof {
+  commitment: Bytes<32>;
+  expired: Boolean;
+  proofTimestamp: Timestamp;
+}
+
+// Checkin confirmation
+struct CheckinConfirmation {
+  commitment: Bytes<32>;
+  checkinNumber: Field;
+  isValid: Boolean;
+}
+
+/**
+ * ProofOfLife Contract
+ * 
+ * Provides privacy-preserving proof-of-life tracking for inheritance vaults.
+ * Observers cannot determine check-in patterns or timing.
+ */
+export contract ProofOfLife {
+  
+  // ============================================
+  // SHIELDED STATE
+  // ============================================
+  
+  // POL records: vaultId -> PolRecord
+  private polRecords: Map<VaultId, PolRecord>;
+  
+  // User vault mapping: userStableId -> vaultId -> isOwner
+  private vaultOwnership: Map<UserStableId, Map<VaultId, Boolean>>;
+  
+  // Grace period records: vaultId -> graceEndTime
+  private gracePeriods: Map<VaultId, Timestamp>;
+  
+  // Notification triggers: vaultId -> shouldNotify
+  private notificationTriggers: Map<VaultId, Boolean>;
+  
+  // ============================================
+  // PUBLIC STATE
+  // ============================================
+  
+  // Total active POL records
+  public activePolCount: Field;
+  
+  // Contract version
+  public version: Field;
+  
+  // Bouncer address
+  public bouncerAddress: Address;
+  
+  // ============================================
+  // CONSTRUCTOR
+  // ============================================
+  
+  constructor(bouncer: Address) {
+    this.bouncerAddress = bouncer;
+    this.activePolCount = 0;
+    this.version = 1;
+  }
+  
+  // ============================================
+  // ACCESS CONTROL
+  // ============================================
+  
+  private assertBouncer(): void {
+    assert(
+      witness(caller()) == this.bouncerAddress,
+      "Only bouncer can call this function"
+    );
+  }
+  
+  // ============================================
+  // POL MANAGEMENT
+  // ============================================
+  
+  /**
+   * Initialize POL tracking for a vault
+   * 
+   * @param vaultId - Vault identifier
+   * @param userStableId - Owner's stable ID
+   * @param lockupPeriodSeconds - Time before inheritance triggers
+   */
+  @auth(bouncer)
+  transition initializePol(
+    vaultId: VaultId,
+    userStableId: UserStableId,
+    lockupPeriodSeconds: Field
+  ): CheckinConfirmation {
+    this.assertBouncer();
+    
+    // Validate lockup period (minimum 1 day, maximum 10 years)
+    assert(lockupPeriodSeconds >= 86400, "Lockup must be at least 1 day");
+    assert(lockupPeriodSeconds <= 315360000, "Lockup must be at most 10 years");
+    
+    let now = witness(currentTime());
+    
+    // Create POL record
+    let record: PolRecord = {
+      lastCheckin: now,
+      checkinCount: 1,
+      isActive: true,
+      lockupPeriod: lockupPeriodSeconds
+    };
+    
+    this.polRecords.set(vaultId, record);
+    
+    // Set ownership
+    if (!this.vaultOwnership.has(userStableId)) {
+      this.vaultOwnership.set(userStableId, new Map());
+    }
+    this.vaultOwnership.get(userStableId).set(vaultId, true);
+    
+    this.activePolCount += 1;
+    
+    return CheckinConfirmation {
+      commitment: hash(vaultId, now, "init"),
+      checkinNumber: 1,
+      isValid: true
+    };
+  }
+  
+  /**
+   * Record a proof-of-life check-in
+   * 
+   * @param vaultId - Vault identifier
+   * @param userStableId - Owner's stable ID
+   */
+  @auth(bouncer)
+  transition checkin(
+    vaultId: VaultId,
+    userStableId: UserStableId
+  ): CheckinConfirmation {
+    this.assertBouncer();
+    
+    // Verify ownership
+    let ownership = this.vaultOwnership.get(userStableId);
+    assert(ownership != null && ownership.get(vaultId) == true, "Not vault owner");
+    
+    // Get existing record
+    let record = this.polRecords.get(vaultId);
+    assert(record != null, "POL not initialized");
+    assert(record.isActive, "POL is inactive");
+    
+    let now = witness(currentTime());
+    
+    // Update record
+    record.lastCheckin = now;
+    record.checkinCount += 1;
+    this.polRecords.set(vaultId, record);
+    
+    // Clear any grace period
+    this.gracePeriods.delete(vaultId);
+    
+    // Clear notification trigger
+    this.notificationTriggers.set(vaultId, false);
+    
+    return CheckinConfirmation {
+      commitment: hash(vaultId, now, record.checkinCount),
+      checkinNumber: record.checkinCount,
+      isValid: true
+    };
+  }
+  
+  /**
+   * Update lockup period for a vault
+   */
+  @auth(bouncer)
+  transition updateLockupPeriod(
+    vaultId: VaultId,
+    userStableId: UserStableId,
+    newLockupPeriodSeconds: Field
+  ): Boolean {
+    this.assertBouncer();
+    
+    // Verify ownership
+    let ownership = this.vaultOwnership.get(userStableId);
+    assert(ownership != null && ownership.get(vaultId) == true, "Not vault owner");
+    
+    // Validate new lockup period
+    assert(newLockupPeriodSeconds >= 86400, "Lockup must be at least 1 day");
+    assert(newLockupPeriodSeconds <= 315360000, "Lockup must be at most 10 years");
+    
+    let record = this.polRecords.get(vaultId);
+    assert(record != null, "POL not initialized");
+    
+    record.lockupPeriod = newLockupPeriodSeconds;
+    this.polRecords.set(vaultId, record);
+    
+    return true;
+  }
+  
+  /**
+   * Deactivate POL (e.g., when contract is terminated)
+   */
+  @auth(bouncer)
+  transition deactivatePol(
+    vaultId: VaultId,
+    userStableId: UserStableId
+  ): Boolean {
+    this.assertBouncer();
+    
+    // Verify ownership
+    let ownership = this.vaultOwnership.get(userStableId);
+    assert(ownership != null && ownership.get(vaultId) == true, "Not vault owner");
+    
+    let record = this.polRecords.get(vaultId);
+    if (record == null) {
+      return false;
+    }
+    
+    record.isActive = false;
+    this.polRecords.set(vaultId, record);
+    this.activePolCount -= 1;
+    
+    return true;
+  }
+  
+  // ============================================
+  // ZK PROOF CIRCUITS
+  // ============================================
+  
+  /**
+   * Generate ZK proof of POL expiration status
+   * without revealing exact timestamps.
+   */
+  circuit proveExpired(vaultId: VaultId): ExpirationProof {
+    let record = this.polRecords.get(vaultId);
+    assert(record != null, "POL not found");
+    
+    let now = witness(currentTime());
+    let expirationTime = record.lastCheckin + record.lockupPeriod;
+    let expired = now >= expirationTime;
+    
+    return ExpirationProof {
+      commitment: hash(vaultId, expired ? 1 : 0, record.lockupPeriod),
+      expired: expired,
+      proofTimestamp: now
+    };
+  }
+  
+  /**
+   * Generate ZK proof that owner has checked in within a time window
+   * without revealing exact check-in time.
+   * 
+   * @param vaultId - Vault identifier
+   * @param windowSeconds - Time window to check (e.g., "within last 30 days")
+   */
+  circuit proveRecentCheckin(
+    vaultId: VaultId,
+    windowSeconds: Field
+  ): { inWindow: Boolean, proof: Bytes<32> } {
+    let record = this.polRecords.get(vaultId);
+    assert(record != null, "POL not found");
+    
+    let now = witness(currentTime());
+    let windowStart = now - windowSeconds;
+    let inWindow = record.lastCheckin >= windowStart;
+    
+    return {
+      inWindow: inWindow,
+      proof: hash(vaultId, windowSeconds, inWindow ? 1 : 0)
+    };
+  }
+  
+  /**
+   * Generate ZK proof of check-in count being above threshold
+   * without revealing exact count.
+   */
+  circuit proveMinimumCheckins(
+    vaultId: VaultId,
+    minimumCount: Field
+  ): { meetsMinimum: Boolean, proof: Bytes<32> } {
+    let record = this.polRecords.get(vaultId);
+    assert(record != null, "POL not found");
+    
+    let meetsMinimum = record.checkinCount >= minimumCount;
+    
+    return {
+      meetsMinimum: meetsMinimum,
+      proof: hash(vaultId, minimumCount, meetsMinimum ? 1 : 0)
+    };
+  }
+  
+  // ============================================
+  // GRACE PERIOD MANAGEMENT
+  // ============================================
+  
+  /**
+   * Start grace period (warning phase before expiration)
+   * Called by bouncer when POL is approaching expiration.
+   */
+  @auth(bouncer)
+  transition startGracePeriod(
+    vaultId: VaultId,
+    gracePeriodSeconds: Field
+  ): Boolean {
+    this.assertBouncer();
+    
+    let record = this.polRecords.get(vaultId);
+    assert(record != null, "POL not found");
+    
+    let now = witness(currentTime());
+    let graceEnd = now + gracePeriodSeconds;
+    
+    this.gracePeriods.set(vaultId, graceEnd);
+    this.notificationTriggers.set(vaultId, true);
+    
+    return true;
+  }
+  
+  /**
+   * Check if vault is in grace period
+   */
+  circuit isInGracePeriod(vaultId: VaultId): Boolean {
+    let graceEnd = this.gracePeriods.get(vaultId);
+    if (graceEnd == null) {
+      return false;
+    }
+    
+    let now = witness(currentTime());
+    return now < graceEnd;
+  }
+  
+  // ============================================
+  // QUERY METHODS
+  // ============================================
+  
+  /**
+   * Get POL status (without revealing sensitive timing data)
+   */
+  @auth(bouncer)
+  transition getPolStatus(vaultId: VaultId): {
+    isActive: Boolean,
+    lockupPeriod: Field,
+    checkinCount: Field
+  }? {
+    this.assertBouncer();
+    
+    let record = this.polRecords.get(vaultId);
+    if (record == null) {
+      return null;
+    }
+    
+    return {
+      isActive: record.isActive,
+      lockupPeriod: record.lockupPeriod,
+      checkinCount: record.checkinCount
+    };
+  }
+  
+  /**
+   * Check if notification should be sent
+   */
+  @auth(bouncer)
+  transition shouldNotify(vaultId: VaultId): Boolean {
+    this.assertBouncer();
+    return this.notificationTriggers.get(vaultId) ?? false;
+  }
+  
+  /**
+   * Clear notification trigger after notification is sent
+   */
+  @auth(bouncer)
+  transition clearNotificationTrigger(vaultId: VaultId): Boolean {
+    this.assertBouncer();
+    this.notificationTriggers.set(vaultId, false);
+    return true;
+  }
+}
+

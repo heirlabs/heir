@@ -1,0 +1,518 @@
+/**
+ * BeneficiaryRegistry - Midnight Compact Contract
+ * 
+ * Manages shielded beneficiary data and provides selective disclosure
+ * proofs for KYC compliance without exposing full beneficiary details.
+ * 
+ * @author HEIR Protocol
+ * @version 1.0.0
+ */
+
+// Type definitions
+type VaultId = Bytes<32>;
+type BeneficiaryId = Bytes<32>;
+type AddressHash = Bytes<32>;
+type EmailHash = Bytes<32>;
+type IdentityHash = Bytes<32>;
+type Timestamp = Field;
+type ShareBasisPoints = Field;
+
+// Relationship types (encoded as Field)
+const RELATIONSHIP_SPOUSE: Field = 1;
+const RELATIONSHIP_CHILD: Field = 2;
+const RELATIONSHIP_PARENT: Field = 3;
+const RELATIONSHIP_SIBLING: Field = 4;
+const RELATIONSHIP_GRANDCHILD: Field = 5;
+const RELATIONSHIP_OTHER_FAMILY: Field = 6;
+const RELATIONSHIP_FRIEND: Field = 7;
+const RELATIONSHIP_CHARITY: Field = 8;
+const RELATIONSHIP_BUSINESS: Field = 9;
+const RELATIONSHIP_OTHER: Field = 10;
+
+// KYC verification levels
+const KYC_NONE: Field = 0;
+const KYC_EMAIL_VERIFIED: Field = 1;
+const KYC_PHONE_VERIFIED: Field = 2;
+const KYC_ID_VERIFIED: Field = 3;
+const KYC_ACCREDITED: Field = 4;
+
+// Beneficiary record
+struct BeneficiaryRecord {
+  vaultId: VaultId;
+  addressHash: AddressHash;
+  emailHash: EmailHash;
+  identityHash: IdentityHash;
+  relationship: Field;
+  shareBasisPoints: ShareBasisPoints;
+  kycLevel: Field;
+  isActive: Boolean;
+  addedAt: Timestamp;
+  lastVerified: Timestamp;
+}
+
+// Membership proof
+struct MembershipProof {
+  commitment: Bytes<32>;
+  nullifier: Bytes<32>;
+  isMember: Boolean;
+}
+
+// KYC proof
+struct KycProof {
+  commitment: Bytes<32>;
+  meetsLevel: Boolean;
+  requestedLevel: Field;
+}
+
+// Share proof
+struct ShareProof {
+  commitment: Bytes<32>;
+  hasShare: Boolean;
+  shareRange: { min: Field, max: Field };
+}
+
+// Relationship proof
+struct RelationshipProof {
+  commitment: Bytes<32>;
+  hasRelationship: Boolean;
+  relationshipType: Field;
+}
+
+/**
+ * BeneficiaryRegistry Contract
+ * 
+ * Stores beneficiary data in shielded state with selective disclosure
+ * capabilities for various verification scenarios.
+ */
+export contract BeneficiaryRegistry {
+  
+  // ============================================
+  // SHIELDED STATE
+  // ============================================
+  
+  // Beneficiary records: beneficiaryId -> BeneficiaryRecord
+  private beneficiaries: Map<BeneficiaryId, BeneficiaryRecord>;
+  
+  // Vault beneficiary index: vaultId -> Array<BeneficiaryId>
+  private vaultBeneficiaries: Map<VaultId, Array<BeneficiaryId>>;
+  
+  // Address to beneficiary mapping: addressHash -> Array<BeneficiaryId>
+  private addressIndex: Map<AddressHash, Array<BeneficiaryId>>;
+  
+  // Email to beneficiary mapping: emailHash -> Array<BeneficiaryId>
+  private emailIndex: Map<EmailHash, Array<BeneficiaryId>>;
+  
+  // Claim nullifiers: prevent double claiming
+  private claimNullifiers: Set<Bytes<32>>;
+  
+  // ============================================
+  // PUBLIC STATE
+  // ============================================
+  
+  // Total beneficiary count (for analytics)
+  public totalBeneficiaryCount: Field;
+  
+  // Contract version
+  public version: Field;
+  
+  // Bouncer address
+  public bouncerAddress: Address;
+  
+  // ============================================
+  // CONSTRUCTOR
+  // ============================================
+  
+  constructor(bouncer: Address) {
+    this.bouncerAddress = bouncer;
+    this.totalBeneficiaryCount = 0;
+    this.version = 1;
+  }
+  
+  // ============================================
+  // ACCESS CONTROL
+  // ============================================
+  
+  private assertBouncer(): void {
+    assert(
+      witness(caller()) == this.bouncerAddress,
+      "Only bouncer can call this function"
+    );
+  }
+  
+  // ============================================
+  // BENEFICIARY MANAGEMENT
+  // ============================================
+  
+  /**
+   * Register a new beneficiary for a vault
+   */
+  @auth(bouncer)
+  transition registerBeneficiary(
+    vaultId: VaultId,
+    addressHash: AddressHash,
+    emailHash: EmailHash,
+    identityHash: IdentityHash,
+    relationship: Field,
+    shareBasisPoints: ShareBasisPoints,
+    kycLevel: Field
+  ): BeneficiaryId {
+    this.assertBouncer();
+    
+    // Validate inputs
+    assert(shareBasisPoints >= 0 && shareBasisPoints <= 10000, "Invalid share");
+    assert(relationship >= 1 && relationship <= 10, "Invalid relationship");
+    assert(kycLevel >= 0 && kycLevel <= 4, "Invalid KYC level");
+    
+    let now = witness(currentTime());
+    
+    // Generate beneficiary ID
+    let beneficiaryId = hash(vaultId, addressHash, now);
+    
+    // Create record
+    let record: BeneficiaryRecord = {
+      vaultId: vaultId,
+      addressHash: addressHash,
+      emailHash: emailHash,
+      identityHash: identityHash,
+      relationship: relationship,
+      shareBasisPoints: shareBasisPoints,
+      kycLevel: kycLevel,
+      isActive: true,
+      addedAt: now,
+      lastVerified: now
+    };
+    
+    this.beneficiaries.set(beneficiaryId, record);
+    
+    // Update vault index
+    if (!this.vaultBeneficiaries.has(vaultId)) {
+      this.vaultBeneficiaries.set(vaultId, []);
+    }
+    this.vaultBeneficiaries.get(vaultId).push(beneficiaryId);
+    
+    // Update address index
+    if (!this.addressIndex.has(addressHash)) {
+      this.addressIndex.set(addressHash, []);
+    }
+    this.addressIndex.get(addressHash).push(beneficiaryId);
+    
+    // Update email index
+    if (emailHash != 0) {
+      if (!this.emailIndex.has(emailHash)) {
+        this.emailIndex.set(emailHash, []);
+      }
+      this.emailIndex.get(emailHash).push(beneficiaryId);
+    }
+    
+    this.totalBeneficiaryCount += 1;
+    
+    return beneficiaryId;
+  }
+  
+  /**
+   * Update beneficiary KYC level
+   */
+  @auth(bouncer)
+  transition updateKycLevel(
+    beneficiaryId: BeneficiaryId,
+    newKycLevel: Field
+  ): Boolean {
+    this.assertBouncer();
+    
+    assert(newKycLevel >= 0 && newKycLevel <= 4, "Invalid KYC level");
+    
+    let record = this.beneficiaries.get(beneficiaryId);
+    assert(record != null, "Beneficiary not found");
+    
+    record.kycLevel = newKycLevel;
+    record.lastVerified = witness(currentTime());
+    this.beneficiaries.set(beneficiaryId, record);
+    
+    return true;
+  }
+  
+  /**
+   * Update beneficiary share
+   */
+  @auth(bouncer)
+  transition updateShare(
+    beneficiaryId: BeneficiaryId,
+    newShareBasisPoints: ShareBasisPoints
+  ): Boolean {
+    this.assertBouncer();
+    
+    assert(newShareBasisPoints >= 0 && newShareBasisPoints <= 10000, "Invalid share");
+    
+    let record = this.beneficiaries.get(beneficiaryId);
+    assert(record != null, "Beneficiary not found");
+    
+    record.shareBasisPoints = newShareBasisPoints;
+    this.beneficiaries.set(beneficiaryId, record);
+    
+    return true;
+  }
+  
+  /**
+   * Deactivate beneficiary
+   */
+  @auth(bouncer)
+  transition deactivateBeneficiary(beneficiaryId: BeneficiaryId): Boolean {
+    this.assertBouncer();
+    
+    let record = this.beneficiaries.get(beneficiaryId);
+    assert(record != null, "Beneficiary not found");
+    
+    record.isActive = false;
+    this.beneficiaries.set(beneficiaryId, record);
+    
+    return true;
+  }
+  
+  // ============================================
+  // ZK PROOF CIRCUITS
+  // ============================================
+  
+  /**
+   * Prove membership in a vault's beneficiary list
+   */
+  circuit proveMembership(
+    vaultId: VaultId,
+    addressHash: AddressHash
+  ): MembershipProof {
+    let beneficiaryIds = this.vaultBeneficiaries.get(vaultId);
+    assert(beneficiaryIds != null, "Vault not found");
+    
+    let isMember = false;
+    for (let id of beneficiaryIds) {
+      let record = this.beneficiaries.get(id);
+      if (record != null && 
+          record.addressHash == addressHash && 
+          record.isActive) {
+        isMember = true;
+        break;
+      }
+    }
+    
+    let nullifier = hash(vaultId, addressHash, "membership");
+    let commitment = hash(vaultId, isMember ? 1 : 0);
+    
+    return MembershipProof {
+      commitment: commitment,
+      nullifier: nullifier,
+      isMember: isMember
+    };
+  }
+  
+  /**
+   * Prove KYC level meets or exceeds requirement
+   */
+  circuit proveKycLevel(
+    beneficiaryId: BeneficiaryId,
+    requiredLevel: Field
+  ): KycProof {
+    let record = this.beneficiaries.get(beneficiaryId);
+    assert(record != null, "Beneficiary not found");
+    
+    let meetsLevel = record.kycLevel >= requiredLevel;
+    
+    return KycProof {
+      commitment: hash(beneficiaryId, requiredLevel, meetsLevel ? 1 : 0),
+      meetsLevel: meetsLevel,
+      requestedLevel: requiredLevel
+    };
+  }
+  
+  /**
+   * Prove share is within a range
+   */
+  circuit proveShareRange(
+    beneficiaryId: BeneficiaryId,
+    minShare: Field,
+    maxShare: Field
+  ): ShareProof {
+    let record = this.beneficiaries.get(beneficiaryId);
+    assert(record != null, "Beneficiary not found");
+    
+    let hasShare = record.shareBasisPoints >= minShare && 
+                   record.shareBasisPoints <= maxShare;
+    
+    return ShareProof {
+      commitment: hash(beneficiaryId, minShare, maxShare, hasShare ? 1 : 0),
+      hasShare: hasShare,
+      shareRange: { min: minShare, max: maxShare }
+    };
+  }
+  
+  /**
+   * Prove relationship type
+   */
+  circuit proveRelationship(
+    beneficiaryId: BeneficiaryId,
+    relationshipType: Field
+  ): RelationshipProof {
+    let record = this.beneficiaries.get(beneficiaryId);
+    assert(record != null, "Beneficiary not found");
+    
+    let hasRelationship = record.relationship == relationshipType;
+    
+    return RelationshipProof {
+      commitment: hash(beneficiaryId, relationshipType, hasRelationship ? 1 : 0),
+      hasRelationship: hasRelationship,
+      relationshipType: relationshipType
+    };
+  }
+  
+  /**
+   * Prove beneficiary is in a set of relationship types
+   * (e.g., "is family member" = spouse OR child OR parent)
+   */
+  circuit proveRelationshipInSet(
+    beneficiaryId: BeneficiaryId,
+    relationshipTypes: Array<Field>
+  ): { inSet: Boolean, proof: Bytes<32> } {
+    let record = this.beneficiaries.get(beneficiaryId);
+    assert(record != null, "Beneficiary not found");
+    
+    let inSet = false;
+    for (let relType of relationshipTypes) {
+      if (record.relationship == relType) {
+        inSet = true;
+        break;
+      }
+    }
+    
+    return {
+      inSet: inSet,
+      proof: hash(beneficiaryId, hash(relationshipTypes), inSet ? 1 : 0)
+    };
+  }
+  
+  // ============================================
+  // CLAIM MANAGEMENT
+  // ============================================
+  
+  /**
+   * Generate claim proof and nullifier
+   */
+  circuit generateClaimProof(
+    vaultId: VaultId,
+    beneficiaryId: BeneficiaryId,
+    claimantAddressHash: AddressHash
+  ): {
+    canClaim: Boolean,
+    nullifier: Bytes<32>,
+    commitment: Bytes<32>,
+    share: Field
+  } {
+    let record = this.beneficiaries.get(beneficiaryId);
+    assert(record != null, "Beneficiary not found");
+    assert(record.vaultId == vaultId, "Beneficiary not in vault");
+    
+    // Verify claimant matches beneficiary address
+    let addressMatches = record.addressHash == claimantAddressHash;
+    
+    // Check if already claimed
+    let nullifier = hash(vaultId, beneficiaryId, "claim");
+    let alreadyClaimed = this.claimNullifiers.has(nullifier);
+    
+    let canClaim = addressMatches && record.isActive && !alreadyClaimed;
+    
+    return {
+      canClaim: canClaim,
+      nullifier: nullifier,
+      commitment: hash(vaultId, beneficiaryId, canClaim ? 1 : 0),
+      share: canClaim ? record.shareBasisPoints : 0
+    };
+  }
+  
+  /**
+   * Mark claim as used
+   */
+  @auth(bouncer)
+  transition markClaimed(nullifier: Bytes<32>): Boolean {
+    this.assertBouncer();
+    
+    if (this.claimNullifiers.has(nullifier)) {
+      return false;
+    }
+    
+    this.claimNullifiers.add(nullifier);
+    return true;
+  }
+  
+  // ============================================
+  // QUERY METHODS
+  // ============================================
+  
+  /**
+   * Get beneficiary count for vault
+   */
+  @auth(bouncer)
+  transition getVaultBeneficiaryCount(vaultId: VaultId): Field {
+    this.assertBouncer();
+    
+    let beneficiaryIds = this.vaultBeneficiaries.get(vaultId);
+    if (beneficiaryIds == null) {
+      return 0;
+    }
+    
+    let activeCount = 0;
+    for (let id of beneficiaryIds) {
+      let record = this.beneficiaries.get(id);
+      if (record != null && record.isActive) {
+        activeCount += 1;
+      }
+    }
+    
+    return activeCount;
+  }
+  
+  /**
+   * Get total share allocated in vault
+   */
+  @auth(bouncer)
+  transition getVaultTotalShare(vaultId: VaultId): Field {
+    this.assertBouncer();
+    
+    let beneficiaryIds = this.vaultBeneficiaries.get(vaultId);
+    if (beneficiaryIds == null) {
+      return 0;
+    }
+    
+    let totalShare = 0;
+    for (let id of beneficiaryIds) {
+      let record = this.beneficiaries.get(id);
+      if (record != null && record.isActive) {
+        totalShare += record.shareBasisPoints;
+      }
+    }
+    
+    return totalShare;
+  }
+  
+  /**
+   * Find beneficiary by email (returns ID without revealing other data)
+   */
+  @auth(bouncer)
+  transition findByEmail(
+    emailHash: EmailHash,
+    vaultId: VaultId
+  ): BeneficiaryId? {
+    this.assertBouncer();
+    
+    let beneficiaryIds = this.emailIndex.get(emailHash);
+    if (beneficiaryIds == null) {
+      return null;
+    }
+    
+    for (let id of beneficiaryIds) {
+      let record = this.beneficiaries.get(id);
+      if (record != null && record.vaultId == vaultId && record.isActive) {
+        return id;
+      }
+    }
+    
+    return null;
+  }
+}
+

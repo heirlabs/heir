@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "bolivia",
+  "displayName": "Bolivia",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Very Strict Forced Heirship",
+    "rates": {
+      "descendants": "4/5 (80%) Reserved. Only 1/5 Free Disposal.",
+      "ascendants": "2/3 Reserved.",
+      "spouse": "2/3 Reserved."
+    }
+  },
+  "taxation": {
+    "inheritanceTax": "Transfer tax applies."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "jurisdiction": "austria",
+  "displayName": "Austria",
+  "legalSystem": "Civil Law",
+  "legitime": {
+    "description": "Pflichtteil",
+    "rate": "1/2 of statutory share (Money claim only)."
+  },
+  "taxation": {
+    "inheritanceTax": "Abolished in 2008."
+  }
+}

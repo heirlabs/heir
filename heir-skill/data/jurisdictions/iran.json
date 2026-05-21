@@ -1,0 +1,15 @@
+{
+  "jurisdiction": "iran",
+  "displayName": "Iran",
+  "legalSystem": "Islamic Law (Jafari/Shia)",
+  "intestacyRules": {
+    "rule": "Three Classes of Heirs. Class 1 (Parents/Children) excludes Class 2 (Grandparents/Siblings).",
+    "difference": "Unlike Sunni law, agnatic relatives (Asabah) do not inherit residue if Class 1 heirs exist."
+  },
+  "legitime": {
+    "rule": "Max 1/3 bequest."
+  },
+  "taxation": {
+    "inheritanceTax": "Progressive rates (up to 45% for Class 3 heirs)."
+  }
+}

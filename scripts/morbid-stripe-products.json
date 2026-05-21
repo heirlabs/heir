@@ -1,0 +1,64 @@
+{
+  "created_at": "2026-02-25T13:29:05.242Z",
+  "environment": "production",
+  "products": [
+    {
+      "name": "Morbid AI Basic",
+      "product_id": "prod_U2nk5DKZZGv2mk",
+      "sku": "MORBI-BASIC-002",
+      "weekly_price_id": "price_1T4i9AH2BMT7QGOpK3T8Wpws",
+      "weekly_price": 1,
+      "monthly_price_id": "price_1T4i9BH2BMT7QGOps287zKxy",
+      "monthly_price": 3,
+      "annual_price_id": "price_1T4i9BH2BMT7QGOpqQ3xVsjx",
+      "annual_price": 52,
+      "features": [
+        "50 AI conversations/month",
+        "Basic estate planning tools",
+        "Standard response time",
+        "Community support"
+      ]
+    },
+    {
+      "name": "Morbid AI Pro",
+      "product_id": "prod_U2nkxpH2L5BZuF",
+      "sku": "MORBI-PRO-002",
+      "weekly_price_id": null,
+      "weekly_price": null,
+      "monthly_price_id": "price_1T4i9DH2BMT7QGOpZmyE54Mv",
+      "monthly_price": 19,
+      "annual_price_id": "price_1T4i9DH2BMT7QGOpIrs8doh4",
+      "annual_price": 193.8,
+      "features": [
+        "500 AI conversations/month",
+        "Advanced estate planning tools",
+        "Priority response time",
+        "Smart contract templates",
+        "Priority email support",
+        "Custom beneficiary rules"
+      ]
+    },
+    {
+      "name": "Morbid AI Max",
+      "product_id": "prod_U2nkZ7DmKHsLZP",
+      "sku": "MORBI-MAX-001",
+      "weekly_price_id": null,
+      "weekly_price": null,
+      "monthly_price_id": "price_1T4i9EH2BMT7QGOpWSeSikAl",
+      "monthly_price": 199,
+      "annual_price_id": "price_1T4i9FH2BMT7QGOpEKbK3MIG",
+      "annual_price": 2029.8,
+      "features": [
+        "Unlimited AI conversations",
+        "White-label options",
+        "API access",
+        "Custom integrations",
+        "Dedicated account manager",
+        "SLA guarantee",
+        "Multi-user management",
+        "Advanced analytics",
+        "24/7 priority support"
+      ]
+    }
+  ]
+}

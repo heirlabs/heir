@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "kosovo",
+  "displayName": "Kosovo",
+  "legalSystem": "Civil Law",
+  "intestacyRules": {
+    "spouseAndChildren": "Equal shares."
+  },
+  "legitime": {
+    "description": "Compulsory Portion",
+    "rate": "1/2 of statutory share."
+  },
+  "taxation": {
+    "inheritanceTax": "None."
+  }
+}
+

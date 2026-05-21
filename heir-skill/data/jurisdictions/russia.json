@@ -1,0 +1,48 @@
+{
+  "jurisdiction": "russia",
+  "displayName": "Russia",
+  "legalSystem": "Civil Law (Civil Code of the Russian Federation, Part 3)",
+  "probateSystem": {
+    "court": "Notary / District Court",
+    "jurisdiction": "Place of opening inheritance (last residence)",
+    "administration": "Notary issues Certificate of Right to Inheritance after 6 months",
+    "efficiency": "Mandatory 6-month waiting period"
+  },
+  "intestacyRules": {
+    "firstPriority": {
+      "beneficiaries": ["Spouse", "Children", "Parents"],
+      "rule": "Inherit in EQUAL shares."
+    },
+    "secondPriority": {
+      "beneficiaries": ["Siblings", "Grandparents"],
+      "rule": "Inherit only if no First Priority heirs accept."
+    }
+  },
+  "legitime": {
+    "description": "Mandatory Share (Obyazatelnaya Dolya)",
+    "beneficiaries": ["Minor/Disabled Children", "Disabled Spouse", "Disabled Parents", "Disabled Dependents"],
+    "share": "At least 50% of the share they would have received under intestacy rules, regardless of the will."
+  },
+  "willRequirements": {
+    "minimumAge": 18,
+    "capacity": "Full legal capacity",
+    "types": {
+      "notarized": "Standard and mandatory",
+      "closed": "Sealed envelope given to Notary",
+      "simpleWritten": "Only in emergency circumstances (life threatening), must be witnessed by two people."
+    }
+  },
+  "businessSuccession": {
+    "keyIndustries": "Energy, Industry",
+    "considerations": "Trust management of estate assets (Doveritelnoe Upravlenie) can be established by Notary."
+  },
+  "taxation": {
+    "estateTax": "NONE",
+    "inheritanceTax": "NONE (Abolished in 2006)",
+    "incomeTax": "No tax on receipt of inheritance (except for copyright royalties). Registration fees apply for real estate."
+  },
+  "culturalFactors": {
+    "traditional": "Notarial system is the gatekeeper of all inheritance.",
+    "modern": "Joint Wills for spouses introduced recently."
+  }
+}

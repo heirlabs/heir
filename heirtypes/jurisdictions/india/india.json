@@ -1,0 +1,49 @@
+{
+  "jurisdiction": "india",
+  "displayName": "India",
+  "legalSystem": "Mixed / Personal Law System",
+  "probateSystem": {
+    "court": "District Court / High Court",
+    "jurisdiction": "Based on location of assets/residence",
+    "administration": "Probate mandatory only in Presidency Towns (Mumbai, Chennai, Kolkata) for Wills",
+    "efficiency": "Can be slow due to backlog"
+  },
+  "intestacyRules": {
+    "description": "Rules depend entirely on Religion",
+    "hindu": {
+      "source": "Hindu Succession Act 1956",
+      "rules": "Class I Heirs (Mother, Spouse, Children) inherit equally/simultaneously."
+    },
+    "muslim": {
+      "source": "Muslim Personal Law (Shariat) Application Act",
+      "rules": "Fara'id rules (Quranic shares)."
+    },
+    "christian": {
+      "source": "Indian Succession Act 1925",
+      "rules": "Spouse 1/3, Children 2/3. If no children: Spouse 1/2, Kindred 1/2."
+    }
+  },
+  "willRequirements": {
+    "minimumAge": 18,
+    "capacity": "Sound mind",
+    "types": {
+      "unprivileged": "Written, signed, 2 witnesses (Standard)",
+      "privileged": "Oral/Informal (Soldiers/Airmen/Mariners only)"
+    },
+    "registration": "Optional but Recommended"
+  },
+  "businessSuccession": {
+    "keyIndustries": "Family Conglomerates, Tech, Agriculture",
+    "considerations": "HUF (Hindu Undivided Family) status is unique to India for tax/property holding"
+  },
+  "taxation": {
+    "estateTax": "NONE (Abolished in 1985)",
+    "inheritanceTax": "NONE",
+    "incomeTax": "No tax on receipt of inheritance. Capital gains applies only when heir SELLS the asset (cost basis may be stepped up or indexed)."
+  },
+  "culturalFactors": {
+    "religious": "Dominates succession law",
+    "traditional": "Joint Family (HUF) system",
+    "modern": "2005 Amendment gave daughters equal coparcenary rights in ancestral property"
+  }
+}
