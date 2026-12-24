@@ -1,10 +1,10 @@
 # HEIR.ES - Inheritance Smart Contract Builder
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)](LICENSE)
 
-**Status**: Open-source release `v1.0.0` — production deployment at [heir.es](https://heir.es)
+**Status**: Source-available release `v1.0.0` — production deployment at [heir.es](https://heir.es)
 
-> This repository is the public MIT snapshot. Internal history and operations
+> This repository is the public source-available snapshot, released under the MIT + NO CLAUDE License (MITNC-1.0). Internal history and operations
 > remain in the private `heirlabs/web` monorepo.
 
 A comprehensive, no-code web application for legal, accounting, and estate management professionals to create smart contracts for digital asset inheritance. The platform is currently in active development with working core features and ongoing integration testing.
@@ -239,7 +239,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues per [SECURITY.md]
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+MIT + NO CLAUDE License (MITNC-1.0), a source-available license: see [LICENSE](LICENSE) and [NOTICE](NOTICE). MITNC-1.0 covers HEIR's code and does not supersede third-party or sub-package LICENSE or NOTICE files. Third-party dependencies keep their own licenses, as listed in [NOTICE](NOTICE).
 
 ## Disclaimer
 
