@@ -15,4 +15,4 @@ parameters without writing contract code.
 ## Disclaimer
 
 Generated contracts require professional legal review before mainnet deployment.
-This software is provided under the MIT license without warranty.
+This software is provided under the MIT + NO CLAUDE License (MITNC-1.0), a source-available license, without warranty.
